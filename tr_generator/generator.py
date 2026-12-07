@@ -10,38 +10,50 @@ from .document import InputError, _check_json, parse_bytes, validate_document
 from .extractors import EXTRACTORS
 from .models import (
     GENERATOR_VERSION,
+    JSON,
     POLICY_VERSION,
     Criterion,
     Diagnostics,
-    JSON,
     Requirements,
     canonical,
 )
 
 
 def _catalog(
-    document: dict, digest: str, diagnostics: Diagnostics, requirements: Requirements, depth: int,
+    document: dict,
+    digest: str,
+    diagnostics: Diagnostics,
+    requirements: Requirements,
+    depth: int,
 ) -> dict[str, JSON]:
     invalid = diagnostics.invalid
     grouped = (Requirements() if invalid else requirements).grouped()
     by_criterion = {
-        str(c): not invalid and not any(
-            d["affects_completeness"] and c in d["criteria"] for d in diagnostics.items()
-        ) for c in Criterion
+        str(c): not invalid
+        and not any(d["affects_completeness"] and c in d["criteria"] for d in diagnostics.items())
+        for c in Criterion
     }
     counts = {key: len(rows) for key, rows in grouped.items()}
     return {
-        "openapi_version": document.get("openapi") if isinstance(document.get("openapi"), str) else None,
+        "openapi_version": document.get("openapi")
+        if isinstance(document.get("openapi"), str)
+        else None,
         "input_sha256": digest,
         "generator_version": GENERATOR_VERSION,
         "extraction_policy_version": POLICY_VERSION,
         "configuration": {"max_schema_depth": depth},
-        "validation": {"status": "invalid" if invalid else "valid",
-                       "scope": "offline_structural_and_focused_semantic_checks"},
-        "requirements": grouped, "counts": counts, "total_requirements": sum(counts.values()),
+        "validation": {
+            "status": "invalid" if invalid else "valid",
+            "scope": "offline_structural_and_focused_semantic_checks",
+        },
+        "requirements": grouped,
+        "counts": counts,
+        "total_requirements": sum(counts.values()),
         "diagnostics": diagnostics.items(),
         "completeness": {
-            "status": "invalid" if invalid else ("complete" if all(by_criterion.values()) else "incomplete"),
+            "status": "invalid"
+            if invalid
+            else ("complete" if all(by_criterion.values()) else "incomplete"),
             "by_criterion": by_criterion,
         },
     }
@@ -66,19 +78,27 @@ def generate_bytes(raw: bytes, *, input_format: str = "yaml", max_schema_depth: 
                 for extractor in EXTRACTORS:
                     extractor(ctx)
     except RecursionError:
-        diagnostics.error("document_recursion_limit", "",
-            "The document exceeds safe parsing/validation recursion limits.")
+        diagnostics.error(
+            "document_recursion_limit",
+            "",
+            "The document exceeds safe parsing/validation recursion limits.",
+        )
     return _catalog(document, digest, diagnostics, requirements, max_schema_depth)
 
 
 def generate_document(document: dict, *, max_schema_depth: int = 64) -> dict:
     """Hash canonical JSON bytes for an in-memory document; use files for raw-byte hashes."""
     _check_json(document)
-    return generate_bytes(canonical(document).encode("utf-8"), input_format="json",
-                          max_schema_depth=max_schema_depth)
+    return generate_bytes(
+        canonical(document).encode("utf-8"), input_format="json", max_schema_depth=max_schema_depth
+    )
 
 
-def generate_file(path: str | Path, *, max_schema_depth: int = 64, input_format: str | None = None) -> dict:
+def generate_file(
+    path: str | Path, *, max_schema_depth: int = 64, input_format: str | None = None
+) -> dict:
     path = Path(path)
     input_format = input_format or ("json" if path.suffix.lower() == ".json" else "yaml")
-    return generate_bytes(path.read_bytes(), input_format=input_format, max_schema_depth=max_schema_depth)
+    return generate_bytes(
+        path.read_bytes(), input_format=input_format, max_schema_depth=max_schema_depth
+    )

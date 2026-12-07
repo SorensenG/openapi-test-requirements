@@ -18,7 +18,16 @@ def response_document(schema: dict | bool, version: str = "3.1.1") -> dict:
     return {
         "openapi": version,
         "info": {"title": "Schema fixture", "version": "1.0"},
-        "paths": {"/items": {"get": {"responses": {"200": {
-            "description": "OK", "content": {"application/json": {"schema": deepcopy(schema)}}
-        }}}}},
+        "paths": {
+            "/items": {
+                "get": {
+                    "responses": {
+                        "200": {
+                            "description": "OK",
+                            "content": {"application/json": {"schema": deepcopy(schema)}},
+                        }
+                    }
+                }
+            }
+        },
     }

@@ -5,16 +5,18 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections.abc import Iterator
+from functools import cache
 from importlib.resources import files
-from typing import Iterator
 
 import yaml
 from jsonschema import Draft4Validator, Draft202012Validator
 from jsonschema.exceptions import SchemaError
 from referencing import Registry
 from referencing.exceptions import NoSuchResource
+from referencing.jsonschema import DRAFT4, DRAFT202012
 
-from .models import METHODS, Diagnostics, JSON, canonical, pointer
+from .models import JSON, METHODS, Diagnostics, canonical, pointer
 from .references import View
 
 
@@ -27,12 +29,16 @@ class StrictLoader(yaml.SafeLoader):
 
 
 StrictLoader.yaml_implicit_resolvers = {
-    key: [(tag, regex) for tag, regex in values if tag not in {
-        "tag:yaml.org,2002:bool", "tag:yaml.org,2002:timestamp"
-    }]
+    key: [
+        (tag, regex)
+        for tag, regex in values
+        if tag not in {"tag:yaml.org,2002:bool", "tag:yaml.org,2002:timestamp"}
+    ]
     for key, values in yaml.SafeLoader.yaml_implicit_resolvers.items()
 }
-StrictLoader.add_implicit_resolver("tag:yaml.org,2002:bool", re.compile(r"^(?:true|false|True|False|TRUE|FALSE)$"), list("tTfF"))
+StrictLoader.add_implicit_resolver(
+    "tag:yaml.org,2002:bool", re.compile(r"^(?:true|false|True|False|TRUE|FALSE)$"), list("tTfF")
+)
 
 
 def _mapping(loader: StrictLoader, node: yaml.MappingNode) -> dict:
@@ -102,8 +108,34 @@ def deny_retrieval(uri: str) -> None:
     raise NoSuchResource(ref=uri)
 
 
+@cache
+def oas_validator(is_31: bool, role: str | None = None) -> Draft4Validator | Draft202012Validator:
+    name = "oas31.json" if is_31 else "oas30.json"
+    schema = json.loads(files("tr_generator.validation_schemas").joinpath(name).read_text())
+    validator_type = Draft202012Validator if is_31 else Draft4Validator
+    registry = Registry(retrieve=deny_retrieval)
+    if role:
+        names = {
+            "parameter": ("Parameter", "parameter"),
+            "request_body": ("RequestBody", "request-body"),
+            "response": ("Response", "response"),
+            "path_item": ("PathItem", "path-item"),
+        }
+        identifier = schema["$id" if is_31 else "id"]
+        specification = DRAFT202012 if is_31 else DRAFT4
+        registry = registry.with_resource(identifier, specification.create_resource(schema))
+        definition = names[role][1 if is_31 else 0]
+        schema = {"$ref": identifier + ("#/$defs/" if is_31 else "#/definitions/") + definition}
+    return validator_type(schema, registry=registry)
+
+
+def valid_object_role(data: dict, kind: str, is_31: bool) -> bool:
+    return oas_validator(is_31, kind).is_valid(data)
+
+
 def schema_roots(document: dict) -> Iterator[View]:
     """Visit OpenAPI object roles, never `$ref` strings inside examples or enum data."""
+
     def parameter(view: View) -> Iterator[View]:
         if not isinstance(view.data, dict):
             return
@@ -157,9 +189,13 @@ def schema_roots(document: dict) -> Iterator[View]:
     components = root.child("components") if "components" in document else View({}, "")
     for key in components.data.get("schemas", {}):
         yield components.child("schemas").child(key)
-    for section, walker in (("parameters", parameter), ("headers", parameter),
-                            ("requestBodies", content), ("responses", response),
-                            ("pathItems", path_item)):
+    for section, walker in (
+        ("parameters", parameter),
+        ("headers", parameter),
+        ("requestBodies", content),
+        ("responses", response),
+        ("pathItems", path_item),
+    ):
         for key in components.data.get(section, {}):
             yield from walker(components.child(section).child(key))
 
@@ -176,8 +212,20 @@ def schema_children(view: View) -> Iterator[View]:
         if isinstance(view.data.get(key), list):
             for i in range(len(view.data[key])):
                 yield view.child(key).child(i)
-    for key in ("items", "additionalProperties", "additionalItems", "not", "if", "then", "else",
-                "contains", "unevaluatedProperties", "unevaluatedItems", "propertyNames", "contentSchema"):
+    for key in (
+        "items",
+        "additionalProperties",
+        "additionalItems",
+        "not",
+        "if",
+        "then",
+        "else",
+        "contains",
+        "unevaluatedProperties",
+        "unevaluatedItems",
+        "propertyNames",
+        "contentSchema",
+    ):
         if key in view.data:
             if key == "items" and isinstance(view.data[key], list):
                 for i in range(len(view.data[key])):
@@ -189,21 +237,22 @@ def schema_children(view: View) -> Iterator[View]:
 def validate_document(document: dict, diagnostics: Diagnostics) -> bool:
     version = document.get("openapi")
     if not isinstance(version, str) or not re.fullmatch(r"3\.[01]\.\d+", version):
-        diagnostics.error("unsupported_openapi_version", "/openapi" if "openapi" in document else "",
-            "Only OpenAPI 3.0.x and 3.1.x release versions are supported.")
+        diagnostics.error(
+            "unsupported_openapi_version",
+            "/openapi" if "openapi" in document else "",
+            "Only OpenAPI 3.0.x and 3.1.x release versions are supported.",
+        )
         return False
     is_31 = version.startswith("3.1.")
-    schema_file = "oas31.json" if is_31 else "oas30.json"
-    schema = json.loads(files("tr_generator.validation_schemas").joinpath(schema_file).read_text())
-    validator_type = Draft202012Validator if is_31 else Draft4Validator
-    validator = validator_type(schema, registry=Registry(retrieve=deny_retrieval))
+    validator = oas_validator(is_31)
     errors = sorted(validator.iter_errors(document), key=lambda e: canonical(list(e.absolute_path)))
     for error in errors:
         source = ""
         for part in error.absolute_path:
             source = pointer(source, part)
-        diagnostics.error("invalid_openapi", source,
-            f"OpenAPI structural validation failed ({error.validator}).")
+        diagnostics.error(
+            "invalid_openapi", source, f"OpenAPI structural validation failed ({error.validator})."
+        )
     if errors:
         return False
     if is_31:
@@ -214,6 +263,7 @@ def validate_document(document: dict, diagnostics: Diagnostics) -> bool:
                 source = root.pointer
                 for part in exc.path:
                     source = pointer(source, part)
-                diagnostics.error("invalid_schema", source,
-                    "Invalid JSON Schema 2020-12 keyword value.")
+                diagnostics.error(
+                    "invalid_schema", source, "Invalid JSON Schema 2020-12 keyword value."
+                )
     return not diagnostics.invalid

@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info: {title: Inline Restats comparison fixture, version: '1.0'}
+paths:
+  /items/{id}:
+    get:
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string, enum: [a, b]}}
+        - {in: query, name: mode, schema: {type: string, enum: [full, brief]}}
+        - {in: query, name: enabled, schema: {type: boolean}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: object, properties: {id: {type: string}, label: {type: string}}}
+            application/xml:
+              schema: {type: object, properties: {id: {type: string}}}
+        '400':
+          description: Invalid
+          content:
+            application/json:
+              schema: {type: object, properties: {message: {type: string}}}
+        '500': {description: Failure}
+    post:
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string, enum: [a, b]}}
+      requestBody:
+        content:
+          application/json: {schema: {type: object}}
+          application/xml: {schema: {type: object}}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {type: object, properties: {id: {type: string}}}

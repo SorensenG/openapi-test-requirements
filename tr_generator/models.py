@@ -7,11 +7,10 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import Any
 
 GENERATOR_VERSION = "0.1.0"
 POLICY_VERSION = "1.0.0"
-type JSON = Any
+type JSON = None | bool | int | float | str | list[JSON] | dict[str, JSON]
 
 
 class Criterion(StrEnum):
@@ -31,7 +30,9 @@ METHODS = ("get", "put", "post", "delete", "options", "head", "patch", "trace")
 
 
 def canonical(value: JSON) -> str:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    )
 
 
 def pointer(parent: str, token: str | int) -> str:
@@ -54,10 +55,17 @@ class Diagnostics:
     ) -> None:
         severity = severity or ("warning" if incomplete else "info")
         key = canonical([code, source, message, severity, incomplete])
-        item = self._items.setdefault(key, {
-            "code": code, "severity": severity, "message": message, "source": source,
-            "criteria": [], "affects_completeness": incomplete,
-        })
+        item = self._items.setdefault(
+            key,
+            {
+                "code": code,
+                "severity": severity,
+                "message": message,
+                "source": source,
+                "criteria": [],
+                "affects_completeness": incomplete,
+            },
+        )
         item["criteria"] = sorted(set(item["criteria"]) | {str(c) for c in criteria})
 
     def error(self, code: str, source: str, message: str) -> None:
@@ -84,16 +92,29 @@ class Requirements:
         sources: list[str] | tuple[str, ...],
         metadata: dict[str, JSON] | None = None,
     ) -> None:
-        identity = canonical({
-            "policy_version": POLICY_VERSION, "criterion": str(criterion),
-            "path": path, "method": method, "target": target,
-        })
+        identity = canonical(
+            {
+                "policy_version": POLICY_VERSION,
+                "criterion": str(criterion),
+                "path": path,
+                "method": method,
+                "target": target,
+            }
+        )
         digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         identifier = f"tr:{criterion}:{digest}"
-        item = self._items.setdefault(identifier, {
-            "id": identifier, "criterion": str(criterion), "path": path, "method": method,
-            "target": copy.deepcopy(target), "sources": [], "metadata": {},
-        })
+        item = self._items.setdefault(
+            identifier,
+            {
+                "id": identifier,
+                "criterion": str(criterion),
+                "path": path,
+                "method": method,
+                "target": copy.deepcopy(target),
+                "sources": [],
+                "metadata": {},
+            },
+        )
         item["sources"] = sorted(set(item["sources"]) | set(sources))
         for key, value in (metadata or {}).items():
             if isinstance(value, list):
@@ -107,5 +128,6 @@ class Requirements:
             str(c): sorted(
                 (r for r in self._items.values() if r["criterion"] == c),
                 key=lambda r: (r["path"], r["method"] or "", canonical(r["target"])),
-            ) for c in Criterion
+            )
+            for c in Criterion
         }

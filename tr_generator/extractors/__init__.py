@@ -13,7 +13,13 @@ from . import (
 )
 
 EXTRACTORS = (
-    paths.extract, operations.extract, parameters.extract, parameter_values.extract,
-    input_content_types.extract, status_classes.extract, status_codes.extract,
-    response_properties.extract, output_content_types.extract,
+    paths.extract,
+    operations.extract,
+    parameters.extract,
+    parameter_values.extract,
+    input_content_types.extract,
+    status_classes.extract,
+    status_codes.extract,
+    response_properties.extract,
+    output_content_types.extract,
 )

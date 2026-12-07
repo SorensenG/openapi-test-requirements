@@ -1,0 +1,28 @@
+# Deliberately partial projection of fully visible Figure 1 declarations.
+# This is NOT the complete MyMusic specification. See docs/related-tools.md.
+openapi: 3.0.3
+info: {title: MyMusic visible projection, version: 'projection-1'}
+x-source-projection:
+  paper: https://doi.org/10.1145/3340433.3342822
+  location: Figure 1 and section 3.1
+  omitted: year details, Song and Error definitions, other operations
+paths:
+  /songs:
+    get:
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: {type: string}
+        - name: type
+          in: query
+          required: false
+          schema: {type: string, enum: [all, original, cover, remix]}
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json: {}
+            application/xml: {}
+        '400': {description: Documented response selector}
+        '404': {description: Documented response selector}
