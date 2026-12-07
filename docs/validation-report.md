@@ -42,6 +42,7 @@ location rather than using an invalid OpenAPI component name.
 | Exact criterion oracles | All nine core-fixture sets matched the independent JSON oracle |
 | Lint | `ruff check .` passed |
 | Formatting | `ruff format --check .` passed |
+| GitHub Actions | Python 3.12, 3.13 and 3.14 jobs all succeeded, including tests, lint, formatting and public-example validation |
 | JSON and YAML CLI | Both exercised successfully by subprocess tests |
 | CLI stdout and exit codes | Complete=0, incomplete=1, invalid=2 verified |
 | Input protection | CLI refuses overlapping input/output/summary paths |
@@ -119,7 +120,9 @@ evaluator, coverage calculation or TCL calculation was added to this project.
    focused semantic rules. It is not a full implementation of every OpenAPI
    normative prose constraint or of runtime behavior.
 
-Python 3.13/3.14 checks are configured in CI; local execution used Python 3.12.
-CI results should be read from the actual workflow runs rather than inferred
-from this configuration. No large-scale performance or external human review
-of the manually defined oracles is claimed.
+Local execution used Python 3.12. The CI matrix was actually executed on
+Python 3.12, 3.13 and 3.14, and all three jobs succeeded for commit `40e2b63`:
+[verified workflow run](https://github.com/SorensenG/openapi-test-requirements/actions/runs/47948937514).
+Dependency installation, editable package installation, pytest, lint, formatting
+and public-example validation all passed in each job. No large-scale performance
+or external human review of the manually defined oracles is claimed.
