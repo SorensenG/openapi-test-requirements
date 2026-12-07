@@ -1,0 +1,342 @@
+[
+  {
+    "input": "examples/public/oai-3.1-mega.yaml",
+    "input_sha256": "5ee76905e907d8afce05938fdb5ce76b795c90371e7aadc73e9db0dda0ba98d2",
+    "openapi_version": "3.1.0",
+    "status": "incomplete",
+    "counts": {
+      "path": 2,
+      "operation": 1,
+      "parameter": 0,
+      "parameter_value": 0,
+      "input_content_type": 0,
+      "status_code_class": 1,
+      "status_code": 0,
+      "response_body_property": 0,
+      "output_content_type": 0
+    },
+    "total": 4,
+    "diagnostics": [
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1/get",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "success_response_undocumented",
+        "severity": "info",
+        "message": "Successful class is assumed; no documented 2xx/2XX response supports it.",
+        "source": "/paths/~1/get",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "empty_path_item",
+        "severity": "info",
+        "message": "This path declares no available operations.",
+        "source": "/paths/~1{pathTest}",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "unsupported_webhooks",
+        "severity": "warning",
+        "message": "Webhook operations are outside this initial paths-based extraction policy.",
+        "source": "/webhooks",
+        "criteria": [
+          "input_content_type",
+          "operation",
+          "output_content_type",
+          "parameter",
+          "parameter_value",
+          "path",
+          "response_body_property",
+          "status_code",
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      }
+    ],
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/oai-petstore-expanded.yaml",
+    "input_sha256": "b1633b6309c065c43d56be7c659b0f2c4be03be5a4013b7c3f74b32bd33f62eb",
+    "openapi_version": "3.0.0",
+    "status": "incomplete",
+    "counts": {
+      "path": 2,
+      "operation": 4,
+      "parameter": 5,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 4,
+      "status_code": 8,
+      "response_body_property": 17,
+      "output_content_type": 4
+    },
+    "total": 45,
+    "diagnostics": [
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets/get/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets/get/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets/post/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets/post/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets/post/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets~1{id}/delete/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets~1{id}/delete/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets~1{id}/delete/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets~1{id}/get/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets~1{id}/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets~1{id}/get/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      }
+    ],
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/oai-petstore.yaml",
+    "input_sha256": "598136cb904e17e8eeead51ae33dd8d401fdff455d2d74f3869c4aa5f2742266",
+    "openapi_version": "3.0.0",
+    "status": "incomplete",
+    "counts": {
+      "path": 2,
+      "operation": 3,
+      "parameter": 3,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 3,
+      "status_code": 6,
+      "response_body_property": 12,
+      "output_content_type": 3
+    },
+    "total": 33,
+    "diagnostics": [
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets/get/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets/get/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets/post/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets/post/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets/post/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "default_response_class_ambiguous",
+        "severity": "warning",
+        "message": "default does not prove which success/error classes are possible.",
+        "source": "/paths/~1pets~1{petId}/get/responses",
+        "criteria": [
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      },
+      {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1pets~1{petId}/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      {
+        "code": "symbolic_status_selector",
+        "severity": "warning",
+        "message": "Symbolic response selector retained; concrete codes are not enumerated.",
+        "source": "/paths/~1pets~1{petId}/get/responses/default",
+        "criteria": [
+          "status_code"
+        ],
+        "affects_completeness": true
+      }
+    ],
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/restats-petstore.json",
+    "input_sha256": "227fadb8bb3f625f4cd6320f941023107e4e39ede231f488af3ed0625e81181e",
+    "openapi_version": null,
+    "status": "invalid",
+    "counts": {
+      "path": 0,
+      "operation": 0,
+      "parameter": 0,
+      "parameter_value": 0,
+      "input_content_type": 0,
+      "status_code_class": 0,
+      "status_code": 0,
+      "response_body_property": 0,
+      "output_content_type": 0
+    },
+    "total": 0,
+    "diagnostics": [
+      {
+        "code": "unsupported_openapi_version",
+        "severity": "error",
+        "message": "Only OpenAPI 3.0.x and 3.1.x release versions are supported.",
+        "source": "",
+        "criteria": [
+          "input_content_type",
+          "operation",
+          "output_content_type",
+          "parameter",
+          "parameter_value",
+          "path",
+          "response_body_property",
+          "status_code",
+          "status_code_class"
+        ],
+        "affects_completeness": true
+      }
+    ],
+    "repeated_output_identical": true
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "input": "tests/fixtures/restats-overlap.yaml",
+    "generator": {
+      "path": 1,
+      "operation": 2,
+      "parameter": 5,
+      "parameter_value": 8,
+      "input_content_type": 2,
+      "status_code_class": 3,
+      "status_code": 4,
+      "response_body_property": 5,
+      "output_content_type": 3
+    },
+    "generator_status": "complete",
+    "restats_static_universe": {
+      "path": 1,
+      "operation": 2,
+      "parameter": 2,
+      "parameter_value": 4,
+      "input_content_type": 2,
+      "status_code_class": 4,
+      "status_code": 4,
+      "output_content_type": 3
+    }
+  },
+  {
+    "input": "tests/fixtures/core.yaml",
+    "generator": {
+      "path": 1,
+      "operation": 2,
+      "parameter": 8,
+      "parameter_value": 7,
+      "input_content_type": 2,
+      "status_code_class": 4,
+      "status_code": 5,
+      "response_body_property": 7,
+      "output_content_type": 2
+    },
+    "generator_status": "complete",
+    "restats_parser_failure": {
+      "type": "AttributeError",
+      "message": "'list' object has no attribute 'keys'"
+    }
+  },
+  {
+    "input": "examples/public/oai-petstore.yaml",
+    "generator": {
+      "path": 2,
+      "operation": 3,
+      "parameter": 3,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 3,
+      "status_code": 6,
+      "response_body_property": 12,
+      "output_content_type": 3
+    },
+    "generator_status": "incomplete",
+    "restats_static_universe": {
+      "path": 2,
+      "operation": 3,
+      "parameter": 1,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 6,
+      "status_code": 6,
+      "output_content_type": 3
+    }
+  },
+  {
+    "input": "examples/public/oai-petstore-expanded.yaml",
+    "generator": {
+      "path": 2,
+      "operation": 4,
+      "parameter": 5,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 4,
+      "status_code": 8,
+      "response_body_property": 17,
+      "output_content_type": 4
+    },
+    "generator_status": "incomplete",
+    "restats_static_universe": {
+      "path": 2,
+      "operation": 4,
+      "parameter": 2,
+      "parameter_value": 0,
+      "input_content_type": 1,
+      "status_code_class": 8,
+      "status_code": 8,
+      "output_content_type": 4
+    }
+  }
+]

@@ -1,0 +1,19 @@
+OpenAPI Test Requirement Generator
+OpenAPI: 3.0.3
+Input SHA-256: de539357f67a6113cf8e36f06e711990889bc8ca43dc1607f23e21a19206768e
+Generator: 0.1.0 | Policy: 1.0.0
+Extraction: complete
+
+  path                              1  complete
+  operation                         2  complete
+  parameter                         8  complete
+  parameter_value                   7  complete
+  input_content_type                2  complete
+  status_code_class                 4  complete
+  status_code                       5  complete
+  response_body_property            7  complete
+  output_content_type               2  complete
+  TOTAL                            38
+
+[info] nested_parameter_values_out_of_scope at /paths/~1widgets~1{id}/post/requestBody/content/application~1json/schema/properties/value: Nested fields/items are not separate whole-parameter enum or boolean obligations.
+[info] nested_parameter_values_out_of_scope at /paths/~1widgets~1{id}/post/requestBody/content/application~1xml/schema/properties/value: Nested fields/items are not separate whole-parameter enum or boolean obligations.

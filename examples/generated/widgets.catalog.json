@@ -1,0 +1,730 @@
+{
+  "openapi_version": "3.0.3",
+  "input_sha256": "de539357f67a6113cf8e36f06e711990889bc8ca43dc1607f23e21a19206768e",
+  "generator_version": "0.1.0",
+  "extraction_policy_version": "1.0.0",
+  "configuration": {
+    "max_schema_depth": 64
+  },
+  "validation": {
+    "status": "valid",
+    "scope": "offline_structural_and_focused_semantic_checks"
+  },
+  "requirements": {
+    "path": [
+      {
+        "id": "tr:path:522dfe84cd82d53edb97ec3f2b9bd41556a532751ae86c395081bf230f786474",
+        "criterion": "path",
+        "path": "/widgets/{id}",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1widgets~1{id}"
+        ],
+        "metadata": {}
+      }
+    ],
+    "operation": [
+      {
+        "id": "tr:operation:bac550af810d325ff2e27c9ded0465d00409aef6f0d375f44f67c0aab27d759e",
+        "criterion": "operation",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {},
+        "sources": [
+          "/paths/~1widgets~1{id}/get"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:ad03465786df35c4f3deaaadfbbeb6b6d241f108c96177a32bf805aa90fce6a6",
+        "criterion": "operation",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {},
+        "sources": [
+          "/paths/~1widgets~1{id}/post"
+        ],
+        "metadata": {}
+      }
+    ],
+    "parameter": [
+      {
+        "id": "tr:parameter:f644fbd1417df7168f776f22a0cda96d8aeae3334d6ca4cb4da0839099e88ed6",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "cookie",
+          "name": "session"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/3"
+        ],
+        "metadata": {
+          "required": false
+        }
+      },
+      {
+        "id": "tr:parameter:fb7bdff2352ab56cef474b7b2e320927aa092eec7ea2f35b6238d15c1e714588",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "header",
+          "name": "X-Trace"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/2"
+        ],
+        "metadata": {
+          "required": false
+        }
+      },
+      {
+        "id": "tr:parameter:0239a524f9a2c9f48aacc11f2a131a3c6463c67854e1377213281e7fb67b9a96",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "path",
+          "name": "id"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:3524bf06a0d063d393073857d6d358bfa727e91b1698715165bbea8fa3deef8c",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "enabled"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/1"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:ad7b6511751638884142becdc103be5fac44237b16d706c08ae0fd8f3a13dfe9",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "mode"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/0"
+        ],
+        "metadata": {
+          "required": false
+        }
+      },
+      {
+        "id": "tr:parameter:bca9994b44f4630aa56fd6a8a214d01b3253076d348112e2b60de4f4d162d935",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "in": "body",
+          "name": "$body"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/requestBody"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:412668b6044fd9830f00ad39fe521703a2f2563528cd9d135fb259d98bc2c097",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "in": "path",
+          "name": "id"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:f62a52e8ea4f50735fbbf77d9ad30165f806c935c0a6e3b4447701d5a3777b5c",
+        "criterion": "parameter",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "in": "query",
+          "name": "mode"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/parameters/1"
+        ],
+        "metadata": {
+          "required": false
+        }
+      }
+    ],
+    "parameter_value": [
+      {
+        "id": "tr:parameter_value:a1571466d13cbcfb99de658431de762bdea93987675c39fab9f7b3587d4e2640",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "cookie",
+          "name": "session",
+          "value": "guest"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/3/schema",
+          "/paths/~1widgets~1{id}/get/parameters/3/schema/enum/0"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:27bd19228936050320b6c7c8db235ad5a946bfcada2c19874e6c8c069ee86c1a",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "enabled",
+          "value": false
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/1/schema",
+          "/paths/~1widgets~1{id}/get/parameters/1/schema/type"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:d6362cca5a2e583d47bd486f4e24a007ce072aed4670c092c7407a792e564fbf",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "enabled",
+          "value": true
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/1/schema",
+          "/paths/~1widgets~1{id}/get/parameters/1/schema/type"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:b7ea641ed00c11377519b355f21c8620d09e34535cab1c33eb78e10153d3dcd1",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "mode",
+          "value": "fast"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/0/schema",
+          "/paths/~1widgets~1{id}/get/parameters/0/schema/enum/0"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:86b658fc4ac36b5ce04b1d8b7a98b6ca3c70245e1d339daf462c752a480d9e22",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "in": "query",
+          "name": "mode",
+          "value": "slow"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/parameters/0/schema",
+          "/paths/~1widgets~1{id}/get/parameters/0/schema/enum/1"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:a9775404e58ea02c755144de7aff7cd60f36be26bc6811f86d88bd729c304ef0",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "in": "query",
+          "name": "mode",
+          "value": "inherited"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/parameters/1/schema",
+          "/paths/~1widgets~1{id}/parameters/1/schema/enum/1"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:parameter_value:dc4c6de64f3c331d7a80ef6046b4841468213fa40e89b63ac9643d950c58fddd",
+        "criterion": "parameter_value",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "in": "query",
+          "name": "mode",
+          "value": "old"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/parameters/1/schema",
+          "/paths/~1widgets~1{id}/parameters/1/schema/enum/0"
+        ],
+        "metadata": {}
+      }
+    ],
+    "input_content_type": [
+      {
+        "id": "tr:input_content_type:c40e5d63cc2d226623f92a262e35ae100cfbbd16bc5e6ed718db883094bb95f4",
+        "criterion": "input_content_type",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/requestBody/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:input_content_type:4882921c11028f5620b45103f4034457b08f1cbe55442270e9429758fa136751",
+        "criterion": "input_content_type",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "media_type": "application/xml"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/requestBody/content/application~1xml"
+        ],
+        "metadata": {}
+      }
+    ],
+    "status_code_class": [
+      {
+        "id": "tr:status_code_class:484db371cca3910494ac33b6523828337849e3ac40155f650c80248d5a8ef609",
+        "criterion": "status_code_class",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "class": "erroneous"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/400",
+          "/paths/~1widgets~1{id}/get/responses/500"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:fb709e6340295e998dbf9db8fe95df13b974395c66787f1e62cab34abea67981",
+        "criterion": "status_code_class",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:e5d28ea8d4fd859d695e4773276da5d52b45f385e40aa0a86bc3542ba1e652f2",
+        "criterion": "status_code_class",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "class": "erroneous"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/responses/409"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:643f1086d8188854d3b0b6dfb97c469789e21e4d74f0992c99c18abc2547efd0",
+        "criterion": "status_code_class",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/responses/201"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      }
+    ],
+    "status_code": [
+      {
+        "id": "tr:status_code:da5a42b423fd0243a6448984445ffa0a83ae2736097be29269c51ae18ecaae29",
+        "criterion": "status_code",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:405a11eb54cacb7a5989ce1703ef92d6a51ae349339a8960893f5e1c394b3e9d",
+        "criterion": "status_code",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "status": "400"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/400"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:1c9644521d8a7a81306991b9f27d59d89bc01739151044ff7837ae58c776019c",
+        "criterion": "status_code",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "status": "500"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/500"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:5cb0db1193bbc353653e6debd332f6bb69e3e49862f7db514b1f0b7bd2478b7c",
+        "criterion": "status_code",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "status": "201"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/responses/201"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:8d578173cea3a510325be8d74192872063703a2e16dd4e01c10cc66b25d3e546",
+        "criterion": "status_code",
+        "path": "/widgets/{id}",
+        "method": "POST",
+        "target": {
+          "status": "409"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/post/responses/409"
+        ],
+        "metadata": {}
+      }
+    ],
+    "response_body_property": [
+      {
+        "id": "tr:response_body_property:ed698e88dc9d1bf791c6b76cfebe61ed0e77ec7e322bf28acda3df2291311dfc",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "id"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/id",
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/required/0"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/id",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:5af7c4b750341c64fd6254e8d826dd629b1e3014b135a0d0caef647567439165",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "400",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "message"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/400/content/application~1json/schema/properties/message"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/400/content/application~1json/schema/properties/message",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:2b58677d82898e39d60c4a3aa9b8873dddeecaaa18ec72891ba6d3f417bc6415",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "profile"
+            },
+            {
+              "kind": "property",
+              "name": "label"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/profile/properties/label"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/profile/properties/label",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:996524132f9dce40c5e4d6bdc43adbed5d940ce91e73e7e731b4214d3a67fc8d",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "profile"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/profile"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/profile",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:6d7eab5d803b5df8f2b88751df80517a5fc1a483eff775f6cd8e40e9c8fde7dd",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "tags"
+            },
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "name"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/tags/items/properties/name"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/tags/items/properties/name",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:d8cd2a435f01eecea46547f0ec7ac45fa2ac5fdfce9fce39c2278a3a571e113d",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "tags"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/tags"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1json/schema/properties/tags",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:baa30d145068f472b0b7004a6fcfcab68f52e52bf50769e927b83346fa7df7c6",
+        "criterion": "response_body_property",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/xml",
+          "property_path": [
+            {
+              "kind": "property",
+              "name": "id"
+            }
+          ]
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1xml/schema/properties/id"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/paths/~1widgets~1{id}/get/responses/200/content/application~1xml/schema/properties/id",
+              "required": false
+            }
+          ]
+        }
+      }
+    ],
+    "output_content_type": [
+      {
+        "id": "tr:output_content_type:62f3c6811acbf74f798d0b8b65edec5bcfbd5016c94175dd266ffebae6d280a6",
+        "criterion": "output_content_type",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1json",
+          "/paths/~1widgets~1{id}/get/responses/400/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:246906643eb72361565351477f528cc4356ca9024b4fa10400fa218465d75537",
+        "criterion": "output_content_type",
+        "path": "/widgets/{id}",
+        "method": "GET",
+        "target": {
+          "media_type": "application/xml"
+        },
+        "sources": [
+          "/paths/~1widgets~1{id}/get/responses/200/content/application~1xml"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  "counts": {
+    "path": 1,
+    "operation": 2,
+    "parameter": 8,
+    "parameter_value": 7,
+    "input_content_type": 2,
+    "status_code_class": 4,
+    "status_code": 5,
+    "response_body_property": 7,
+    "output_content_type": 2
+  },
+  "total_requirements": 38,
+  "diagnostics": [
+    {
+      "code": "nested_parameter_values_out_of_scope",
+      "severity": "info",
+      "message": "Nested fields/items are not separate whole-parameter enum or boolean obligations.",
+      "source": "/paths/~1widgets~1{id}/post/requestBody/content/application~1json/schema/properties/value",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "nested_parameter_values_out_of_scope",
+      "severity": "info",
+      "message": "Nested fields/items are not separate whole-parameter enum or boolean obligations.",
+      "source": "/paths/~1widgets~1{id}/post/requestBody/content/application~1xml/schema/properties/value",
+      "criteria": [],
+      "affects_completeness": false
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "by_criterion": {
+      "path": true,
+      "operation": true,
+      "parameter": true,
+      "parameter_value": true,
+      "input_content_type": true,
+      "status_code_class": true,
+      "status_code": true,
+      "response_body_property": true,
+      "output_content_type": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "oai-petstore.yaml",
+    "license": "Apache-2.0 repository; example declares MIT",
+    "repository": "OAI/OpenAPI-Specification",
+    "revision": "69d8b7953c3259e243cf746388a0951b89649763",
+    "source_path": "examples/v3.0/petstore.yaml",
+    "git_blob_sha": "7ed987ff63e423bf492e005ffb59c07a0d2caab9",
+    "url": "https://github.com/OAI/OpenAPI-Specification/blob/69d8b7953c3259e243cf746388a0951b89649763/examples/v3.0/petstore.yaml"
+  },
+  {
+    "path": "oai-petstore-expanded.yaml",
+    "license": "Apache-2.0",
+    "repository": "OAI/OpenAPI-Specification",
+    "revision": "69d8b7953c3259e243cf746388a0951b89649763",
+    "source_path": "examples/v3.0/petstore-expanded.yaml",
+    "git_blob_sha": "7e5bff0efab25943f95f2b767bfd351e6246aea3",
+    "url": "https://github.com/OAI/OpenAPI-Specification/blob/69d8b7953c3259e243cf746388a0951b89649763/examples/v3.0/petstore-expanded.yaml"
+  },
+  {
+    "path": "oai-3.1-mega.yaml",
+    "license": "Apache-2.0",
+    "repository": "OAI/OpenAPI-Specification",
+    "revision": "69d8b7953c3259e243cf746388a0951b89649763",
+    "source_path": "tests/v3.1/pass/mega.yaml",
+    "git_blob_sha": "8838c03a6d486ace15879a369b6880b604d5cab0",
+    "url": "https://github.com/OAI/OpenAPI-Specification/blob/69d8b7953c3259e243cf746388a0951b89649763/tests/v3.1/pass/mega.yaml"
+  },
+  {
+    "path": "restats-petstore.json",
+    "license": "MIT",
+    "repository": "SeUniVr/restats",
+    "revision": "59c2c3d32a325ff5d878d8f270292bc8b0846512",
+    "source_path": "example/petstore.json",
+    "git_blob_sha": "fc86be664fc3639b9308401ef2f5b91d30ee3b1a",
+    "url": "https://github.com/SeUniVr/restats/blob/59c2c3d32a325ff5d878d8f270292bc8b0846512/example/petstore.json"
+  }
+]

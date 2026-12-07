@@ -21,7 +21,7 @@ tr-generator = "tr_generator.cli:main"
 include = ["tr_generator*"]
 
 [tool.setuptools.package-data]
-tr_generator = ["py.typed", "validation_schemas/*.json", "validation_schemas/*.md"]
+tr_generator = ["py.typed", "validation_schemas/*.json", "validation_schemas/*.md", "validation_schemas/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

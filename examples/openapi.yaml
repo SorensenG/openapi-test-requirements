@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info: {title: Manually checked core fixture, version: '1.0'}
+paths:
+  /widgets/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string}
+      - name: mode
+        in: query
+        schema: {type: string, enum: [old, inherited]}
+    get:
+      parameters:
+        - name: mode
+          in: query
+          schema: {type: string, enum: [fast, slow]}
+        - name: enabled
+          in: query
+          required: true
+          schema: {type: boolean}
+        - name: X-Trace
+          in: header
+          schema: {type: string}
+        - name: session
+          in: cookie
+          schema: {type: string, enum: [guest]}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {type: string}
+                  profile:
+                    type: object
+                    properties:
+                      label: {type: string}
+                  tags:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: {type: string}
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  id: {type: string}
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: {type: string}
+        '500': {description: Failure}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, properties: {value: {type: boolean}}}
+          application/xml:
+            schema: {type: object, properties: {value: {type: boolean}}}
+      responses:
+        '201': {description: Created}
+        '409': {description: Conflict}
