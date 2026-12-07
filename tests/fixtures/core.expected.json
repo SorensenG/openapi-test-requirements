@@ -1,0 +1,56 @@
+{
+  "path": [["/widgets/{id}", null, {}]],
+  "operation": [
+    ["/widgets/{id}", "GET", {}],
+    ["/widgets/{id}", "POST", {}]
+  ],
+  "parameter": [
+    ["/widgets/{id}", "GET", {"in": "path", "name": "id"}],
+    ["/widgets/{id}", "GET", {"in": "query", "name": "mode"}],
+    ["/widgets/{id}", "GET", {"in": "query", "name": "enabled"}],
+    ["/widgets/{id}", "GET", {"in": "header", "name": "X-Trace"}],
+    ["/widgets/{id}", "GET", {"in": "cookie", "name": "session"}],
+    ["/widgets/{id}", "POST", {"in": "path", "name": "id"}],
+    ["/widgets/{id}", "POST", {"in": "query", "name": "mode"}],
+    ["/widgets/{id}", "POST", {"in": "body", "name": "$body"}]
+  ],
+  "parameter_value": [
+    ["/widgets/{id}", "GET", {"in": "query", "name": "mode", "value": "fast"}],
+    ["/widgets/{id}", "GET", {"in": "query", "name": "mode", "value": "slow"}],
+    ["/widgets/{id}", "GET", {"in": "query", "name": "enabled", "value": false}],
+    ["/widgets/{id}", "GET", {"in": "query", "name": "enabled", "value": true}],
+    ["/widgets/{id}", "GET", {"in": "cookie", "name": "session", "value": "guest"}],
+    ["/widgets/{id}", "POST", {"in": "query", "name": "mode", "value": "old"}],
+    ["/widgets/{id}", "POST", {"in": "query", "name": "mode", "value": "inherited"}]
+  ],
+  "input_content_type": [
+    ["/widgets/{id}", "POST", {"media_type": "application/json"}],
+    ["/widgets/{id}", "POST", {"media_type": "application/xml"}]
+  ],
+  "status_code_class": [
+    ["/widgets/{id}", "GET", {"class": "successful"}],
+    ["/widgets/{id}", "GET", {"class": "erroneous"}],
+    ["/widgets/{id}", "POST", {"class": "successful"}],
+    ["/widgets/{id}", "POST", {"class": "erroneous"}]
+  ],
+  "status_code": [
+    ["/widgets/{id}", "GET", {"status": "200"}],
+    ["/widgets/{id}", "GET", {"status": "400"}],
+    ["/widgets/{id}", "GET", {"status": "500"}],
+    ["/widgets/{id}", "POST", {"status": "201"}],
+    ["/widgets/{id}", "POST", {"status": "409"}]
+  ],
+  "response_body_property": [
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "property", "name": "id"}]}],
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "property", "name": "profile"}]}],
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "property", "name": "profile"}, {"kind": "property", "name": "label"}]}],
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "property", "name": "tags"}]}],
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "property", "name": "tags"}, {"kind": "items"}, {"kind": "property", "name": "name"}]}],
+    ["/widgets/{id}", "GET", {"response": "200", "media_type": "application/xml", "property_path": [{"kind": "property", "name": "id"}]}],
+    ["/widgets/{id}", "GET", {"response": "400", "media_type": "application/json", "property_path": [{"kind": "property", "name": "message"}]}]
+  ],
+  "output_content_type": [
+    ["/widgets/{id}", "GET", {"media_type": "application/json"}],
+    ["/widgets/{id}", "GET", {"media_type": "application/xml"}]
+  ]
+}
