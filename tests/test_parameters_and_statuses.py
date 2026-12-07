@@ -20,6 +20,15 @@ def test_all_eight_http_methods(document: dict, method: str) -> None:
     ]
 
 
+def test_get_body_retained_but_semantics_are_explicitly_incomplete(document: dict) -> None:
+    document["paths"]["/items"]["get"]["requestBody"] = {
+        "content": {"application/json": {"schema": {"type": "boolean"}}}
+    }
+    catalog = generate_document(document)
+    assert targets(catalog, "parameter") == [{"in": "body", "name": "$body"}]
+    assert catalog["completeness"]["by_criterion"]["input_content_type"] is False
+
+
 @pytest.mark.parametrize(
     "schema,expected",
     [

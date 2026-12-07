@@ -68,6 +68,11 @@ OpenAPI's reserved header definitions Accept, Content-Type and Authorization are
 ignored, with informational diagnostics, as required by the Parameter Object.
 Security schemes do not become parameters or authentication obligations.
 
+Bodies declared on GET, HEAD or DELETE are retained, but these methods have
+undefined or discouraged body semantics across the supported HTTP/OAS versions.
+Emit an incompleteness warning for the three affected input criteria instead of
+asserting that the resulting obligations are operationally unambiguous.
+
 An explicit enum restricts a boolean: `type: boolean, enum: [true]` contributes
 only true. Preserve JSON types (true differs from 1; null differs from a string).
 Nullable booleans contribute false/true, with null included only if it is an
@@ -100,7 +105,9 @@ gets an informational diagnostic. 1xx and 3xx do not create a third class.
 `default` covers responses not otherwise declared. It does not prove the presence
 of a successful or erroneous outcome. Do not infer either class from it. Mark
 status-code-class extraction incomplete where default leaves the error universe
-ambiguous. Range responses do support their corresponding success/error class,
+ambiguous. If an explicit error is already documented, both classes are known
+and default cannot add a third class; that criterion remains complete. Range
+responses do support their corresponding success/error class,
 but do not identify which concrete statuses are possible. Retain `2XX`, `4XX`,
 etc. as symbolic status-code requirements and mark that criterion incomplete.
 Do not expand a range into 100 invented status codes. This symbolic selector
@@ -123,6 +130,10 @@ its parent schema's required list; this annotation does not claim global
 requiredness across alternatives. Write-only response properties are excluded
 with a diagnostic; read-only properties remain included. Do not generate
 separate absence, value, boundary, type, or authentication requirements.
+
+Write-only annotations appearing conditionally in oneOf/anyOf alternatives are
+reported as ambiguous. The property remains in the known syntactic catalog and
+response-property extraction is marked incomplete.
 
 An active reference stack is local to a traversal branch. Reusing a schema at two
 different instance paths is valid and must not be suppressed by a global visited

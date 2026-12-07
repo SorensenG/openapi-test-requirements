@@ -159,6 +159,12 @@ class Context:
                         body_decl.pointer,
                         "Body semantics vary across HTTP/OAS versions for this method; "
                         "declared bodies are retained by policy.",
+                        (
+                            Criterion.PARAMETER,
+                            Criterion.PARAMETER_VALUE,
+                            Criterion.INPUT_CONTENT_TYPE,
+                        ),
+                        incomplete=True,
                     )
                 responses: list[Response] = []
                 for status in sorted(op_view.data.get("responses", {})):

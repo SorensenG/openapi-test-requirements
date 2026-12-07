@@ -212,3 +212,10 @@ def test_conditional_write_only_property_annotation_reported() -> None:
     catalog = generate_document(doc)
     assert catalog["completeness"]["by_criterion"]["response_body_property"] is False
     assert properties(catalog) == [[prop("a")]]
+
+
+def test_false_response_schema_reported() -> None:
+    catalog = generate_document(response_document(False))
+    assert properties(catalog) == []
+    assert "false_response_schema" in codes(catalog)
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is False

@@ -101,6 +101,26 @@ def test_no_network_reference_resolution(ref: str, monkeypatch: pytest.MonkeyPat
     assert catalog["completeness"]["status"] == "incomplete"
 
 
+def test_finite_candidate_validation_cannot_retrieve_external_schema(
+    document: dict,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def forbidden(*args: object, **kwargs: object) -> None:
+        pytest.fail("The JSON Schema candidate validator attempted network access")
+
+    monkeypatch.setattr(socket.socket, "connect", forbidden)
+    document["paths"]["/items"]["get"]["parameters"] = [
+        {
+            "in": "query",
+            "name": "p",
+            "schema": {"$ref": "https://example.invalid/schema", "enum": [True]},
+        }
+    ]
+    catalog = generate_document(document)
+    assert catalog["completeness"]["status"] == "incomplete"
+    assert catalog["requirements"]["parameter_value"] == []
+
+
 def test_literal_refs_in_example_and_enum_data_are_not_references(document: dict) -> None:
     document["paths"]["/items"]["get"]["parameters"] = [
         {
