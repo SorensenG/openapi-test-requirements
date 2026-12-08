@@ -1,0 +1,18 @@
+{
+  "basis": "manual enumeration frozen before target extraction; existing policy 1.0.0",
+  "counts": {
+    "path": 5,
+    "operation": 9,
+    "parameter": 11,
+    "parameter_value": 0,
+    "input_content_type": 4,
+    "status_code_class": 9,
+    "status_code": 9,
+    "response_body_property": 8,
+    "output_content_type": 10
+  },
+  "total_requirements": 65,
+  "expected_incomplete_criteria": ["response_body_property", "output_content_type"],
+  "output_media_types": {"concrete_operation_media_pairs": 6, "wildcard_operation_media_pairs": 4},
+  "response_schema_scopes": {"generic_objects_without_named_properties": 9, "typed_recursive_array": 1}
+}

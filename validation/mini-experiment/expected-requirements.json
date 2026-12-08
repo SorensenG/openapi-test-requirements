@@ -1,0 +1,98 @@
+{
+  "format": "manual-oracle-v1",
+  "row_fields": ["manual_id", "path", "method", "target", "evidence"],
+  "policy_version": "1.0.0",
+  "source_sha256": "ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda",
+  "created_without_observing_target_extraction": true,
+  "independence_limit": "Same agent as implementation author; not independently reviewed by a second human.",
+  "requirements": {
+    "path": [
+      ["PATH-01", "/api/project/{code}", null, {}, ["/paths/~1api~1project~1{code}"]],
+      ["PATH-02", "/api/subproblem", null, {}, ["/paths/~1api~1subproblem"]],
+      ["PATH-03", "/api/project", null, {}, ["/paths/~1api~1project"]],
+      ["PATH-04", "/api/problem/{code}", null, {}, ["/paths/~1api~1problem~1{code}"]],
+      ["PATH-05", "/api/problem/{code}/all", null, {}, ["/paths/~1api~1problem~1{code}~1all"]]
+    ],
+    "operation": [
+      ["OP-01", "/api/project/{code}", "GET", {}, ["/paths/~1api~1project~1{code}/get"]],
+      ["OP-02", "/api/project/{code}", "PUT", {}, ["/paths/~1api~1project~1{code}/put"]],
+      ["OP-03", "/api/project/{code}", "DELETE", {}, ["/paths/~1api~1project~1{code}/delete"]],
+      ["OP-04", "/api/subproblem", "POST", {}, ["/paths/~1api~1subproblem/post"]],
+      ["OP-05", "/api/project", "POST", {}, ["/paths/~1api~1project/post"]],
+      ["OP-06", "/api/problem/{code}", "GET", {}, ["/paths/~1api~1problem~1{code}/get"]],
+      ["OP-07", "/api/problem/{code}", "POST", {}, ["/paths/~1api~1problem~1{code}/post"]],
+      ["OP-08", "/api/problem/{code}", "DELETE", {}, ["/paths/~1api~1problem~1{code}/delete"]],
+      ["OP-09", "/api/problem/{code}/all", "DELETE", {}, ["/paths/~1api~1problem~1{code}~1all/delete"]]
+    ],
+    "parameter": [
+      ["PAR-01", "/api/project/{code}", "GET", {"in": "path", "name": "code"}, ["/paths/~1api~1project~1{code}/get/parameters/0"]],
+      ["PAR-02", "/api/project/{code}", "PUT", {"in": "path", "name": "code"}, ["/paths/~1api~1project~1{code}/put/parameters/0"]],
+      ["PAR-03", "/api/project/{code}", "PUT", {"in": "body", "name": "$body"}, ["/paths/~1api~1project~1{code}/put/requestBody"]],
+      ["PAR-04", "/api/project/{code}", "DELETE", {"in": "path", "name": "code"}, ["/paths/~1api~1project~1{code}/delete/parameters/0"]],
+      ["PAR-05", "/api/subproblem", "POST", {"in": "body", "name": "$body"}, ["/paths/~1api~1subproblem/post/requestBody"]],
+      ["PAR-06", "/api/project", "POST", {"in": "body", "name": "$body"}, ["/paths/~1api~1project/post/requestBody"]],
+      ["PAR-07", "/api/problem/{code}", "GET", {"in": "path", "name": "code"}, ["/paths/~1api~1problem~1{code}/get/parameters/0"]],
+      ["PAR-08", "/api/problem/{code}", "POST", {"in": "path", "name": "code"}, ["/paths/~1api~1problem~1{code}/post/parameters/0"]],
+      ["PAR-09", "/api/problem/{code}", "POST", {"in": "body", "name": "$body"}, ["/paths/~1api~1problem~1{code}/post/requestBody"]],
+      ["PAR-10", "/api/problem/{code}", "DELETE", {"in": "path", "name": "code"}, ["/paths/~1api~1problem~1{code}/delete/parameters/0"]],
+      ["PAR-11", "/api/problem/{code}/all", "DELETE", {"in": "path", "name": "code"}, ["/paths/~1api~1problem~1{code}~1all/delete/parameters/0"]]
+    ],
+    "parameter_value": [],
+    "input_content_type": [
+      ["ICT-01", "/api/project/{code}", "PUT", {"media_type": "application/json"}, ["/paths/~1api~1project~1{code}/put/requestBody/content/application~1json"]],
+      ["ICT-02", "/api/subproblem", "POST", {"media_type": "application/json"}, ["/paths/~1api~1subproblem/post/requestBody/content/application~1json"]],
+      ["ICT-03", "/api/project", "POST", {"media_type": "application/json"}, ["/paths/~1api~1project/post/requestBody/content/application~1json"]],
+      ["ICT-04", "/api/problem/{code}", "POST", {"media_type": "application/json"}, ["/paths/~1api~1problem~1{code}/post/requestBody/content/application~1json"]]
+    ],
+    "status_code_class": [
+      ["SCL-01", "/api/project/{code}", "GET", {"class": "successful"}, ["/paths/~1api~1project~1{code}/get/responses/200"]],
+      ["SCL-02", "/api/project/{code}", "PUT", {"class": "successful"}, ["/paths/~1api~1project~1{code}/put/responses/200"]],
+      ["SCL-03", "/api/project/{code}", "DELETE", {"class": "successful"}, ["/paths/~1api~1project~1{code}/delete/responses/200"]],
+      ["SCL-04", "/api/subproblem", "POST", {"class": "successful"}, ["/paths/~1api~1subproblem/post/responses/200"]],
+      ["SCL-05", "/api/project", "POST", {"class": "successful"}, ["/paths/~1api~1project/post/responses/200"]],
+      ["SCL-06", "/api/problem/{code}", "GET", {"class": "successful"}, ["/paths/~1api~1problem~1{code}/get/responses/200"]],
+      ["SCL-07", "/api/problem/{code}", "POST", {"class": "successful"}, ["/paths/~1api~1problem~1{code}/post/responses/200"]],
+      ["SCL-08", "/api/problem/{code}", "DELETE", {"class": "successful"}, ["/paths/~1api~1problem~1{code}/delete/responses/200"]],
+      ["SCL-09", "/api/problem/{code}/all", "DELETE", {"class": "successful"}, ["/paths/~1api~1problem~1{code}~1all/delete/responses/200"]]
+    ],
+    "status_code": [
+      ["SC-01", "/api/project/{code}", "GET", {"status": "200"}, ["/paths/~1api~1project~1{code}/get/responses/200"]],
+      ["SC-02", "/api/project/{code}", "PUT", {"status": "200"}, ["/paths/~1api~1project~1{code}/put/responses/200"]],
+      ["SC-03", "/api/project/{code}", "DELETE", {"status": "200"}, ["/paths/~1api~1project~1{code}/delete/responses/200"]],
+      ["SC-04", "/api/subproblem", "POST", {"status": "200"}, ["/paths/~1api~1subproblem/post/responses/200"]],
+      ["SC-05", "/api/project", "POST", {"status": "200"}, ["/paths/~1api~1project/post/responses/200"]],
+      ["SC-06", "/api/problem/{code}", "GET", {"status": "200"}, ["/paths/~1api~1problem~1{code}/get/responses/200"]],
+      ["SC-07", "/api/problem/{code}", "POST", {"status": "200"}, ["/paths/~1api~1problem~1{code}/post/responses/200"]],
+      ["SC-08", "/api/problem/{code}", "DELETE", {"status": "200"}, ["/paths/~1api~1problem~1{code}/delete/responses/200"]],
+      ["SC-09", "/api/problem/{code}/all", "DELETE", {"status": "200"}, ["/paths/~1api~1problem~1{code}~1all/delete/responses/200"]]
+    ],
+    "response_body_property": [
+      ["RBP-01", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "idx"}]}, ["/components/schemas/Problem/properties/idx"]],
+      ["RBP-02", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "title"}]}, ["/components/schemas/Problem/properties/title"]],
+      ["RBP-03", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "project"}]}, ["/components/schemas/Problem/properties/project"]],
+      ["RBP-04", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "problemCode"}]}, ["/components/schemas/Problem/properties/problemCode"]],
+      ["RBP-05", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "project"}, {"kind": "property", "name": "idx"}]}, ["/components/schemas/Project/properties/idx"]],
+      ["RBP-06", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "project"}, {"kind": "property", "name": "code"}]}, ["/components/schemas/Project/properties/code"]],
+      ["RBP-07", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "project"}, {"kind": "property", "name": "title"}]}, ["/components/schemas/Project/properties/title", "/components/schemas/Project/required/0"]],
+      ["RBP-08", "/api/problem/{code}", "GET", {"response": "200", "media_type": "application/json", "property_path": [{"kind": "items"}, {"kind": "property", "name": "project"}, {"kind": "property", "name": "problem"}]}, ["/components/schemas/Project/properties/problem"]]
+    ],
+    "output_content_type": [
+      ["OCT-01", "/api/project/{code}", "GET", {"media_type": "application/json"}, ["/paths/~1api~1project~1{code}/get/responses/200/content/application~1json"]],
+      ["OCT-02", "/api/project/{code}", "GET", {"media_type": "application/xml"}, ["/paths/~1api~1project~1{code}/get/responses/200/content/application~1xml"]],
+      ["OCT-03", "/api/project/{code}", "PUT", {"media_type": "application/json"}, ["/paths/~1api~1project~1{code}/put/responses/200/content/application~1json"]],
+      ["OCT-04", "/api/project/{code}", "DELETE", {"media_type": "*/*"}, ["/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*"]],
+      ["OCT-05", "/api/subproblem", "POST", {"media_type": "application/json"}, ["/paths/~1api~1subproblem/post/responses/200/content/application~1json"]],
+      ["OCT-06", "/api/project", "POST", {"media_type": "application/json"}, ["/paths/~1api~1project/post/responses/200/content/application~1json"]],
+      ["OCT-07", "/api/problem/{code}", "GET", {"media_type": "application/json"}, ["/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json"]],
+      ["OCT-08", "/api/problem/{code}", "POST", {"media_type": "*/*"}, ["/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*"]],
+      ["OCT-09", "/api/problem/{code}", "DELETE", {"media_type": "*/*"}, ["/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*"]],
+      ["OCT-10", "/api/problem/{code}/all", "DELETE", {"media_type": "*/*"}, ["/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*"]]
+    ]
+  },
+  "all_parameter_requirements_are_required": true,
+  "status_class_basis": "documented",
+  "response_property_required_in_immediate_parent": {
+    "RBP-01": false, "RBP-02": false, "RBP-03": false, "RBP-04": false,
+    "RBP-05": false, "RBP-06": false, "RBP-07": true, "RBP-08": false
+  }
+}

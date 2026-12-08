@@ -1,0 +1,26 @@
+{
+  "stage": "manual oracle frozen before first target extraction in this validation",
+  "oracle_files_sha256": {
+    "protocol.md": "a355a598922a1ceb6064fc1936cfc1923f4512cda8ca79f4b93f99c719ac3008",
+    "expected-requirements.json": "bd2824c9f0d29d196423a53245798531c83a4ae136e612160de0535596b70d04",
+    "expected-counts.json": "432923986b6a0b8fc0dd61eafecc3071e9154439bf69caad71479e5ebce4219d",
+    "provenance.json": "48442837e6112f38ed5222f57f71a3dd0b5c85d689156f9ed9273c9f99761345",
+    "input/openapi.original.json": "ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda"
+  },
+  "expected_counts": {
+    "path": 5,
+    "operation": 9,
+    "parameter": 11,
+    "parameter_value": 0,
+    "input_content_type": 4,
+    "status_code_class": 9,
+    "status_code": 9,
+    "response_body_property": 8,
+    "output_content_type": 10
+  },
+  "expected_total": 65,
+  "manual_evidence_pointers_resolved": true,
+  "manual_ids_unique": true,
+  "generator_result_consulted_for_oracle": false,
+  "second_human_review_performed": false
+}
