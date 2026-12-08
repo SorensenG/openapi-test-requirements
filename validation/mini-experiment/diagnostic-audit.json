@@ -1,0 +1,362 @@
+{
+  "diagnostics": [
+    {
+      "audit_id": "D01",
+      "diagnostic": {
+        "code": "circular_schema_reference",
+        "severity": "warning",
+        "message": "Recursive schema edge was cut; unbounded instance paths are not fully enumerated.",
+        "source": "/components/schemas/Problem",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "GET /api/problem/{code}; 200; application/json; [].project.problem[]",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref",
+        "/components/schemas/Problem/properties/project/$ref",
+        "/components/schemas/Project/properties/problem/items/$ref"
+      ],
+      "assessment": "Confirmed cycle Problem.project -> Project.problem.items -> Problem."
+    },
+    {
+      "audit_id": "D02",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1problem~1{code}/delete/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}/delete/responses",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/delete/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D03",
+      "diagnostic": {
+        "code": "wildcard_media_type",
+        "severity": "warning",
+        "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+        "source": "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*",
+        "criteria": [
+          "output_content_type"
+        ],
+        "affects_completeness": true
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*"
+      ],
+      "assessment": "The literal content key is */*; concrete output media are not enumerated."
+    },
+    {
+      "audit_id": "D04",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1problem~1{code}/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}/get/responses",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/get/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D05",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1problem~1{code}/post/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}/post/responses",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/post/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D06",
+      "diagnostic": {
+        "code": "wildcard_media_type",
+        "severity": "warning",
+        "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+        "source": "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*",
+        "criteria": [
+          "output_content_type"
+        ],
+        "affects_completeness": true
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*"
+      ],
+      "assessment": "The literal content key is */*; concrete output media are not enumerated."
+    },
+    {
+      "audit_id": "D07",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1problem~1{code}~1all/delete/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}~1all/delete/responses",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}~1all/delete/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D08",
+      "diagnostic": {
+        "code": "wildcard_media_type",
+        "severity": "warning",
+        "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+        "source": "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*",
+        "criteria": [
+          "output_content_type"
+        ],
+        "affects_completeness": true
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*",
+      "evidence": [
+        "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*"
+      ],
+      "assessment": "The literal content key is */*; concrete output media are not enumerated."
+    },
+    {
+      "audit_id": "D09",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1project/post/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1project/post/responses",
+      "evidence": [
+        "/paths/~1api~1project/post/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D10",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1project~1{code}/delete/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1project~1{code}/delete/responses",
+      "evidence": [
+        "/paths/~1api~1project~1{code}/delete/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D11",
+      "diagnostic": {
+        "code": "wildcard_media_type",
+        "severity": "warning",
+        "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+        "source": "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*",
+        "criteria": [
+          "output_content_type"
+        ],
+        "affects_completeness": true
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*",
+      "evidence": [
+        "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*"
+      ],
+      "assessment": "The literal content key is */*; concrete output media are not enumerated."
+    },
+    {
+      "audit_id": "D12",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1project~1{code}/get/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1project~1{code}/get/responses",
+      "evidence": [
+        "/paths/~1api~1project~1{code}/get/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D13",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1project~1{code}/put/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1project~1{code}/put/responses",
+      "evidence": [
+        "/paths/~1api~1project~1{code}/put/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    },
+    {
+      "audit_id": "D14",
+      "diagnostic": {
+        "code": "error_response_undocumented",
+        "severity": "info",
+        "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+        "source": "/paths/~1api~1subproblem/post/responses",
+        "criteria": [],
+        "affects_completeness": false
+      },
+      "investigated": true,
+      "source_supports_diagnostic": true,
+      "scope": "/paths/~1api~1subproblem/post/responses",
+      "evidence": [
+        "/paths/~1api~1subproblem/post/responses"
+      ],
+      "assessment": "Only 200 is documented. This does not establish absence of runtime errors."
+    }
+  ],
+  "generic_response_schema_gaps": [
+    {
+      "method": "GET",
+      "path": "/api/project/{code}",
+      "response": "200",
+      "media_type": "application/json",
+      "source": "/paths/~1api~1project~1{code}/get/responses/200/content/application~1json/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/project/{code}",
+      "response": "200",
+      "media_type": "application/xml",
+      "source": "/paths/~1api~1project~1{code}/get/responses/200/content/application~1xml/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/project/{code}",
+      "response": "200",
+      "media_type": "application/json",
+      "source": "/paths/~1api~1project~1{code}/put/responses/200/content/application~1json/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/project/{code}",
+      "response": "200",
+      "media_type": "*/*",
+      "source": "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/subproblem",
+      "response": "200",
+      "media_type": "application/json",
+      "source": "/paths/~1api~1subproblem/post/responses/200/content/application~1json/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/project",
+      "response": "200",
+      "media_type": "application/json",
+      "source": "/paths/~1api~1project/post/responses/200/content/application~1json/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/problem/{code}",
+      "response": "200",
+      "media_type": "*/*",
+      "source": "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/problem/{code}",
+      "response": "200",
+      "media_type": "*/*",
+      "source": "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/problem/{code}/all",
+      "response": "200",
+      "media_type": "*/*",
+      "source": "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*/schema",
+      "documented_named_properties": 0,
+      "actual_response_properties": "unknown from this contract",
+      "distinct_underspecification_diagnostic_emitted": false
+    }
+  ],
+  "warning_count": 5,
+  "information_count": 9
+}

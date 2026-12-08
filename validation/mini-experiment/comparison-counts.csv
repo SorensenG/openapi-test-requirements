@@ -1,0 +1,10 @@
+criterion,expected,extracted,matched,extra,missing,policy_completeness,zero_domain_note
+path,5,5,5,0,0,True,
+operation,9,9,9,0,0,True,
+parameter,11,11,11,0,0,True,
+parameter_value,0,0,0,0,0,True,no documented enum/boolean parameter
+input_content_type,4,4,4,0,0,True,
+status_code_class,9,9,9,0,0,True,
+status_code,9,9,9,0,0,True,
+response_body_property,8,8,8,0,0,False,
+output_content_type,10,10,10,0,0,False,

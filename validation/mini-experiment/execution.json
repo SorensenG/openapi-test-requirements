@@ -1,0 +1,72 @@
+{
+  "executed_at_utc": "2026-12-08T00:34:53.047710+00:00",
+  "generator_commit": "e8a9318a0f46eb5bc6b2cd62b32e5bf43e312fd4",
+  "oracle_freeze_commit": "56c46d74f5892657f924432aaedb30acfacb60ed",
+  "python": "3.12.14",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "dependency_versions": {
+    "openapi-test-requirements": "0.1.0",
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.25.1",
+    "referencing": "0.37.0",
+    "jsonschema-specifications": "2025.9.1",
+    "rpds-py": "0.30.0"
+  },
+  "configuration": {
+    "max_schema_depth": 64
+  },
+  "runs": [
+    {
+      "label": "primary",
+      "python_hash_seed": "0",
+      "command": [
+        "python",
+        "-m",
+        "tr_generator",
+        "generate",
+        "validation/mini-experiment/input/openapi.original.json",
+        "--output",
+        "validation/mini-experiment/actual/catalog.json",
+        "--summary",
+        "validation/mini-experiment/actual/summary.txt",
+        "--max-schema-depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_sha256": "9518d956d5f18d036258cf1e2e6b6238fcfc389d3263b9047218da553bf48236",
+      "catalog_sha256": "203a00ea9c11fae31eee9d19cf09c232881a7eee4d7703c5eabbe99a26072ba9",
+      "summary_sha256": "9518d956d5f18d036258cf1e2e6b6238fcfc389d3263b9047218da553bf48236"
+    },
+    {
+      "label": "repeat",
+      "python_hash_seed": "17",
+      "command": [
+        "python",
+        "-m",
+        "tr_generator",
+        "generate",
+        "validation/mini-experiment/input/openapi.original.json",
+        "--output",
+        "validation/mini-experiment/actual/catalog.repeat.json",
+        "--summary",
+        "validation/mini-experiment/actual/summary.repeat.txt",
+        "--max-schema-depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_sha256": "9518d956d5f18d036258cf1e2e6b6238fcfc389d3263b9047218da553bf48236",
+      "catalog_sha256": "203a00ea9c11fae31eee9d19cf09c232881a7eee4d7703c5eabbe99a26072ba9",
+      "summary_sha256": "9518d956d5f18d036258cf1e2e6b6238fcfc389d3263b9047218da553bf48236"
+    }
+  ],
+  "catalogs_byte_identical": true,
+  "summaries_byte_identical": true,
+  "code_unchanged_from_generator_commit": true,
+  "main_ref_at_execution": "e8a9318a0f46eb5bc6b2cd62b32e5bf43e312fd4",
+  "input_sha256_matches": true,
+  "generator_reported_version": "0.1.0",
+  "generator_reported_policy": "1.0.0"
+}

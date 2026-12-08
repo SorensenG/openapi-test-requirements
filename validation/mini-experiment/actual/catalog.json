@@ -1,0 +1,1227 @@
+{
+  "openapi_version": "3.0.1",
+  "input_sha256": "ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda",
+  "generator_version": "0.1.0",
+  "extraction_policy_version": "1.0.0",
+  "configuration": {
+    "max_schema_depth": 64
+  },
+  "validation": {
+    "status": "valid",
+    "scope": "offline_structural_and_focused_semantic_checks"
+  },
+  "requirements": {
+    "path": [
+      {
+        "id": "tr:path:2cb1038d8676f97a34e8716c1bf2dfd5cb7de83ebb94e0ac6c3b85a98502d76f",
+        "criterion": "path",
+        "path": "/api/problem/{code}",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:path:c25879e65ddcd238fdfbae2dc76ef8403867fadfd3ac76db06f361876c89dcac",
+        "criterion": "path",
+        "path": "/api/problem/{code}/all",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:path:2f92f397152a0276abba1f18d1b2d8ce880f0205dd0ee26bc5839565db031081",
+        "criterion": "path",
+        "path": "/api/project",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:path:5a4b4ba2464a9d8c45601a30994846fe85072d4029c36f9a3f136124cadbe9a5",
+        "criterion": "path",
+        "path": "/api/project/{code}",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project~1{code}"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:path:11f015bbd2a0a6856da1241dd3daae93ab2974cee0613977daa50c6b6837564a",
+        "criterion": "path",
+        "path": "/api/subproblem",
+        "method": null,
+        "target": {},
+        "sources": [
+          "/paths/~1api~1subproblem"
+        ],
+        "metadata": {}
+      }
+    ],
+    "operation": [
+      {
+        "id": "tr:operation:b1fb9f401122ff4ac0b0b51d5fd97b2ccaa1bf3d30820788264fc69ce693d936",
+        "criterion": "operation",
+        "path": "/api/problem/{code}",
+        "method": "DELETE",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}/delete"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:adf89ce3e02de6523e8fd764fd1aa2b54285b04c88475c43a12afa25bf107d32",
+        "criterion": "operation",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}/get"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:673cfd2c8a1a750e511610413e8dfd549251a0dedd68452c8064b0cd57e494fc",
+        "criterion": "operation",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:9b35af4787335b5904f7f4a95ca7372610573434ceb3add446cf0fa570730775",
+        "criterion": "operation",
+        "path": "/api/problem/{code}/all",
+        "method": "DELETE",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all/delete"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:c75831ca3701e50cc5d55cc056ce1ad6228e9e8281dd1387a69db70998003fa7",
+        "criterion": "operation",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project/post"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:a8f7b79d041f3f547dfa36d9ad36d8ff937d24eba5b4bdffa7336da0cf83392a",
+        "criterion": "operation",
+        "path": "/api/project/{code}",
+        "method": "DELETE",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project~1{code}/delete"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:cec43314c0a1278e2b7cb67ae0dbad4bf6ed63bd3703105c9b10207ccee1884b",
+        "criterion": "operation",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project~1{code}/get"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:694c7a25f2418b6d885ed9a617c1ce4d2130f86f918b1af1a93bae2ea3b3ddf0",
+        "criterion": "operation",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1project~1{code}/put"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:operation:d8943a444e9c07b173f593e7ac765d762756e883282a0723d008785eb2bcd6d4",
+        "criterion": "operation",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {},
+        "sources": [
+          "/paths/~1api~1subproblem/post"
+        ],
+        "metadata": {}
+      }
+    ],
+    "parameter": [
+      {
+        "id": "tr:parameter:52b4c0e10c007a96e280d333f2bcc3596343ede877e05a28a8d191e6e44e33a5",
+        "criterion": "parameter",
+        "path": "/api/problem/{code}",
+        "method": "DELETE",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/delete/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:362dd6b91e1ea43bc8aded78c143ce500ac48b6921b6dc1bdd6670235d33f0d0",
+        "criterion": "parameter",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/get/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:aab46a68c57a1cb2c982f1e85dc0d8d1cf2266ddd7b592457e4231e780ff6474",
+        "criterion": "parameter",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "in": "body",
+          "name": "$body"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/requestBody"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:531a45ce2cdd8bd5fb502f22f891b8d7c84485f56397338984954385dc70a53b",
+        "criterion": "parameter",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:582afb7c0d8129596ec4a4717ab8a5553f706b7762e24b46903c9de92cacb0b3",
+        "criterion": "parameter",
+        "path": "/api/problem/{code}/all",
+        "method": "DELETE",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all/delete/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:fe75034432272ae9496830f6cd5b943cfb6ef5579d3fed16f3eb0049c23789b8",
+        "criterion": "parameter",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {
+          "in": "body",
+          "name": "$body"
+        },
+        "sources": [
+          "/paths/~1api~1project/post/requestBody"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:64ab6857f1cb8551a637581c486068fc96109577a15e774926cc69b3a5736349",
+        "criterion": "parameter",
+        "path": "/api/project/{code}",
+        "method": "DELETE",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/delete/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:a068f0fb2c49d93c425b8660ad6f636d3a25b47e40b2067d0babe8e87cf40b85",
+        "criterion": "parameter",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/get/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:4c391a5a254bd101431aebed1bee47f09fe99debc42f972487f41ca7a4e223b0",
+        "criterion": "parameter",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "in": "body",
+          "name": "$body"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/requestBody"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:134badddaa8e8860620149b8808c764b28df475c43d4d1a866e37ec46722d7c2",
+        "criterion": "parameter",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "in": "path",
+          "name": "code"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/parameters/0"
+        ],
+        "metadata": {
+          "required": true
+        }
+      },
+      {
+        "id": "tr:parameter:55284dce309f79617b0d1e8b980c32c840c747d1d04bb2857919e99e5318bb4e",
+        "criterion": "parameter",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {
+          "in": "body",
+          "name": "$body"
+        },
+        "sources": [
+          "/paths/~1api~1subproblem/post/requestBody"
+        ],
+        "metadata": {
+          "required": true
+        }
+      }
+    ],
+    "parameter_value": [],
+    "input_content_type": [
+      {
+        "id": "tr:input_content_type:be39527f90bb0be6f728c6dedfca94b412c3fc1d2f78fb70ae4688b536ab66cc",
+        "criterion": "input_content_type",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/requestBody/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:input_content_type:6b91c5c37b38b3714aa415ea61b92547fd103ab7ca2de13bec2f657b77de41ff",
+        "criterion": "input_content_type",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1project/post/requestBody/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:input_content_type:0f1c2c1407cbe06d81657cc64bf3ac756ba8bf9cb7263bb04aeac8627b773927",
+        "criterion": "input_content_type",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/requestBody/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:input_content_type:491a5e25e16882dd17600801df9e67ce03526e2c0ace26f7cdcc5eda4a64dbd9",
+        "criterion": "input_content_type",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1subproblem/post/requestBody/content/application~1json"
+        ],
+        "metadata": {}
+      }
+    ],
+    "status_code_class": [
+      {
+        "id": "tr:status_code_class:1cb0892eebd7b941edad1469555907f35c3a84e3dff43ee9b495f890c478af9b",
+        "criterion": "status_code_class",
+        "path": "/api/problem/{code}",
+        "method": "DELETE",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/delete/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:d29833c9140f1783ab37b2aaba55fd7d2570fa355e5db7bca85197d390f6b155",
+        "criterion": "status_code_class",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/get/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:bebf0e466d5ba0d54a7e99b33fb88e2706133e0aa1e57408f68d5a88da8936a4",
+        "criterion": "status_code_class",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:08fd3064709173959b13ce01dfd1f4b4ff5b8a122c7d08033ba289e3f750c47a",
+        "criterion": "status_code_class",
+        "path": "/api/problem/{code}/all",
+        "method": "DELETE",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all/delete/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:e0380e2bc7a56bd5d67a04b4f731ae7555a238065103e66c9a53c6563900efa0",
+        "criterion": "status_code_class",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1project/post/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:9a789f7a494b9938e09e49e428e75652deb7a80f45439d04ac21052f83f9cf51",
+        "criterion": "status_code_class",
+        "path": "/api/project/{code}",
+        "method": "DELETE",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/delete/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:3ace5c4ababd625b33029c9ad2eee51de38cdd47a9ffaf10dfa63220cd97ed08",
+        "criterion": "status_code_class",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/get/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:efe30148e5ec5a67621f60b9ec0c4b06a0d5e15d248109c0cb84186b4b5864cd",
+        "criterion": "status_code_class",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      },
+      {
+        "id": "tr:status_code_class:16f1db205c002d99dafb0d2704de1443542eaa63e2c893aa36395b5ad832c432",
+        "criterion": "status_code_class",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {
+          "class": "successful"
+        },
+        "sources": [
+          "/paths/~1api~1subproblem/post/responses/200"
+        ],
+        "metadata": {
+          "basis": "documented"
+        }
+      }
+    ],
+    "status_code": [
+      {
+        "id": "tr:status_code:8bf7d7bad5e70b2729146afea0f87cdca8573add005668e72ef3dddb65fa24c0",
+        "criterion": "status_code",
+        "path": "/api/problem/{code}",
+        "method": "DELETE",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/delete/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:bd107d755d1008d2ce2f5af8b8c668c731a888bc3c119db35bbfa18594ecbffa",
+        "criterion": "status_code",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/get/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:9b7ab42fcc5e76156f3b5f0d7a7a0811fbbdebdf11bb4a4da30a323b5884548e",
+        "criterion": "status_code",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:64ba12a650aeebdb0dc2a3baf7c12c08b52b3fbc3002c33821a30cfe53d99356",
+        "criterion": "status_code",
+        "path": "/api/problem/{code}/all",
+        "method": "DELETE",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all/delete/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:839b01d0b94f37735b881b2de10bb7670c0da6c17016f55f294607f2013c5f88",
+        "criterion": "status_code",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1project/post/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:28e3cd79468c1670335e9f76af38a04abfe86eaf8d8db0ae1db6158bb1579b7d",
+        "criterion": "status_code",
+        "path": "/api/project/{code}",
+        "method": "DELETE",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/delete/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:1cbae42f6c8df759d3a9b9aa079a4a5210120c09a21638ff7fcec636eb85d72c",
+        "criterion": "status_code",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/get/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:6594efa8d2d15ffa28acd4d6644c21dff86f7821681c5fefe5ce470513afc201",
+        "criterion": "status_code",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/responses/200"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:status_code:c9e82766e0a5f53aec183a5786d6a9f53287ba8b93878254f45d24d9f4d9994d",
+        "criterion": "status_code",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {
+          "status": "200"
+        },
+        "sources": [
+          "/paths/~1api~1subproblem/post/responses/200"
+        ],
+        "metadata": {}
+      }
+    ],
+    "response_body_property": [
+      {
+        "id": "tr:response_body_property:a0c194c5c13f22e8746b7391a3904ef260839f2d3ee495316ab76e456e4f2702",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "idx"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/idx",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Problem/properties/idx",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:6adad7331f7ba506fab47a67007049d816249bbbcaac72b5205bc983158b80b4",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "problemCode"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/problemCode",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Problem/properties/problemCode",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:05b981cec909a1e62c5b67afbf3bca6d929f93a2c8a5c0d03ccacc20ca45f8d5",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            },
+            {
+              "kind": "property",
+              "name": "code"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/project",
+          "/components/schemas/Problem/properties/project/$ref",
+          "/components/schemas/Project/properties/code",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Project/properties/code",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:b3f9a31ef2137ca054283bb6936aba644ad59819a6fba6cc66fba76bc9f23404",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            },
+            {
+              "kind": "property",
+              "name": "idx"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/project",
+          "/components/schemas/Problem/properties/project/$ref",
+          "/components/schemas/Project/properties/idx",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Project/properties/idx",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:d0277b2642c05f2024a66c2068d33fbee5bab5567d7f26c7c658c15b8c412838",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            },
+            {
+              "kind": "property",
+              "name": "problem"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/project",
+          "/components/schemas/Problem/properties/project/$ref",
+          "/components/schemas/Project/properties/problem",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Project/properties/problem",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:87d11c4cafcab0ae2aa3887b3a97606e23e3930954af8973d5a032f6faca3711",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            },
+            {
+              "kind": "property",
+              "name": "title"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/project",
+          "/components/schemas/Problem/properties/project/$ref",
+          "/components/schemas/Project/properties/title",
+          "/components/schemas/Project/required/0",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Project/properties/title",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:5de4efb80033d6f8183597dba1e0e59d65785094c75c4db74042240fbca1e5f7",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/project",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Problem/properties/project",
+              "required": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "tr:response_body_property:536e3432aff00bb32bbcc1ce6dc52188cae74a9d850169ffe00d1bbe9de107c9",
+        "criterion": "response_body_property",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "response": "200",
+          "media_type": "application/json",
+          "property_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "title"
+            }
+          ]
+        },
+        "sources": [
+          "/components/schemas/Problem/properties/title",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items",
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json/schema/items/$ref"
+        ],
+        "metadata": {
+          "declarations": [
+            {
+              "source": "/components/schemas/Problem/properties/title",
+              "required": false
+            }
+          ]
+        }
+      }
+    ],
+    "output_content_type": [
+      {
+        "id": "tr:output_content_type:2d605863855b89d9d73486d2e391627b994768e553327d29580e87b0640426fd",
+        "criterion": "output_content_type",
+        "path": "/api/problem/{code}",
+        "method": "DELETE",
+        "target": {
+          "media_type": "*/*"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:d8d2f14039f19228787115963102cb88bf42765515ec7894a26debddc1a16e4e",
+        "criterion": "output_content_type",
+        "path": "/api/problem/{code}",
+        "method": "GET",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/get/responses/200/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:f5461b77d1e041a8f631ef9e729e4b174996997bed853628a29c2ec01c4fa4b3",
+        "criterion": "output_content_type",
+        "path": "/api/problem/{code}",
+        "method": "POST",
+        "target": {
+          "media_type": "*/*"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:10335db1393cfc5b5499fa0e638e3875e6b7c3651fdbc8d6845d3fc3636f246f",
+        "criterion": "output_content_type",
+        "path": "/api/problem/{code}/all",
+        "method": "DELETE",
+        "target": {
+          "media_type": "*/*"
+        },
+        "sources": [
+          "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:afea567c5c7982d21c7b20c4755b587f1b0b96c16e78d625878681fa7536400d",
+        "criterion": "output_content_type",
+        "path": "/api/project",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1project/post/responses/200/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:20b7600b95d4ef59acd09eccb99d8c7d6ed6ece4d6dec07f393c2349509fa659",
+        "criterion": "output_content_type",
+        "path": "/api/project/{code}",
+        "method": "DELETE",
+        "target": {
+          "media_type": "*/*"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:94adfd47e1dcecd24181d74904772ec15746262d732121529bead2e8f958890a",
+        "criterion": "output_content_type",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/get/responses/200/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:702e5aafd6ade1b43ab876751a5dc2aabdd0fb6887c5d1468f8a6a453be2412f",
+        "criterion": "output_content_type",
+        "path": "/api/project/{code}",
+        "method": "GET",
+        "target": {
+          "media_type": "application/xml"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/get/responses/200/content/application~1xml"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:c11a0bf340ecadc0d5b99d1808b432dcd8093f6eb5aa2c1172979404160be3c1",
+        "criterion": "output_content_type",
+        "path": "/api/project/{code}",
+        "method": "PUT",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1project~1{code}/put/responses/200/content/application~1json"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "tr:output_content_type:ecfc9ad3e8f498bc724643141b70b981b8d383836052c81eb80f7a48c572d0cc",
+        "criterion": "output_content_type",
+        "path": "/api/subproblem",
+        "method": "POST",
+        "target": {
+          "media_type": "application/json"
+        },
+        "sources": [
+          "/paths/~1api~1subproblem/post/responses/200/content/application~1json"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  "counts": {
+    "path": 5,
+    "operation": 9,
+    "parameter": 11,
+    "parameter_value": 0,
+    "input_content_type": 4,
+    "status_code_class": 9,
+    "status_code": 9,
+    "response_body_property": 8,
+    "output_content_type": 10
+  },
+  "total_requirements": 65,
+  "diagnostics": [
+    {
+      "code": "circular_schema_reference",
+      "severity": "warning",
+      "message": "Recursive schema edge was cut; unbounded instance paths are not fully enumerated.",
+      "source": "/components/schemas/Problem",
+      "criteria": [
+        "response_body_property"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1problem~1{code}/delete/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "wildcard_media_type",
+      "severity": "warning",
+      "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+      "source": "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*",
+      "criteria": [
+        "output_content_type"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1problem~1{code}/get/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1problem~1{code}/post/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "wildcard_media_type",
+      "severity": "warning",
+      "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+      "source": "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*",
+      "criteria": [
+        "output_content_type"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1problem~1{code}~1all/delete/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "wildcard_media_type",
+      "severity": "warning",
+      "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+      "source": "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*",
+      "criteria": [
+        "output_content_type"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1project/post/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1project~1{code}/delete/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "wildcard_media_type",
+      "severity": "warning",
+      "message": "Wildcard key is retained as a pattern; concrete media types are unknown.",
+      "source": "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*",
+      "criteria": [
+        "output_content_type"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1project~1{code}/get/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1project~1{code}/put/responses",
+      "criteria": [],
+      "affects_completeness": false
+    },
+    {
+      "code": "error_response_undocumented",
+      "severity": "info",
+      "message": "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+      "source": "/paths/~1api~1subproblem/post/responses",
+      "criteria": [],
+      "affects_completeness": false
+    }
+  ],
+  "completeness": {
+    "status": "incomplete",
+    "by_criterion": {
+      "path": true,
+      "operation": true,
+      "parameter": true,
+      "parameter_value": true,
+      "input_content_type": true,
+      "status_code_class": true,
+      "status_code": true,
+      "response_body_property": false,
+      "output_content_type": false
+    }
+  }
+}

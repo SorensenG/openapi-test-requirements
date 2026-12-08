@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "path": 5,
+    "operation": 9,
+    "parameter": 11,
+    "parameter_value": 0,
+    "input_content_type": 4,
+    "status_code_class": 9,
+    "status_code": 9,
+    "response_body_property": 8,
+    "output_content_type": 10
+  },
+  "total_requirements": 65,
+  "completeness": {
+    "status": "incomplete",
+    "by_criterion": {
+      "path": true,
+      "operation": true,
+      "parameter": true,
+      "parameter_value": true,
+      "input_content_type": true,
+      "status_code_class": true,
+      "status_code": true,
+      "response_body_property": false,
+      "output_content_type": false
+    }
+  }
+}

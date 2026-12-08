@@ -1,0 +1,15 @@
+{
+  "source_and_oracle_hashes_verified": true,
+  "production_code_and_existing_tests_unchanged": true,
+  "main_ref_unchanged": true,
+  "all_semantic_sets_match": true,
+  "deterministic_ids_verified": 65,
+  "original_requirement_pointer_occurrences_checked": 90,
+  "manual_pointer_occurrences_checked": 66,
+  "manual_evidence_containment_checks": 65,
+  "requiredness_and_status_basis_checks": 28,
+  "individual_diagnostics_investigated": 14,
+  "generic_schema_gaps_confirmed": 9,
+  "repeated_catalog_and_summary_byte_identical": true,
+  "review_status": "pending human review; no scientific approval inferred"
+}

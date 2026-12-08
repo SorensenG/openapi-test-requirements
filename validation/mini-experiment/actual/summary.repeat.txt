@@ -1,0 +1,31 @@
+OpenAPI Test Requirement Generator
+OpenAPI: 3.0.1
+Input SHA-256: ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda
+Generator: 0.1.0 | Policy: 1.0.0
+Extraction: incomplete
+
+  path                              5  complete
+  operation                         9  complete
+  parameter                        11  complete
+  parameter_value                   0  complete
+  input_content_type                4  complete
+  status_code_class                 9  complete
+  status_code                       9  complete
+  response_body_property            8  incomplete
+  output_content_type              10  incomplete
+  TOTAL                            65
+
+[warning] circular_schema_reference at /components/schemas/Problem: Recursive schema edge was cut; unbounded instance paths are not fully enumerated.
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/get/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}/post/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}~1all/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[info] error_response_undocumented at /paths/~1api~1project/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[warning] wildcard_media_type at /paths/~1api~1project~1{code}/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/get/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/put/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+[info] error_response_undocumented at /paths/~1api~1subproblem/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
