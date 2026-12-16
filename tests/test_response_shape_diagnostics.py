@@ -176,3 +176,164 @@ def test_shared_generic_definition_keeps_distinct_response_contexts(document: di
         for s in ["200", "400"]
         for t in ["application/json", "application/xml"]
     }
+
+
+@pytest.mark.parametrize("version", ["3.0.3", "3.1.1"])
+def test_additional_properties_closes_only_its_own_conjunct(version: str) -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "allOf": [
+                    {"type": "object", "additionalProperties": False},
+                    {"properties": {"id": {"type": "integer"}}},
+                ],
+            },
+            version,
+        )
+    )
+    assert diagnostics(catalog, "response_object_restricted_empty")
+    assert diagnostics(catalog, "response_declared_properties_unobtainable")
+    assert catalog["counts"]["response_body_property"] == 1
+
+
+def test_pattern_properties_does_not_imply_an_empty_object() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "patternProperties": {"^x-": {"type": "string"}},
+            }
+        )
+    )
+    assert not diagnostics(catalog, "response_object_restricted_empty")
+    assert diagnostics(catalog, "unsupported_schema_construct")
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is False
+
+
+@pytest.mark.parametrize("version, expected", [("3.0.3", True), ("3.1.1", False)])
+def test_shape_diagnostics_obey_ref_sibling_version_semantics(version: str, expected: bool) -> None:
+    document = response_document(
+        {
+            "$ref": "#/components/schemas/Opaque",
+            "properties": {"id": {"type": "integer"}},
+        },
+        version,
+    )
+    document["components"] = {"schemas": {"Opaque": {"type": "object"}}}
+    assert (
+        bool(diagnostics(generate_document(document), "response_object_properties_undetermined"))
+        == expected
+    )
+
+
+def test_alternative_inherits_named_base_properties() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "properties": {"id": {"type": "integer"}},
+                "anyOf": [{"type": "object"}, {"type": "object", "minProperties": 1}],
+            }
+        )
+    )
+    assert not diagnostics(catalog, "response_object_properties_undetermined")
+
+
+@pytest.mark.parametrize("version", ["3.0.3", "3.1.1"])
+def test_named_open_object_does_not_create_undocumented_property_targets(version: str) -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "type": "object",
+                "properties": {"id": {"type": "integer"}},
+            },
+            version,
+        )
+    )
+    assert catalog["counts"]["response_body_property"] == 1
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is True
+
+
+def test_31_array_with_undocumented_items_is_incomplete() -> None:
+    catalog = generate_document(response_document({"type": "array"}))
+    gap = diagnostics(catalog, "response_array_items_undetermined")[0]
+    assert gap["context"]["instance_path"] == [{"kind": "items"}]
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is False
+
+
+def test_31_zero_length_array_does_not_have_unknown_item_properties() -> None:
+    catalog = generate_document(response_document({"type": "array", "maxItems": 0}))
+    assert not diagnostics(catalog, "response_array_items_undetermined")
+
+
+def test_31_unevaluated_properties_false_requires_distinct_diagnostic() -> None:
+    catalog = generate_document(
+        response_document({"type": "object", "unevaluatedProperties": False})
+    )
+    assert diagnostics(catalog, "response_object_restricted_empty")
+    assert not diagnostics(catalog, "response_object_properties_undetermined")
+
+
+def test_31_additional_properties_true_evaluates_extra_keys() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "type": "object",
+                "unevaluatedProperties": False,
+                "additionalProperties": True,
+            }
+        )
+    )
+    assert not diagnostics(catalog, "response_object_restricted_empty")
+    assert diagnostics(catalog, "response_object_properties_undetermined")
+
+
+def test_shape_alternative_budget_is_explicit() -> None:
+    catalog = generate_document(response_document({"anyOf": [{"type": "object"}] * 257}))
+    assert len(diagnostics(catalog, "response_shape_analysis_limit")) == 1
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is False
+
+
+def test_nested_allof_property_constraints_are_combined() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "allOf": [
+                    {"properties": {"item": {"type": "object"}}},
+                    {"properties": {"item": {"properties": {"id": {"type": "integer"}}}}},
+                ],
+            }
+        )
+    )
+    assert not diagnostics(catalog, "response_object_properties_undetermined")
+    assert catalog["counts"]["response_body_property"] == 2
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is True
+
+
+def test_nested_opaque_anyof_branch_is_not_hidden_by_named_branch() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "anyOf": [
+                    {"properties": {"item": {"type": "object"}}},
+                    {"properties": {"item": {"properties": {"id": {"type": "integer"}}}}},
+                ],
+            }
+        )
+    )
+    gaps = diagnostics(catalog, "response_object_properties_undetermined")
+    assert len(gaps) == 1
+    assert gaps[0]["source"].endswith("/anyOf/0/properties/item")
+    assert gaps[0]["context"]["instance_path"] == [{"kind": "property", "name": "item"}]
+
+
+def test_write_only_opaque_schema_does_not_create_response_shape_gap() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "properties": {"secret": {"type": "object", "writeOnly": True}},
+            }
+        )
+    )
+    assert not diagnostics(catalog, "response_object_properties_undetermined")
+    assert catalog["completeness"]["by_criterion"]["response_body_property"] is True

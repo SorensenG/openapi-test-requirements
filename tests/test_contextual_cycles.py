@@ -76,3 +76,27 @@ def test_missing_error_documentation_never_proves_runtime_error_absence(document
     assert catalog["counts"]["status_code_class"] == 1
     assert catalog["requirements"]["status_code_class"][0]["target"] == {"class": "successful"}
     assert catalog["completeness"]["runtime_behavior_assessed"] is False
+
+
+def test_depth_truncation_has_response_context() -> None:
+    catalog = generate_document(
+        response_document(
+            {
+                "type": "object",
+                "properties": {
+                    "nested": {
+                        "type": "object",
+                        "properties": {"id": {"type": "integer"}},
+                    }
+                },
+            }
+        ),
+        max_schema_depth=1,
+    )
+    gap = next(d for d in catalog["diagnostics"] if d["code"] == "schema_depth_limit")
+    assert gap["context"] == {
+        "operation": {"path": "/items", "method": "GET"},
+        "response": "200",
+        "media_type": "application/json",
+        "instance_path": [{"kind": "property", "name": "nested"}],
+    }
