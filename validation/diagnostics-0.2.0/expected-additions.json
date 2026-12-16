@@ -1,0 +1,47 @@
+{
+  "basis": "Manual transcription of the published specification audit; not a new blind oracle. The original frozen TR oracle is reused unchanged.",
+  "original_oracle": "../mini-experiment/expected-requirements.json",
+  "input_sha256": "ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda",
+  "nominal_total": 65,
+  "concrete_total": 61,
+  "symbolic_total": 4,
+  "symbolic_output_media_targets": [
+    ["DELETE", "/api/project/{code}", "*/*"],
+    ["POST", "/api/problem/{code}", "*/*"],
+    ["DELETE", "/api/problem/{code}", "*/*"],
+    ["DELETE", "/api/problem/{code}/all", "*/*"]
+  ],
+  "generic_response_scopes": [
+    ["GET", "/api/project/{code}", "200", "application/json"],
+    ["GET", "/api/project/{code}", "200", "application/xml"],
+    ["PUT", "/api/project/{code}", "200", "application/json"],
+    ["DELETE", "/api/project/{code}", "200", "*/*"],
+    ["POST", "/api/subproblem", "200", "application/json"],
+    ["POST", "/api/project", "200", "application/json"],
+    ["POST", "/api/problem/{code}", "200", "*/*"],
+    ["DELETE", "/api/problem/{code}", "200", "*/*"],
+    ["DELETE", "/api/problem/{code}/all", "200", "*/*"]
+  ],
+  "cycle_context": {
+    "operation": {"path": "/api/problem/{code}", "method": "GET"},
+    "response": "200",
+    "media_type": "application/json",
+    "instance_path": [
+      {"kind": "items"},
+      {"kind": "property", "name": "project"},
+      {"kind": "property", "name": "problem"},
+      {"kind": "items"}
+    ],
+    "reference_source": "/components/schemas/Project/properties/problem/items/$ref",
+    "schema_target": "/components/schemas/Problem"
+  },
+  "diagnostic_counts": {
+    "circular_schema_reference": 1,
+    "error_response_undocumented": 9,
+    "response_object_properties_undetermined": 9,
+    "wildcard_media_type": 4
+  },
+  "completeness_status": "incomplete",
+  "incomplete_criteria": ["output_content_type", "response_body_property"],
+  "runtime_behavior_assessed": false
+}

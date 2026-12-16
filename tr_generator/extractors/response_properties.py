@@ -1,5 +1,6 @@
 from ..context import Context
-from ..schemas import SchemaProcessor
+from ..models import Criterion
+from ..schemas import PropertyScope, SchemaProcessor
 
 
 def extract(context: Context) -> None:
@@ -19,4 +20,7 @@ def extract(context: Context) -> None:
                         "response_schema_missing",
                         media.pointer,
                         "This content has no documented named response-property schema.",
+                        (Criterion.RESPONSE_BODY_PROPERTY,),
+                        incomplete=True,
+                        context=PropertyScope(op, response.status, media_type).context([]),
                     )

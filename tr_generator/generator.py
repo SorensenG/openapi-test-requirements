@@ -9,9 +9,12 @@ from .context import Context
 from .document import InputError, _check_json, parse_bytes, validate_document
 from .extractors import EXTRACTORS
 from .models import (
+    CATALOG_FORMAT_VERSION,
     GENERATOR_VERSION,
+    IDENTITY_POLICY_VERSION,
     JSON,
     POLICY_VERSION,
+    RESPONSE_SHAPE_ANALYSIS_LIMIT,
     Criterion,
     Diagnostics,
     Requirements,
@@ -34,14 +37,31 @@ def _catalog(
         for c in Criterion
     }
     counts = {key: len(rows) for key, rows in grouped.items()}
+    counts_by_kind = {
+        criterion: {kind: sum(r["kind"] == kind for r in rows) for kind in ("concrete", "symbolic")}
+        for criterion, rows in grouped.items()
+    }
+    ids_by_kind = {
+        kind: {
+            criterion: [r["id"] for r in rows if r["kind"] == kind]
+            for criterion, rows in grouped.items()
+        }
+        for kind in ("concrete", "symbolic")
+    }
     return {
+        "catalog_format_version": CATALOG_FORMAT_VERSION,
         "openapi_version": document.get("openapi")
         if isinstance(document.get("openapi"), str)
         else None,
         "input_sha256": digest,
         "generator_version": GENERATOR_VERSION,
         "extraction_policy_version": POLICY_VERSION,
-        "configuration": {"max_schema_depth": depth},
+        "requirement_identity_policy_version": IDENTITY_POLICY_VERSION,
+        "configuration": {
+            "max_schema_depth": depth,
+            "response_property_identity": "instance_path",
+            "response_shape_analysis_limit": RESPONSE_SHAPE_ANALYSIS_LIMIT,
+        },
         "validation": {
             "status": "invalid" if invalid else "valid",
             "scope": "offline_structural_and_focused_semantic_checks",
@@ -49,12 +69,19 @@ def _catalog(
         "requirements": grouped,
         "counts": counts,
         "total_requirements": sum(counts.values()),
+        "counts_by_kind": counts_by_kind,
+        "totals_by_kind": {
+            kind: sum(c[kind] for c in counts_by_kind.values()) for kind in ("concrete", "symbolic")
+        },
+        "requirement_ids_by_kind": ids_by_kind,
         "diagnostics": diagnostics.items(),
         "completeness": {
             "status": "invalid"
             if invalid
             else ("complete" if all(by_criterion.values()) else "incomplete"),
             "by_criterion": by_criterion,
+            "scope": "documented_contract_under_extraction_policy",
+            "runtime_behavior_assessed": False,
         },
     }
 

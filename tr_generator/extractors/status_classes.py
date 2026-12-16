@@ -43,6 +43,12 @@ def extract(context: Context) -> None:
                 "error_response_undocumented",
                 responses_pointer,
                 "No explicit 4xx/5xx response is documented; no erroneous class is synthesized.",
+                context={
+                    "operation": {"path": op.path, "method": op.method},
+                    "documented_response_selectors": [r.status for r in op.responses],
+                    "runtime_error_possibility": "unknown",
+                    "error_class_synthesized": False,
+                },
             )
         if not errors and any(r.status == "default" for r in op.responses):
             context.diagnostics.add(

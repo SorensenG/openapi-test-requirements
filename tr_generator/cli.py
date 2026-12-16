@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from .generator import generate_file
-from .models import GENERATOR_VERSION
+from .models import GENERATOR_VERSION, canonical
 
 
 def summary(catalog: dict) -> str:
@@ -18,17 +18,32 @@ def summary(catalog: dict) -> str:
         f"Input SHA-256: {catalog['input_sha256']}",
         f"Generator: {catalog['generator_version']} | "
         f"Policy: {catalog['extraction_policy_version']}",
+        f"Requirement identity policy: {catalog['requirement_identity_policy_version']}",
         f"Extraction: {catalog['completeness']['status']}",
         "",
     ]
     for criterion, count in catalog["counts"].items():
         state = "complete" if catalog["completeness"]["by_criterion"][criterion] else "incomplete"
-        lines.append(f"  {criterion:<28} {count:>6}  {state}")
+        kinds = catalog["counts_by_kind"][criterion]
+        lines.append(
+            f"  {criterion:<28} {count:>6}  "
+            f"concrete={kinds['concrete']} symbolic={kinds['symbolic']}  {state}"
+        )
     lines.extend([f"  {'TOTAL':<28} {catalog['total_requirements']:>6}", ""])
-    lines.extend(
-        f"[{d['severity']}] {d['code']} at {d['source'] or '<root>'}: {d['message']}"
-        for d in catalog["diagnostics"]
+    lines.append(
+        f"Concrete targets: {catalog['totals_by_kind']['concrete']} | "
+        f"Symbolic targets: {catalog['totals_by_kind']['symbolic']}"
     )
+    lines.append(
+        "Completeness concerns the documented contract; runtime behavior was not assessed."
+    )
+    for diagnostic in catalog["diagnostics"]:
+        lines.append(
+            f"[{diagnostic['severity']}] {diagnostic['code']} "
+            f"at {diagnostic['source'] or '<root>'}: {diagnostic['message']}"
+        )
+        if "context" in diagnostic:
+            lines.append("  context: " + canonical(diagnostic["context"]))
     return "\n".join(lines) + "\n"
 
 

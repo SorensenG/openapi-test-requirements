@@ -5,7 +5,7 @@
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![OpenAPI 3.0 / 3.1](https://img.shields.io/badge/OpenAPI-3.0%20%7C%203.1-6BA539?logo=openapiinitiative&logoColor=white)](https://spec.openapis.org/oas/v3.1.1.html)
 [![CI](https://github.com/SorensenG/openapi-test-requirements/actions/workflows/ci.yml/badge.svg)](https://github.com/SorensenG/openapi-test-requirements/actions/workflows/ci.yml)
-[![Policy 1.0.0](https://img.shields.io/badge/Extraction_policy-1.0.0-64748B)](docs/methodology.md)
+[![Policy 1.1.0](https://img.shields.io/badge/Extraction_policy-1.1.0-64748B)](docs/methodology.md)
 
 This standalone Python tool turns a JSON or YAML OpenAPI specification into a
 deterministic, traceable catalog of **test requirements (TRs)**. It implements the
@@ -18,6 +18,11 @@ LLM-generated REST API tests. This repository focuses exclusively on extracting
 that reference. The generator runs offline and needs only the specification.
 
 **[Methodology](docs/methodology.md) · [Validation report](docs/validation-report.md) · [Related tools](docs/related-tools.md) · [Reproducibility](docs/reproducibility.md)**
+
+Version **0.2.0** adds concrete/symbolic partitions, generic-response diagnostics
+and contextual recursion diagnostics. Requirement identity policy **1.0.0** is
+preserved. The [recursive identity study](docs/recursive-properties.md) records
+decisions awaiting scientific approval; instance-path identity remains in force.
 
 ## Quick start
 
@@ -34,9 +39,10 @@ python -m tr_generator generate examples/openapi.yaml \
   --summary requirements-summary.txt
 ```
 
-The included example produces **38 requirements**. Inspect its committed
+The included example produces **38 requirements**. Its committed
 [JSON catalog](examples/generated/widgets.catalog.json) and
-[readable summary](examples/generated/widgets.summary.txt).
+[readable summary](examples/generated/widgets.summary.txt) preserve the original
+0.1.0 output. Regeneration with 0.2.0 adds reporting fields and retains all 38 IDs.
 
 After installation, the `tr-generator` command is equivalent:
 
@@ -88,6 +94,7 @@ The catalog also records:
 - OpenAPI, generator and extraction policy versions;
 - SHA-256 of the exact input bytes and the effective depth configuration;
 - requirements grouped by criterion, per-criterion counts and total;
+- concrete/symbolic classification, reasons, counts and original-ID partitions;
 - diagnostics and completeness for each criterion and for the whole extraction.
 
 Equal identities merge their sources. Identifiers do not depend on descriptions,
@@ -100,7 +107,7 @@ See the [catalog format](docs/catalog-format.md) for the data model and ID recip
 The [formal policy](docs/methodology.md) separates rules grounded in the paper
 from interpretations needed to operate on OpenAPI 3.
 
-| Question | Policy 1.0.0 |
+| Question | Policy 1.1.0 (identities unchanged) |
 |---|---|
 | What is a body parameter? | One synthetic `body/$body` parameter per operation; its object fields are not extra parameters. |
 | Which values count? | Documented whole-parameter enums and booleans; composition candidates are validated against the complete schema offline. |
@@ -110,6 +117,8 @@ from interpretations needed to operate on OpenAPI 3.
 | How are content types counted? | Deduplicate at operation level; response property requirements retain response/media scope. |
 | What do schema compositions mean? | Named response declarations are a syntactic union; finite parameter candidates obey allOf/oneOf/anyOf validation semantics. |
 | How does recursion terminate? | Cut active circular reference edges, retain known properties, and report incomplete extraction. |
+| Is an undocumented object empty? | No. Generic objects are incomplete; explicit zero-property restrictions have a separate informational diagnostic. |
+| Is a wildcard a concrete format? | It remains a symbolic target with its original ID and sources; concrete and symbolic totals are separate. |
 
 Required and optional response properties both count. Nested objects, arrays,
 local references, inherited parameters and operation overrides are supported.
@@ -125,6 +134,7 @@ are handled according to their different semantics.
 | `references.py` | Local JSON Pointer resolution, object roles and reference provenance |
 | `context.py` | Effective operations, inherited/overridden parameters and response declarations |
 | `schemas.py` | Finite parameter domains, composition and recursive property traversal |
+| `response_shapes.py` | Conservative shape/closure diagnostics, separate from requirement extraction |
 | `extractors/` | Nine separate criterion entry points |
 | `models.py` | Identities, deduplication, source aggregation and diagnostics |
 | `generator.py` / `cli.py` | Catalog orchestration and command line interface |
@@ -180,6 +190,11 @@ Read [validation-report.md](docs/validation-report.md) for executed checks and
   are retained.
 - Composed response schemas are not solved for satisfiability or reachability.
   Requiredness is annotated per declaration, not inferred globally across branches.
+- Recursive instance paths are truncated and remain incomplete; declaration-based
+  identity has been studied but is not implemented. Generic object shapes have no
+  invented properties. Diagnostic shape analysis has an explicit 256-step limit.
+- Missing documented 4XX/5XX responses do not imply runtime errors are impossible.
+  Completeness concerns the documented contract, not observed API behavior.
 - Structural validation and focused semantic checks do not prove every prose
   constraint of the OpenAPI standard. YAML duplicate/merge keys, non-string keys
   and cyclic aliases are rejected explicitly.

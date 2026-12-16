@@ -15,6 +15,7 @@ from .context import Context, Operation
 from .document import deny_retrieval, schema_children, schema_roots
 from .models import JSON, Criterion, canonical, pointer
 from .references import View
+from .response_shapes import ResponseShapes
 
 SUPPORTED_DIALECTS = {
     "https://spec.openapis.org/oas/3.1/dialect/base",
@@ -157,14 +158,28 @@ class SchemaProcessor:
             return None
         return target
 
-    def _limit(self, view: View, criterion: Criterion, depth: int, active: tuple[str, ...]) -> bool:
+    def _limit(
+        self,
+        view: View,
+        criterion: Criterion,
+        depth: int,
+        active: tuple[str, ...],
+        context: dict[str, JSON] | None = None,
+    ) -> bool:
         if view.pointer in active:
+            if context is not None:
+                context = {
+                    **context,
+                    "schema_target": view.pointer,
+                    "reference_source": view.trail[-1] if view.trail else None,
+                }
             self.ctx.diagnostics.add(
                 "circular_schema_reference",
                 view.pointer,
                 "Recursive schema edge was cut; unbounded instance paths are not fully enumerated.",
                 (criterion,),
                 incomplete=True,
+                context=context,
             )
             return True
         if depth >= self.ctx.max_schema_depth:
@@ -174,6 +189,7 @@ class SchemaProcessor:
                 "Configured schema traversal depth was reached.",
                 (criterion,),
                 incomplete=True,
+                context=context,
             )
             return True
         return False
@@ -343,7 +359,9 @@ class SchemaProcessor:
     def response_properties(
         self, operation: Operation, status: str, media_type: str, view: View
     ) -> None:
-        self._properties(PropertyScope(operation, status, media_type), view, [], (), 0, False)
+        scope = PropertyScope(operation, status, media_type)
+        ResponseShapes(self.ctx, self.write_only).inspect(view, scope.context([]), 0, False)
+        self._properties(scope, view, [], (), 0, False)
 
     def _properties(
         self,
@@ -355,7 +373,7 @@ class SchemaProcessor:
         rebased: bool,
     ) -> None:
         criterion = Criterion.RESPONSE_BODY_PROPERTY
-        if self._limit(view, criterion, depth, active):
+        if self._limit(view, criterion, depth, active, scope.context(path)):
             return
         if isinstance(view.data, bool):
             if view.data is False:
@@ -365,6 +383,7 @@ class SchemaProcessor:
                     "A false schema permits no instance; no feasibility claim can be made.",
                     (criterion,),
                     incomplete=True,
+                    context=scope.context(path),
                 )
             return
         if not isinstance(view.data, dict):
@@ -436,7 +455,12 @@ class SchemaProcessor:
         for keyword in ("allOf", "oneOf", "anyOf"):
             for i in range(len(data.get(keyword, []))):
                 self._properties(
-                    scope, view.child(keyword).child(i), path, next_active, depth + 1, rebased
+                    scope,
+                    view.child(keyword).child(i),
+                    path,
+                    next_active,
+                    depth + 1,
+                    rebased,
                 )
 
 
@@ -445,3 +469,11 @@ class PropertyScope:
     operation: Operation
     status: str
     media_type: str
+
+    def context(self, path: list[dict[str, str]]) -> dict[str, JSON]:
+        return {
+            "operation": {"path": self.operation.path, "method": self.operation.method},
+            "response": self.status,
+            "media_type": self.media_type,
+            "instance_path": copy.deepcopy(path),
+        }
