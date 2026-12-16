@@ -1,0 +1,2 @@
+65 exact oracle matches; all legacy fields preserved; 61 concrete + 4 symbolic.
+23 diagnostics: 14 preserved (10 contextualized) + 9 explicit generic-object gaps.

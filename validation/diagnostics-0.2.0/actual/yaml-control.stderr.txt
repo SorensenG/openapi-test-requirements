@@ -1,0 +1,62 @@
+OpenAPI Test Requirement Generator
+OpenAPI: 3.0.1
+Input SHA-256: 0fe61b53f88ae65e80203d4972fce7220aad27c14cca412e4f3d69c8103d8999
+Generator: 0.2.0 | Policy: 1.1.0
+Requirement identity policy: 1.0.0
+Extraction: incomplete
+
+  path                              5  concrete=5 symbolic=0  complete
+  operation                         9  concrete=9 symbolic=0  complete
+  parameter                        11  concrete=11 symbolic=0  complete
+  parameter_value                   0  concrete=0 symbolic=0  complete
+  input_content_type                4  concrete=4 symbolic=0  complete
+  status_code_class                 9  concrete=9 symbolic=0  complete
+  status_code                       9  concrete=9 symbolic=0  complete
+  response_body_property            8  concrete=8 symbolic=0  incomplete
+  output_content_type              10  concrete=6 symbolic=4  incomplete
+  TOTAL                            65
+
+Concrete targets: 61 | Symbolic targets: 4
+Completeness concerns the documented contract; runtime behavior was not assessed.
+[warning] circular_schema_reference at /components/schemas/Problem: Recursive schema edge was cut; unbounded instance paths are not fully enumerated.
+  context: {"instance_path":[{"kind":"items"},{"kind":"property","name":"project"},{"kind":"property","name":"problem"},{"kind":"items"}],"media_type":"application/json","operation":{"method":"GET","path":"/api/problem/{code}"},"reference_source":"/components/schemas/Project/properties/problem/items/$ref","response":"200","schema_target":"/components/schemas/Problem"}
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"DELETE","path":"/api/problem/{code}"},"runtime_error_possibility":"unknown"}
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[warning] response_object_properties_undetermined at /paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"*/*","operation":{"method":"DELETE","path":"/api/problem/{code}"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/get/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"GET","path":"/api/problem/{code}"},"runtime_error_possibility":"unknown"}
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"POST","path":"/api/problem/{code}"},"runtime_error_possibility":"unknown"}
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}/post/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[warning] response_object_properties_undetermined at /paths/~1api~1problem~1{code}/post/responses/200/content/*~1*/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"*/*","operation":{"method":"POST","path":"/api/problem/{code}"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1problem~1{code}~1all/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"DELETE","path":"/api/problem/{code}/all"},"runtime_error_possibility":"unknown"}
+[warning] wildcard_media_type at /paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[warning] response_object_properties_undetermined at /paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"*/*","operation":{"method":"DELETE","path":"/api/problem/{code}/all"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1project/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"POST","path":"/api/project"},"runtime_error_possibility":"unknown"}
+[warning] response_object_properties_undetermined at /paths/~1api~1project/post/responses/200/content/application~1json/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"application/json","operation":{"method":"POST","path":"/api/project"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/delete/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"DELETE","path":"/api/project/{code}"},"runtime_error_possibility":"unknown"}
+[warning] wildcard_media_type at /paths/~1api~1project~1{code}/delete/responses/200/content/*~1*: Wildcard key is retained as a pattern; concrete media types are unknown.
+[warning] response_object_properties_undetermined at /paths/~1api~1project~1{code}/delete/responses/200/content/*~1*/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"*/*","operation":{"method":"DELETE","path":"/api/project/{code}"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/get/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"GET","path":"/api/project/{code}"},"runtime_error_possibility":"unknown"}
+[warning] response_object_properties_undetermined at /paths/~1api~1project~1{code}/get/responses/200/content/application~1json/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"application/json","operation":{"method":"GET","path":"/api/project/{code}"},"response":"200"}
+[warning] response_object_properties_undetermined at /paths/~1api~1project~1{code}/get/responses/200/content/application~1xml/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"application/xml","operation":{"method":"GET","path":"/api/project/{code}"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1project~1{code}/put/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"PUT","path":"/api/project/{code}"},"runtime_error_possibility":"unknown"}
+[warning] response_object_properties_undetermined at /paths/~1api~1project~1{code}/put/responses/200/content/application~1json/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"application/json","operation":{"method":"PUT","path":"/api/project/{code}"},"response":"200"}
+[info] error_response_undocumented at /paths/~1api~1subproblem/post/responses: No explicit 4xx/5xx response is documented; no erroneous class is synthesized.
+  context: {"documented_response_selectors":["200"],"error_class_synthesized":false,"operation":{"method":"POST","path":"/api/subproblem"},"runtime_error_possibility":"unknown"}
+[warning] response_object_properties_undetermined at /paths/~1api~1subproblem/post/responses/200/content/application~1json/schema: Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.
+  context: {"instance_path":[],"media_type":"application/json","operation":{"method":"POST","path":"/api/subproblem"},"response":"200"}

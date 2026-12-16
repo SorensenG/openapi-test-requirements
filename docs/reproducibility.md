@@ -73,3 +73,22 @@ The wheel includes the offline validation schemas and typing marker. For a clean
 installation check, install that wheel in another virtual environment and run
 the CLI from outside the checkout. See the validation report for checks actually
 executed in this development session.
+
+## Development validation 0.2.0
+
+The original `validation/mini-experiment/` directory is immutable. Use the new
+scripts for the current implementation; they write a separate evidence directory:
+
+```bash
+python validation/diagnostics-0.2.0/run_validation.py --ruff ruff
+python validation/diagnostics-0.2.0/compare_evidence.py
+shasum -a 256 -c validation/mini-experiment/SHA256SUMS
+```
+
+The older verifier deliberately checks hashes of software 0.1.0 and should run
+only in a separate checkout of its original commit. Do not rewrite its oracle,
+catalogs, provenance or hashes to accommodate the new implementation. The new
+[report](../validation/diagnostics-0.2.0/report.md) records the actual tests, exact
+legacy-field comparison, kind partitions, contextual diagnostics and unresolved
+methodological decisions. Its YAML control is a reserialization of the preserved
+JSON input, not a new scientific source.

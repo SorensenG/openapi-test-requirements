@@ -1,0 +1,21 @@
+{
+  "wheel_name": "openapi_test_requirements-0.2.0-py3-none-any.whl",
+  "wheel_sha256": "d6ec5c311813b93a849f226705e9fe1f97ddd812ba1b2b2785f2cea94de0027d",
+  "fresh_virtual_environment": true,
+  "installation_offline_from_wheelhouse": true,
+  "cli_cwd_outside_checkout": true,
+  "installed_module": "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/package-env-0.2.0/lib/python3.12/site-packages/tr_generator/__init__.py",
+  "version": "0.2.0",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "catalog_identical_to_checkout": true,
+  "command": [
+    "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/package-env-0.2.0/bin/python",
+    "-m",
+    "tr_generator",
+    "generate",
+    "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/openapi-test-requirements/validation/mini-experiment/input/openapi.original.json",
+    "--output",
+    "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/openapi-test-requirements/validation/diagnostics-0.2.0/actual/catalog.wheel.json"
+  ]
+}

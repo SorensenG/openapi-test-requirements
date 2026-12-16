@@ -1,0 +1,555 @@
+{
+  "scope": "catalog evidence comparison; no executed-test evaluation",
+  "original_oracle_reused_unchanged": true,
+  "input_sha256": "ee95543b218862e1f30e0864ed51a8378d08930cf075043aee283ccaa42c3dda",
+  "criteria": [
+    {
+      "criterion": "path",
+      "expected": 5,
+      "actual": 5,
+      "matched": 5,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "operation",
+      "expected": 9,
+      "actual": 9,
+      "matched": 9,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "parameter",
+      "expected": 11,
+      "actual": 11,
+      "matched": 11,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "parameter_value",
+      "expected": 0,
+      "actual": 0,
+      "matched": 0,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "input_content_type",
+      "expected": 4,
+      "actual": 4,
+      "matched": 4,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "status_code_class",
+      "expected": 9,
+      "actual": 9,
+      "matched": 9,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "status_code",
+      "expected": 9,
+      "actual": 9,
+      "matched": 9,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "response_body_property",
+      "expected": 8,
+      "actual": 8,
+      "matched": 8,
+      "extra": [],
+      "missing": []
+    },
+    {
+      "criterion": "output_content_type",
+      "expected": 10,
+      "actual": 10,
+      "matched": 10,
+      "extra": [],
+      "missing": []
+    }
+  ],
+  "legacy_requirement_records_identical": true,
+  "ids_identical": true,
+  "existing_metadata_identical": true,
+  "source_pointer_occurrences_verified": 90,
+  "old_requirement_fields": [
+    "id",
+    "criterion",
+    "path",
+    "method",
+    "target",
+    "sources",
+    "metadata"
+  ],
+  "new_requirement_fields": [
+    "kind",
+    "symbolic_reasons"
+  ],
+  "top_level_changes": {
+    "catalog_format_version": {
+      "before": null,
+      "after": "1.1.0"
+    },
+    "generator_version": {
+      "before": "0.1.0",
+      "after": "0.2.0"
+    },
+    "extraction_policy_version": {
+      "before": "1.0.0",
+      "after": "1.1.0"
+    },
+    "requirement_identity_policy_version": {
+      "before": null,
+      "after": "1.0.0"
+    },
+    "configuration": {
+      "before": {
+        "max_schema_depth": 64
+      },
+      "after": {
+        "max_schema_depth": 64,
+        "response_property_identity": "instance_path",
+        "response_shape_analysis_limit": 256
+      }
+    },
+    "counts_by_kind": {
+      "before": null,
+      "after": {
+        "path": {
+          "concrete": 5,
+          "symbolic": 0
+        },
+        "operation": {
+          "concrete": 9,
+          "symbolic": 0
+        },
+        "parameter": {
+          "concrete": 11,
+          "symbolic": 0
+        },
+        "parameter_value": {
+          "concrete": 0,
+          "symbolic": 0
+        },
+        "input_content_type": {
+          "concrete": 4,
+          "symbolic": 0
+        },
+        "status_code_class": {
+          "concrete": 9,
+          "symbolic": 0
+        },
+        "status_code": {
+          "concrete": 9,
+          "symbolic": 0
+        },
+        "response_body_property": {
+          "concrete": 8,
+          "symbolic": 0
+        },
+        "output_content_type": {
+          "concrete": 6,
+          "symbolic": 4
+        }
+      }
+    },
+    "totals_by_kind": {
+      "before": null,
+      "after": {
+        "concrete": 61,
+        "symbolic": 4
+      }
+    },
+    "completeness": {
+      "before": {
+        "status": "incomplete",
+        "by_criterion": {
+          "path": true,
+          "operation": true,
+          "parameter": true,
+          "parameter_value": true,
+          "input_content_type": true,
+          "status_code_class": true,
+          "status_code": true,
+          "response_body_property": false,
+          "output_content_type": false
+        }
+      },
+      "after": {
+        "status": "incomplete",
+        "by_criterion": {
+          "path": true,
+          "operation": true,
+          "parameter": true,
+          "parameter_value": true,
+          "input_content_type": true,
+          "status_code_class": true,
+          "status_code": true,
+          "response_body_property": false,
+          "output_content_type": false
+        },
+        "scope": "documented_contract_under_extraction_policy",
+        "runtime_behavior_assessed": false
+      }
+    }
+  },
+  "diagnostics": {
+    "before_count": 14,
+    "after_count": 23,
+    "old_diagnostics_preserved": true,
+    "context_enriched_count": 10,
+    "context_enriched": [
+      {
+        "code": "circular_schema_reference",
+        "source": "/components/schemas/Problem",
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "GET"
+          },
+          "response": "200",
+          "media_type": "application/json",
+          "instance_path": [
+            {
+              "kind": "items"
+            },
+            {
+              "kind": "property",
+              "name": "project"
+            },
+            {
+              "kind": "property",
+              "name": "problem"
+            },
+            {
+              "kind": "items"
+            }
+          ],
+          "schema_target": "/components/schemas/Problem",
+          "reference_source": "/components/schemas/Project/properties/problem/items/$ref"
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1problem~1{code}/delete/responses",
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "DELETE"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1problem~1{code}/get/responses",
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "GET"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1problem~1{code}/post/responses",
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "POST"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1problem~1{code}~1all/delete/responses",
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}/all",
+            "method": "DELETE"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1project/post/responses",
+        "context": {
+          "operation": {
+            "path": "/api/project",
+            "method": "POST"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1project~1{code}/delete/responses",
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "DELETE"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1project~1{code}/get/responses",
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "GET"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1project~1{code}/put/responses",
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "PUT"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      },
+      {
+        "code": "error_response_undocumented",
+        "source": "/paths/~1api~1subproblem/post/responses",
+        "context": {
+          "operation": {
+            "path": "/api/subproblem",
+            "method": "POST"
+          },
+          "documented_response_selectors": [
+            "200"
+          ],
+          "runtime_error_possibility": "unknown",
+          "error_class_synthesized": false
+        }
+      }
+    ],
+    "added": [
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1problem~1{code}/delete/responses/200/content/*~1*/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "DELETE"
+          },
+          "response": "200",
+          "media_type": "*/*",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1problem~1{code}/post/responses/200/content/*~1*/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}",
+            "method": "POST"
+          },
+          "response": "200",
+          "media_type": "*/*",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1problem~1{code}~1all/delete/responses/200/content/*~1*/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/problem/{code}/all",
+            "method": "DELETE"
+          },
+          "response": "200",
+          "media_type": "*/*",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1project/post/responses/200/content/application~1json/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/project",
+            "method": "POST"
+          },
+          "response": "200",
+          "media_type": "application/json",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1project~1{code}/delete/responses/200/content/*~1*/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "DELETE"
+          },
+          "response": "200",
+          "media_type": "*/*",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1project~1{code}/get/responses/200/content/application~1json/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "GET"
+          },
+          "response": "200",
+          "media_type": "application/json",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1project~1{code}/get/responses/200/content/application~1xml/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "GET"
+          },
+          "response": "200",
+          "media_type": "application/xml",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1project~1{code}/put/responses/200/content/application~1json/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/project/{code}",
+            "method": "PUT"
+          },
+          "response": "200",
+          "media_type": "application/json",
+          "instance_path": []
+        }
+      },
+      {
+        "code": "response_object_properties_undetermined",
+        "severity": "warning",
+        "message": "Object property names are undetermined by supported schema declarations; zero extracted properties does not establish an empty response object.",
+        "source": "/paths/~1api~1subproblem/post/responses/200/content/application~1json/schema",
+        "criteria": [
+          "response_body_property"
+        ],
+        "affects_completeness": true,
+        "context": {
+          "operation": {
+            "path": "/api/subproblem",
+            "method": "POST"
+          },
+          "response": "200",
+          "media_type": "application/json",
+          "instance_path": []
+        }
+      }
+    ]
+  },
+  "completeness_values_unchanged": true,
+  "catalog_repeat_byte_identical": true,
+  "summary_repeat_byte_identical": true,
+  "yaml_serialization_control_equivalent_except_byte_hash": true,
+  "human_review_completed": false
+}

@@ -23,6 +23,8 @@ Version **0.2.0** adds concrete/symbolic partitions, generic-response diagnostic
 and contextual recursion diagnostics. Requirement identity policy **1.0.0** is
 preserved. The [recursive identity study](docs/recursive-properties.md) records
 decisions awaiting scientific approval; instance-path identity remains in force.
+See the [0.2.0 development report](validation/diagnostics-0.2.0/report.md) for
+the before/after comparison against the preserved mini-experiment oracle.
 
 ## Quick start
 

@@ -1,0 +1,42 @@
+[
+  {
+    "input": "examples/public/oai-3.1-mega.yaml",
+    "counts_unchanged": true,
+    "total": 4,
+    "before_status": "incomplete",
+    "after_status": "incomplete",
+    "before_diagnostics": 4,
+    "after_diagnostics": 4,
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/oai-petstore-expanded.yaml",
+    "counts_unchanged": true,
+    "total": 45,
+    "before_status": "incomplete",
+    "after_status": "incomplete",
+    "before_diagnostics": 12,
+    "after_diagnostics": 12,
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/oai-petstore.yaml",
+    "counts_unchanged": true,
+    "total": 33,
+    "before_status": "incomplete",
+    "after_status": "incomplete",
+    "before_diagnostics": 9,
+    "after_diagnostics": 9,
+    "repeated_output_identical": true
+  },
+  {
+    "input": "examples/public/restats-petstore.json",
+    "counts_unchanged": true,
+    "total": 0,
+    "before_status": "invalid",
+    "after_status": "invalid",
+    "before_diagnostics": 1,
+    "after_diagnostics": 1,
+    "repeated_output_identical": true
+  }
+]
