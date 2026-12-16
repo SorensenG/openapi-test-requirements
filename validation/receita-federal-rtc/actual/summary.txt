@@ -1,0 +1,24 @@
+OpenAPI Test Requirement Generator
+OpenAPI: 3.1.0
+Input SHA-256: a27d8ecbd22037e3246b4679c0450599ddb7c7f3d888d6cceb8677fd5dd45123
+Generator: 0.2.0 | Policy: 1.1.0
+Requirement identity policy: 1.0.0
+Extraction: invalid
+
+  path                              0  concrete=0 symbolic=0  incomplete
+  operation                         0  concrete=0 symbolic=0  incomplete
+  parameter                         0  concrete=0 symbolic=0  incomplete
+  parameter_value                   0  concrete=0 symbolic=0  incomplete
+  input_content_type                0  concrete=0 symbolic=0  incomplete
+  status_code_class                 0  concrete=0 symbolic=0  incomplete
+  status_code                       0  concrete=0 symbolic=0  incomplete
+  response_body_property            0  concrete=0 symbolic=0  incomplete
+  output_content_type               0  concrete=0 symbolic=0  incomplete
+  TOTAL                             0
+
+Concrete targets: 0 | Symbolic targets: 0
+Completeness concerns the documented contract; runtime behavior was not assessed.
+[error] invalid_openapi at /paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/200/headers/Cache-Control: OpenAPI structural validation failed (oneOf).
+[error] invalid_openapi at /paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/200/headers/Cache-Control: OpenAPI structural validation failed (unevaluatedProperties).
+[error] invalid_openapi at /paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/200/headers/Cache-Control: OpenAPI structural validation failed (oneOf).
+[error] invalid_openapi at /paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/200/headers/Cache-Control: OpenAPI structural validation failed (unevaluatedProperties).

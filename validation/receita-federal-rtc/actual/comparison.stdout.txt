@@ -1,0 +1,2 @@
+Evidence integrity verified; source comparison remains BLOCKED by invalid input.
+598 census expectations and 268 sampled property expectations preserved; extractor accuracy NOT assessed.

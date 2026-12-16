@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "path": 0,
+    "operation": 0,
+    "parameter": 0,
+    "parameter_value": 0,
+    "input_content_type": 0,
+    "status_code_class": 0,
+    "status_code": 0,
+    "response_body_property": 0,
+    "output_content_type": 0
+  },
+  "total_requirements": 0,
+  "counts_by_kind": {
+    "path": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "operation": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter_value": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "input_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code_class": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "response_body_property": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "output_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    }
+  },
+  "totals_by_kind": {
+    "concrete": 0,
+    "symbolic": 0
+  },
+  "completeness": {
+    "status": "invalid",
+    "by_criterion": {
+      "path": false,
+      "operation": false,
+      "parameter": false,
+      "parameter_value": false,
+      "input_content_type": false,
+      "status_code_class": false,
+      "status_code": false,
+      "response_body_property": false,
+      "output_content_type": false
+    },
+    "scope": "documented_contract_under_extraction_policy",
+    "runtime_behavior_assessed": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "generator_base_commit": "108b6c95223451b550067c2e14250a675cc69a59",
+  "oracle_freeze_commit": "310c6db",
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "openapi-test-requirements": "0.2.0",
+    "pytest": "8.4.2",
+    "jsonschema": "4.25.1",
+    "PyYAML": "6.0.3"
+  },
+  "configuration": {
+    "max_schema_depth": 64,
+    "response_property_identity": "instance_path",
+    "response_shape_analysis_limit": 256
+  },
+  "checks": [
+    {
+      "check": "primary",
+      "command": [
+        "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/openapi-test-requirements/../.venv/bin/python",
+        "-m",
+        "tr_generator",
+        "generate",
+        "validation/receita-federal-rtc/input/openapi.original.json",
+        "--output",
+        "validation/receita-federal-rtc/actual/catalog.json",
+        "--summary",
+        "validation/receita-federal-rtc/actual/summary.txt"
+      ],
+      "hash_seed": "0",
+      "exit_code": 2
+    },
+    {
+      "check": "repeat",
+      "command": [
+        "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/openapi-test-requirements/../.venv/bin/python",
+        "-m",
+        "tr_generator",
+        "generate",
+        "validation/receita-federal-rtc/input/openapi.original.json",
+        "--output",
+        "validation/receita-federal-rtc/actual/catalog.repeat.json",
+        "--summary",
+        "validation/receita-federal-rtc/actual/summary.repeat.txt"
+      ],
+      "hash_seed": "17",
+      "exit_code": 2
+    },
+    {
+      "check": "existing-tests",
+      "command": [
+        "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/openapi-test-requirements/../.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "hash_seed": "0",
+      "exit_code": 0
+    }
+  ],
+  "catalog_repeat_byte_identical": true,
+  "summary_repeat_byte_identical": true,
+  "public_rfb_tests_executed": false
+}

@@ -1,0 +1,237 @@
+{
+  "local_reference_occurrences_verified": 260,
+  "unique_local_reference_targets": 106,
+  "component_schema_count": 106,
+  "component_graph_edges": 70,
+  "component_graph": {
+    "ProblemDetail": [],
+    "AjusteCompetenciaDomain": [],
+    "CBSDomain": [
+      "DevolucaoTributosDomain",
+      "DiferimentoDomain",
+      "ReducaoAliquotaDomain"
+    ],
+    "CBSTotalDomain": [],
+    "CompraGovernamentalDomain": [],
+    "CreditoPresumidoIBSZFMDomain": [],
+    "CreditoPresumidoOperacaoDomain": [
+      "IBSCBSCreditoPresumidoDomain"
+    ],
+    "DevolucaoTributosDomain": [],
+    "DiferimentoDomain": [],
+    "EstornoCreditoDomain": [],
+    "GrupoIBSCBSDomain": [
+      "CBSDomain",
+      "IBSMunDomain",
+      "IBSUFDomain",
+      "TributacaoCompraGovernamentalDomain",
+      "TributacaoRegularDomain"
+    ],
+    "IBSCBSCreditoPresumidoDomain": [],
+    "IBSCBSDomain": [
+      "AjusteCompetenciaDomain",
+      "CreditoPresumidoIBSZFMDomain",
+      "CreditoPresumidoOperacaoDomain",
+      "EstornoCreditoDomain",
+      "GrupoIBSCBSDomain",
+      "MemoriaCalculoDomain",
+      "MonofasiaDomain",
+      "TransferenciaCreditoDomain"
+    ],
+    "IBSCBSTotalDomain": [
+      "CBSTotalDomain",
+      "EstornoCreditoDomain",
+      "IBSTotalDomain",
+      "MonofasiaTotalDomain"
+    ],
+    "IBSMunDomain": [
+      "DevolucaoTributosDomain",
+      "DiferimentoDomain",
+      "ReducaoAliquotaDomain"
+    ],
+    "IBSMunTotalDomain": [],
+    "IBSTotalDomain": [
+      "IBSMunTotalDomain",
+      "IBSUFTotalDomain"
+    ],
+    "IBSUFDomain": [
+      "DevolucaoTributosDomain",
+      "DiferimentoDomain",
+      "ReducaoAliquotaDomain"
+    ],
+    "IBSUFTotalDomain": [],
+    "ImpostoSeletivoDomain": [],
+    "ImpostoSeletivoTotalDomain": [],
+    "MemoriaCalculoDomain": [],
+    "MonofasiaDiferimentoDomain": [],
+    "MonofasiaDomain": [
+      "MonofasiaDiferimentoDomain",
+      "MonofasiaPadraoDomain",
+      "MonofasiaRetencaoDomain",
+      "MonofasiaRetidoAnteriormenteDomain"
+    ],
+    "MonofasiaPadraoDomain": [],
+    "MonofasiaRetencaoDomain": [],
+    "MonofasiaRetidoAnteriormenteDomain": [],
+    "MonofasiaTotalDomain": [],
+    "ObjetoDomain": [
+      "TributosDomain"
+    ],
+    "OperacaoConsumoDomain": [
+      "CompraGovernamentalDomain"
+    ],
+    "ROCDomain": [
+      "ObjetoDomain",
+      "OperacaoConsumoDomain",
+      "ValoresTotaisDomain"
+    ],
+    "ReducaoAliquotaDomain": [],
+    "TransferenciaCreditoDomain": [],
+    "TributacaoCompraGovernamentalDomain": [],
+    "TributacaoRegularDomain": [],
+    "TributosDomain": [
+      "IBSCBSDomain",
+      "ImpostoSeletivoDomain"
+    ],
+    "TributosTotaisDomain": [
+      "IBSCBSTotalDomain",
+      "ImpostoSeletivoTotalDomain"
+    ],
+    "ValoresTotaisDomain": [
+      "TributosTotaisDomain"
+    ],
+    "AliquotasNominaisImpostoSeletivo": [],
+    "AliquotasNominaisInput": [
+      "AliquotasNominaisImpostoSeletivo"
+    ],
+    "ComponentesBaseCalculoInput": [],
+    "CompraGovernamentalInput": [],
+    "ImpostoSeletivoInput": [],
+    "ItemOperacaoInput": [
+      "AliquotasNominaisInput",
+      "ComponentesBaseCalculoInput",
+      "ImpostoSeletivoInput",
+      "TributacaoRegularInput"
+    ],
+    "OperacaoInput": [
+      "CompraGovernamentalInput",
+      "ItemOperacaoInput"
+    ],
+    "TributacaoRegularInput": [],
+    "PedagioInput": [
+      "TrechoPedagioInput"
+    ],
+    "TrechoPedagioInput": [],
+    "PedagioOutput": [
+      "TotalPedagioOutput",
+      "TrechoPedagioOutput"
+    ],
+    "TotalPedagioOutput": [
+      "TributoTotalPedagioOutput"
+    ],
+    "TrechoPedagioOutput": [
+      "TributoPedagioOutput"
+    ],
+    "TributoPedagioOutput": [],
+    "TributoTotalPedagioOutput": [],
+    "ErroDetalhe": [],
+    "ObservabilidadeItemDomain": [
+      "ErroDetalhe",
+      "TributosDomain"
+    ],
+    "ObservabilidadeROCDomain": [
+      "ObservabilidadeItemDomain",
+      "OperacaoConsumoDomain",
+      "ValoresTotaisDomain"
+    ],
+    "NfseValidacaoIndicadorOperacaoInput": [],
+    "NfseValidacaoIndicadorOperacaoOutput": [],
+    "NfseBaseCalculoInput": [],
+    "NfseBaseCalculoOutput": [],
+    "BaseCalculoISMercadoriasInput": [],
+    "BaseCalculoISMercadoriasModel": [],
+    "BaseCalculoCibsInput": [],
+    "BaseCalculoCibsModel": [],
+    "BaseCalculoUnificadaInput": [],
+    "BaseCalculoUnificadaOutput": [],
+    "BaseCalculoUnificadaNfseInput": [
+      "DocumentoAjusteNfseInput",
+      "LocacaoNfseInput",
+      "OpcaoSimplesNacional",
+      "RegimeApuracaoIbsCbsSN",
+      "SituacaoOperacaoNfse"
+    ],
+    "DocumentoAjusteNfseInput": [],
+    "LocacaoNfseInput": [],
+    "OpcaoSimplesNacional": [],
+    "RegimeApuracaoIbsCbsSN": [],
+    "SituacaoOperacaoNfse": [],
+    "BaseCalculoUnificadaNfseOutput": [
+      "ErroBaseCalculoNfse"
+    ],
+    "ErroBaseCalculoNfse": [],
+    "VersaoOfflineOutput": [],
+    "TipoDocumentoDTO": [],
+    "ErroDescricao": [],
+    "NfseSituacaoClassificacaoOutput": [],
+    "NfseLocalOperacaoOutput": [],
+    "NfseCodigoDescricaoOutput": [],
+    "NfseIndicadorOperacaoOutput": [],
+    "VersaoOutput": [],
+    "UfDadosAbertosOutput": [],
+    "MunicipioDadosAbertosOutput": [],
+    "TransferenciaIBSDadosAbertosOutput": [],
+    "TransferenciaCBSDadosAbertosOutput": [],
+    "ClassificacaoTributariaOutput": [],
+    "SituacaoClassificacaoAninhadoOutput": [
+      "ClassificacaoTributariaOutput"
+    ],
+    "SituacaoTributariaDadosAbertosOutput": [],
+    "RedutorCompraGovernamentalDadosAbertosOutput": [],
+    "NomenclaturaDadosAbertosOutput": [],
+    "NcmDadosAbertosOutput": [],
+    "NcmVigenciaOutput": [],
+    "NbsDadosAbertosOutput": [],
+    "NbsListaDadosAbertosOutput": [],
+    "FundamentacaoClassificacaoDadosAbertosOutput": [],
+    "GrupoDfeDadosAbertosOutput": [
+      "TipoDfeDadosAbertosOutput"
+    ],
+    "TipoDfeDadosAbertosOutput": [],
+    "ClassificacaoTributariaDadosAbertosOutput": [
+      "TipoDfeClassificacaoDadosAbertosOutput"
+    ],
+    "TipoDfeClassificacaoDadosAbertosOutput": [],
+    "NcmAplicavelOutput": [],
+    "NbsAplicavelOutput": [],
+    "ValidadeDfeClassificacaoTributariaDadosAbertosOutput": [],
+    "AtorDadosAbertosOutput": [],
+    "GrupoAtorDadosAbertosOutput": [
+      "AtorDadosAbertosOutput"
+    ],
+    "AliquotaDadosAbertosOutput": []
+  },
+  "component_cycles": [],
+  "component_cycles_found": false,
+  "open_map_source": "/components/schemas/ProblemDetail/properties/properties",
+  "open_map_value": {
+    "type": "object",
+    "additionalProperties": {}
+  },
+  "response_scopes_reusing_open_map": 124,
+  "actual_generic_map_diagnostics_emitted": 0,
+  "actual_symbolic_diagnostics_emitted": 0,
+  "reason_not_emitted": "OpenAPI structural validation rejected the complete document before extraction.",
+  "response_schemas_with_required": 0,
+  "previous_input_profile": {
+    "bytes": 4932,
+    "openapi_version": "3.0.1",
+    "paths": 5,
+    "component_schemas": 3,
+    "schema_names": [
+      "Problem",
+      "Project",
+      "subProblemBody"
+    ]
+  }
+}

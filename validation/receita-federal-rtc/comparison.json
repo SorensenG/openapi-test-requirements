@@ -1,0 +1,317 @@
+{
+  "comparison_status": "blocked_by_invalid_input",
+  "generator_version": "0.2.0",
+  "source_validation": {
+    "status": "invalid",
+    "scope": "offline_structural_and_focused_semantic_checks"
+  },
+  "extraction_accuracy_assessed": false,
+  "false_positive_false_negative_classification": "not_applicable; extractors were not reached",
+  "oracle_freeze_commit": "310c6db",
+  "oracle_unchanged": true,
+  "census": [
+    {
+      "criterion": "path",
+      "review_scope": "census",
+      "pre_registered_expected": 51,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "operation",
+      "review_scope": "census",
+      "pre_registered_expected": 53,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "parameter",
+      "review_scope": "census",
+      "pre_registered_expected": 76,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "parameter_value",
+      "review_scope": "census",
+      "pre_registered_expected": 20,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "input_content_type",
+      "review_scope": "census",
+      "pre_registered_expected": 11,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "status_code_class",
+      "review_scope": "census",
+      "pre_registered_expected": 105,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "status_code",
+      "review_scope": "census",
+      "pre_registered_expected": 178,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "criterion": "output_content_type",
+      "review_scope": "census",
+      "pre_registered_expected": 104,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    }
+  ],
+  "property_sample": [
+    {
+      "path": "/calculadora/dados-abertos/aliquota-uf",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 3,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/aliquota-uniao",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 3,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 22,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 22,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel",
+      "method": "GET",
+      "response": "500",
+      "media_type": "application/problem+json",
+      "pre_registered_expected": 6,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/classificacoes-tributarias/nbs",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 0,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/dfe/grupos",
+      "method": "GET",
+      "response": "500",
+      "media_type": "application/problem+json",
+      "pre_registered_expected": 6,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/situacoes-tributarias/is",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 6,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/transferencias-ibs",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 3,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/dados-abertos/versao",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 6,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/nfse/locais-incidencia",
+      "method": "GET",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 2,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/nfse/situacoes-classificacoes-tributarias",
+      "method": "GET",
+      "response": "500",
+      "media_type": "application/problem+json",
+      "pre_registered_expected": 6,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/observabilidade/regime-geral",
+      "method": "POST",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 174,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/xml/generate",
+      "method": "POST",
+      "response": "200",
+      "media_type": "application/xml",
+      "pre_registered_expected": 0,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/calculadora/xml/validate",
+      "method": "POST",
+      "response": "200",
+      "media_type": "application/json",
+      "pre_registered_expected": 0,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    },
+    {
+      "path": "/versao/status",
+      "method": "GET",
+      "response": "200",
+      "media_type": "*/*",
+      "pre_registered_expected": 9,
+      "extracted": 0,
+      "set_accuracy_assessed": false,
+      "status": "blocked_by_input_validation"
+    }
+  ],
+  "census_expected_targets": 598,
+  "sample_expected_property_targets": 268,
+  "reviewed_expectation_source_occurrences_verified": 1013,
+  "actual_total": 0,
+  "actual_counts_by_kind": {
+    "path": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "operation": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter_value": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "input_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code_class": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "response_body_property": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "output_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    }
+  },
+  "actual_diagnostic_count": 4,
+  "reproducibility": {
+    "catalog_byte_identical": true,
+    "summary_byte_identical": true
+  },
+  "previous_validation": {
+    "generator_version": "0.2.0",
+    "total": 65,
+    "kinds": {
+      "concrete": 61,
+      "symbolic": 4
+    },
+    "validation": {
+      "status": "valid",
+      "scope": "offline_structural_and_focused_semantic_checks"
+    },
+    "completeness": {
+      "status": "incomplete",
+      "by_criterion": {
+        "path": true,
+        "operation": true,
+        "parameter": true,
+        "parameter_value": true,
+        "input_content_type": true,
+        "status_code_class": true,
+        "status_code": true,
+        "response_body_property": false,
+        "output_content_type": false
+      },
+      "scope": "documented_contract_under_extraction_policy",
+      "runtime_behavior_assessed": false
+    },
+    "diagnostics": 23
+  },
+  "conclusion": "Input rejection is supported independently. No accuracy claim is possible for the nine extractors on this document. Frozen source expectations remain intact, including empty primitive scopes."
+}

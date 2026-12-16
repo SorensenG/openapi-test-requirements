@@ -1,0 +1,196 @@
+{
+  "catalog_format_version": "1.1.0",
+  "openapi_version": "3.1.0",
+  "input_sha256": "a27d8ecbd22037e3246b4679c0450599ddb7c7f3d888d6cceb8677fd5dd45123",
+  "generator_version": "0.2.0",
+  "extraction_policy_version": "1.1.0",
+  "requirement_identity_policy_version": "1.0.0",
+  "configuration": {
+    "max_schema_depth": 64,
+    "response_property_identity": "instance_path",
+    "response_shape_analysis_limit": 256
+  },
+  "validation": {
+    "status": "invalid",
+    "scope": "offline_structural_and_focused_semantic_checks"
+  },
+  "requirements": {
+    "path": [],
+    "operation": [],
+    "parameter": [],
+    "parameter_value": [],
+    "input_content_type": [],
+    "status_code_class": [],
+    "status_code": [],
+    "response_body_property": [],
+    "output_content_type": []
+  },
+  "counts": {
+    "path": 0,
+    "operation": 0,
+    "parameter": 0,
+    "parameter_value": 0,
+    "input_content_type": 0,
+    "status_code_class": 0,
+    "status_code": 0,
+    "response_body_property": 0,
+    "output_content_type": 0
+  },
+  "total_requirements": 0,
+  "counts_by_kind": {
+    "path": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "operation": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "parameter_value": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "input_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code_class": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "status_code": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "response_body_property": {
+      "concrete": 0,
+      "symbolic": 0
+    },
+    "output_content_type": {
+      "concrete": 0,
+      "symbolic": 0
+    }
+  },
+  "totals_by_kind": {
+    "concrete": 0,
+    "symbolic": 0
+  },
+  "requirement_ids_by_kind": {
+    "concrete": {
+      "path": [],
+      "operation": [],
+      "parameter": [],
+      "parameter_value": [],
+      "input_content_type": [],
+      "status_code_class": [],
+      "status_code": [],
+      "response_body_property": [],
+      "output_content_type": []
+    },
+    "symbolic": {
+      "path": [],
+      "operation": [],
+      "parameter": [],
+      "parameter_value": [],
+      "input_content_type": [],
+      "status_code_class": [],
+      "status_code": [],
+      "response_body_property": [],
+      "output_content_type": []
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "invalid_openapi",
+      "severity": "error",
+      "message": "OpenAPI structural validation failed (oneOf).",
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/200/headers/Cache-Control",
+      "criteria": [
+        "input_content_type",
+        "operation",
+        "output_content_type",
+        "parameter",
+        "parameter_value",
+        "path",
+        "response_body_property",
+        "status_code",
+        "status_code_class"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "invalid_openapi",
+      "severity": "error",
+      "message": "OpenAPI structural validation failed (unevaluatedProperties).",
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/200/headers/Cache-Control",
+      "criteria": [
+        "input_content_type",
+        "operation",
+        "output_content_type",
+        "parameter",
+        "parameter_value",
+        "path",
+        "response_body_property",
+        "status_code",
+        "status_code_class"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "invalid_openapi",
+      "severity": "error",
+      "message": "OpenAPI structural validation failed (oneOf).",
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/200/headers/Cache-Control",
+      "criteria": [
+        "input_content_type",
+        "operation",
+        "output_content_type",
+        "parameter",
+        "parameter_value",
+        "path",
+        "response_body_property",
+        "status_code",
+        "status_code_class"
+      ],
+      "affects_completeness": true
+    },
+    {
+      "code": "invalid_openapi",
+      "severity": "error",
+      "message": "OpenAPI structural validation failed (unevaluatedProperties).",
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/200/headers/Cache-Control",
+      "criteria": [
+        "input_content_type",
+        "operation",
+        "output_content_type",
+        "parameter",
+        "parameter_value",
+        "path",
+        "response_body_property",
+        "status_code",
+        "status_code_class"
+      ],
+      "affects_completeness": true
+    }
+  ],
+  "completeness": {
+    "status": "invalid",
+    "by_criterion": {
+      "path": false,
+      "operation": false,
+      "parameter": false,
+      "parameter_value": false,
+      "input_content_type": false,
+      "status_code_class": false,
+      "status_code": false,
+      "response_body_property": false,
+      "output_content_type": false
+    },
+    "scope": "documented_contract_under_extraction_policy",
+    "runtime_behavior_assessed": false
+  }
+}

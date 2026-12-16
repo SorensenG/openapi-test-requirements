@@ -1,0 +1,10 @@
+criterion,frozen_census_expected,actual,actual_concrete,actual_symbolic,assessment
+path,51,0,0,0,blocked_by_input_validation
+operation,53,0,0,0,blocked_by_input_validation
+parameter,76,0,0,0,blocked_by_input_validation
+parameter_value,20,0,0,0,blocked_by_input_validation
+input_content_type,11,0,0,0,blocked_by_input_validation
+status_code_class,105,0,0,0,blocked_by_input_validation
+status_code,178,0,0,0,blocked_by_input_validation
+response_body_property,sample only:268,0,0,0,blocked_by_input_validation
+output_content_type,104,0,0,0,blocked_by_input_validation
