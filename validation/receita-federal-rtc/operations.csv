@@ -1,0 +1,54 @@
+method,path,parameters,body,responses
+POST,/calculadora/base-calculo/base-calculo-unificada,0,True,200 400 422
+POST,/calculadora/base-calculo/base-calculo-unificada-nfse,0,True,200 400
+POST,/calculadora/base-calculo/cbs-ibs-mercadorias,0,True,200 400 404 422 500
+POST,/calculadora/base-calculo/is-mercadorias,0,True,200 400 404 422 500
+GET,/calculadora/dados-abertos/aliquota-municipio,2,False,200 400 500
+GET,/calculadora/dados-abertos/aliquota-uf,2,False,200 400 500
+GET,/calculadora/dados-abertos/aliquota-uniao,1,False,200 400 500
+GET,/calculadora/dados-abertos/ator/grupos,2,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs,1,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/class-trib/{cClassTrib},2,False,200 400 404 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores,4,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/{cst},2,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/{siglaDfe}/{cClassTrib},3,False,200 400 404 422 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo,1,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo/{cst},2,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/is/class-trib/{cClassTrib},2,False,200 400 404 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/nbs,2,False,200 400 404 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel,3,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/ncm-aplicavel,3,False,200 400 500
+GET,/calculadora/dados-abertos/classificacoes-tributarias/{idSituacaoTributaria},2,False,200 400 500
+GET,/calculadora/dados-abertos/dfe/grupos,1,False,200 400 500
+GET,/calculadora/dados-abertos/fundamentacoes-legais,1,False,200 400 500
+GET,/calculadora/dados-abertos/nbs,2,False,200 400 404 500
+GET,/calculadora/dados-abertos/nbs-aplicaveis,2,False,200 400 404 500
+GET,/calculadora/dados-abertos/nbs/lista,1,False,200 400 500
+GET,/calculadora/dados-abertos/ncm,2,False,200 400 404 500
+GET,/calculadora/dados-abertos/ncm/vigentes,1,False,200 400 500
+GET,/calculadora/dados-abertos/nomenclatura/{siglaDfe}/{cClassTrib},3,False,200 400 404 422 500
+GET,/calculadora/dados-abertos/redutores-compra-governamental,0,False,200 500
+GET,/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs,2,False,200 400 422 500
+GET,/calculadora/dados-abertos/situacoes-tributarias/imposto-seletivo,1,False,200 400 500
+GET,/calculadora/dados-abertos/situacoes-tributarias/is,2,False,200 400 422 500
+GET,/calculadora/dados-abertos/transferencias-cbs,0,False,200 500
+GET,/calculadora/dados-abertos/transferencias-ibs,0,False,200 500
+GET,/calculadora/dados-abertos/ufs,0,False,200 400 404 500
+GET,/calculadora/dados-abertos/ufs/municipios,1,False,200 500
+GET,/calculadora/dados-abertos/versao,0,False,200 500
+POST,/calculadora/nfse/base-calculo,0,True,200 400 404 422 500
+GET,/calculadora/nfse/indicador-operacao,2,False,200 400 500
+POST,/calculadora/nfse/indicador-operacao/validate,0,True,200 400 404 500
+GET,/calculadora/nfse/locais-fornecimento,1,False,200 400 500
+GET,/calculadora/nfse/locais-incidencia,1,False,200 400 500
+GET,/calculadora/nfse/local-operacao,2,False,200 400 404 500
+GET,/calculadora/nfse/situacoes-classificacoes-tributarias,2,False,200 400 500
+GET,/calculadora/observabilidade/erros,1,False,200 404
+POST,/calculadora/observabilidade/regime-geral,0,True,200 400 422 500
+POST,/calculadora/pedagio,0,True,200 400 404 422 500
+POST,/calculadora/regime-geral,0,True,200 400 404 422 500
+GET,/calculadora/xml/generate,0,False,200 500
+POST,/calculadora/xml/generate,1,True,200 400 404 422 500
+GET,/calculadora/xml/validate,0,False,200 500
+POST,/calculadora/xml/validate,2,True,200 400 404 422 500
+GET,/versao/status,0,False,200

@@ -1,0 +1,399 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24915 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 24915 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] 
+[INFO] ----------------< br.gov.serpro.rtc:CalculadorTributo >-----------------
+[INFO] Building api-regime-geral 1.7.3
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- flyway:12.4.0:migrate (default-cli) @ CalculadorTributo ---
+[INFO] Database: jdbc:sqlite:file:./calculadora/db/calculadora-pro.db?date_class=TEXT&foreign_keys=ON (SQLite 3.53)
+[INFO] Schema history table "main"."flyway_schema_history" does not exist yet
+[INFO] Successfully validated 74 migrations (execution time 00:00.050s)
+[INFO] All configured schemas are empty; a baseline marker will not be added to Flyway's schema history table. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended. See https://help.red-gate.com/help/flyway-cli12/help_4.aspx?topic=baseline-on-migrate for more info
+[INFO] Creating Schema History table "main"."flyway_schema_history" ...
+[INFO] Executing SQL callback: beforeMigrate -  [non-transactional]
+[INFO] +--------------+
+| journal_mode |
++--------------+
+| delete       |
++--------------+
+
+[INFO] +-----------+
+| mmap_size |
++-----------+
+| 268435456 |
++-----------+
+
+[INFO] +---------------+
+| secure_delete |
++---------------+
+| 0             |
++---------------+
+
+[INFO] Current version of schema "main": << Empty Schema >>
+[INFO] Migrating schema "main" to version "0001 - sistema tributario completo" [non-transactional]
+[INFO] Migrating schema "main" to version "0002 - update tratamento tributario campo ajuste"
+[INFO] Migrating schema "main" to version "0003 - municipio exterior"
+[INFO] Migrating schema "main" to version "0004 - ncm aplicavel imposto seletivo"
+[INFO] Migrating schema "main" to version "0005 - nbs aplicavel imposto seletivo"
+[INFO] Migrating schema "main" to version "0006 - vigencia retroativa"
+[INFO] Migrating schema "main" to version "0007 - manutencao"
+[INFO] Migrating schema "main" to version "0008 - correcao fk nbs aplicavel"
+[INFO] Migrating schema "main" to version "0009 - aliquota uniforme setorial"
+[INFO] Migrating schema "main" to version "0010 - estrutura carga tabelas dfe"
+[INFO] Migrating schema "main" to version "0011 - nova tabela cclasstrib portal 03 10 2025"
+[INFO] Migrating schema "main" to version "0012 - tratamento tributario monofasia"
+[INFO] Migrating schema "main" to version "0013 - nova tabela cclasstrib portal 19 ou 24 11 2025"
+[INFO] Migrating schema "main" to version "0014 - desativacao monofasia correcao nomenclatura 200020"
+[INFO] Migrating schema "main" to version "0015 - exclusao aliquotas padrao ficticias"
+[INFO] Migrating schema "main" to version "0016 - ajuste colunas sem tipo definido na criacao"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0017 - nova tabela cclasstrib portal 12 ou 15 12 2025"
+[INFO] Migrating schema "main" to version "0018 - aliquotas fixas ligadas a cclasstrib"
+[INFO] Migrating schema "main" to version "0019 - estrutura carga tabelas redutor transferencia"
+[INFO] Migrating schema "main" to version "0020 - estrutura carga tabelas IndOP IBSCBS LC116 CLASSIF NBS INDOP LC"
+[INFO] Migrating schema "main" to version "0021 - criacao indices"
+[INFO] Migrating schema "main" to version "0022 - ajustes campos booleanos"
+[INFO] Migrating schema "main" to version "0023 - inclusao redutor compra gov 2026"
+[INFO] Migrating schema "main" to version "0024 - atualizacao cindop"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0025 - ajustes classif nbs indop lc"
+[INFO] Migrating schema "main" to version "0026 - inclusao cltr data atualizacao"
+[INFO] Migrating schema "main" to version "0027 - nova tabela cclasstrib parte 1 inclusao novas cclasstribs"
+[INFO] Migrating schema "main" to version "0028 - nova tabela cclasstrib parte 2 atualizacao cclasstribs existentes"
+[INFO] Migrating schema "main" to version "0029 - nova tabela cclasstrib parte 3 atualizacao cclasstribs existentes"
+[INFO] Migrating schema "main" to version "0030 - atualizacao cindop para pk fk ck"
+[INFO] Migrating schema "main" to version "0031 - atualizacoes tratamento tributario"
+[INFO] Migrating schema "main" to version "0032 - nova tabela cclasstrib 15 04 2026"
+[INFO] Migrating schema "main" to version "0033 - ajustes tabela cclasstrib 15 04 2026"
+[INFO] Migrating schema "main" to version "0034 - correcao duplicata classif nbs indop lc 125041100"
+[INFO] Migrating schema "main" to version "0035 - inclusao novos cclasstrib"
+[INFO] Migrating schema "main" to version "0036 - atualizacoes tabela cclasstrib 23 06 2026"
+[INFO] Migrating schema "main" to version "0037 - inclusao aliquotas fixas mais ajustes excecao ncm aplicavel"
+[INFO] Migrating schema "main" to version "0038 - deleta registros ncm nbs aplicavel"
+[INFO] Migrating schema "main" to version "0039 - inserir extinguir ncm"
+[INFO] Migrating schema "main" to version "0040 - atualizacao lista servicos lc116"
+[INFO] Migrating schema "main" to version "0041 - adiciona local ocorrencia anexo vii"
+[INFO] Migrating schema "main" to version "0042 - atualizacao anexo viii nfse"
+[INFO] Migrating schema "main" to version "0043 - ajustes vigencia cindop"
+[INFO] Migrating schema "main" to version "0044 - grupo dfe" [non-transactional]
+[INFO] Migrating schema "main" to version "0045 - criacao tabelas ator"
+[INFO] Migrating schema "main" to version "0046 - carga final atores"
+[INFO] Migrating schema "main" to version "0047 - tipo receita bruta sn"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0048 - tipo dfe classificacao dir duimp"
+[INFO] Migrating schema "main" to version "0049 - catalogo oficial atividades simples nacional"
+[INFO] Migrating schema "main" to version "0050 - parametrizacao calculo simples nacional"
+[INFO] Migrating schema "main" to version "0051 - vinculo atividades cte bpe nfcom simples nacional"
+[INFO] Migrating schema "main" to version "0052 - exclusao cclasstrib"
+[INFO] Migrating schema "main" to version "0053 - ajustes aliquotas"
+[INFO] Migrating schema "main" to version "0054 - ajustes vigencia cindop"
+[INFO] Migrating schema "main" to version "0055 - desabilitacao 8xx"
+[INFO] Migrating schema "main" to version "0056 - novas aliquotas"
+[INFO] Migrating schema "main" to version "0057 - remocao aliquotas monofasia"
+[INFO] Migrating schema "main" to version "0058 - ajustes vigencia cindop"
+[INFO] Migrating schema "main" to version "0059 - habilitacao 820"
+[INFO] Migrating schema "main" to version "0060 - inclusao local imovel bice"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0061 - atualizacao classif nbs indop lc vigencia novembro"
+[INFO] Migrating schema "main" to version "0062 - nova tabela cclasstrib 01 10 2026"
+[INFO] Migrating schema "main" to version "0063 - novas colunas cclasstrib gpbiodiferenca tpdoacao"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0064 - correcao cindop 100301"
+[INFO] Migrating schema "main" to version "0065 - ajustes vigencia cindop"
+[INFO] Migrating schema "main" to version "0066 - exclusao classif nbs indop lc 3087"
+[INFO] Migrating schema "main" to version "0067 - novas colunas tipo dfe"
+[INFO] Migrating schema "main" to version "0068 - corrige fator r atividade 09"
+[INFO] Migrating schema "main" to version "0069 - atualizacao municipios"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0070 - atualizacao vigencia ncm"
+[INFO] Migrating schema "main" to version "0071 - calculo simples nacional nfe nfse"
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| CASE WHEN quick_check GLOB 'CHECK*' THEN raise(ABORT,'CHECK constraint failed') WHEN quick_check GLOB 'non-* value in*' THEN raise(ABORT,'type mismatch on DEFAULT') ELSE raise(ABORT,'NOT NULL constraint failed') END |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| No rows returned                                                                                                                                                                                                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[INFO] Migrating schema "main" to version "0072 - atualizacao nbs"
+[INFO] Migrating schema "main" to version "0073 - nova tabela cclasstrib 30 10 2026"
+[INFO] Migrating schema "main" to version "0074 - ajustes vigencia cindop"
+[INFO] Successfully applied 74 migrations to schema "main", now at version v0074 (execution time 00:00.212s)
+[INFO] Executing SQL callback: afterMigrate -  [non-transactional]
+[INFO] +-----------------+
+| integrity_check |
++-----------------+
+| ok              |
++-----------------+
+
+[INFO] +-------+-------+--------+------+
+| table | rowid | parent | fkid |
++-------+-------+--------+------+
+| No rows returned              |
++-------+-------+--------+------+
+
+[INFO] +----------------------------+
+| status_fk                  |
++----------------------------+
+| ✅ Foreign keys HABILITADAS |
++----------------------------+
+
+[INFO] +----------+
+| optimize |
++----------+
+| No rows  |
++----------+
+
+[INFO] +------------------------------------------------+------------------+
+| tabela                                         | tamanho_estimado |
++------------------------------------------------+------------------+
+| AJUSTE                                         | 0.46 KB          |
+| ALIQUOTA_AD_REM                                | 0.61 KB          |
+| ALIQUOTA_AD_REM_PRODUTO                        | 0.43 KB          |
+| ALIQUOTA_AD_REM_SERVICO                        | 0.43 KB          |
+| ALIQUOTA_AD_VALOREM                            | 0.59 KB          |
+| ALIQUOTA_AD_VALOREM_PRODUTO                    | 0.44 KB          |
+| ALIQUOTA_AD_VALOREM_SERVICO                    | 0.44 KB          |
+| ALIQUOTA_PADRAO                                | 0.64 KB          |
+| ALIQUOTA_REFERENCIA                            | 0.36 KB          |
+| ANEXO                                          | 0.33 KB          |
+| APROPRIACAO_CREDITO_ADQUIRENTE                 | 0.55 KB          |
+| ATIVIDADE_SIMPLES_NACIONAL                     | 0.77 KB          |
+| ATOR                                           | 0.39 KB          |
+| ATOR_CLASSIFICACAO                             | 0.53 KB          |
+| ATOR_CLASSIFICACAO_FUNDAMENTACAO               | 0.46 KB          |
+| CLASSIFICACAO_TRIBUTARIA                       | 2.16 KB          |
+| CLASSIF_NBS_INDOP_LC                           | 0.74 KB          |
+| ENQUADRAMENTO_REGIME_SIMPLES_NACIONAL          | 1.26 KB          |
+| EXCECAO_AD_REM_PRODUTO                         | 0.44 KB          |
+| EXCECAO_AD_REM_SERVICO                         | 0.44 KB          |
+| EXCECAO_AD_VALOREM_PRODUTO                     | 0.45 KB          |
+| EXCECAO_AD_VALOREM_SERVICO                     | 0.45 KB          |
+| EXCECAO_NBS_APLICAVEL                          | 0.43 KB          |
+| EXCECAO_NCM_APLICAVEL                          | 0.43 KB          |
+| FUNDAMENTACAO_CLASSIFICACAO                    | 0.46 KB          |
+| FUNDAMENTACAO_LEGAL                            | 0.26 KB          |
+| GRUPO_ATOR                                     | 0.3 KB           |
+| GRUPO_DFE                                      | 0.28 KB          |
+| INDICADOR_OPERACAO_IBS_CBS                     | 0.48 KB          |
+| LISTA_SERVICOS_LC_116                          | 0.27 KB          |
+| MUNICIPIO                                      | 0.36 KB          |
+| NBS                                            | 0.29 KB          |
+| NBS_APLICAVEL                                  | 0.51 KB          |
+| NCM                                            | 0.25 KB          |
+| NCM_APLICAVEL                                  | 0.51 KB          |
+| PERCENTUAL_REDUCAO                             | 0.47 KB          |
+| REDUTOR                                        | 0.46 KB          |
+| REDUTOR_COMPRA_GOVERNAMENTAL                   | 0.27 KB          |
+| REGIME_APURACAO_SIMPLES_NACIONAL               | 1.15 KB          |
+| SITUACAO_ISS_PAR_ALIQUOTA_SIMPLES_NACIONAL     | 0.72 KB          |
+| SITUACAO_TRIBUTARIA                            | 0.88 KB          |
+| TIPO_DFE                                       | 0.5 KB           |
+| TIPO_DFE_ATIVIDADE_SIMPLES_NACIONAL            | 0.47 KB          |
+| TIPO_DFE_CALCULO_SIMPLES_NACIONAL              | 0.8 KB           |
+| TIPO_DFE_CLASSIFICACAO                         | 0.43 KB          |
+| TIPO_RECEITA_BRUTA_SIMPLES_NACIONAL            | 1.05 KB          |
+| TOMADOR_ESPECIFICO                             | 0.27 KB          |
+| TRANSFERENCIA_CBS_ENTE_GOV                     | 0.27 KB          |
+| TRANSICAO_ALIQUOTA_COMPRA_GOV_SIMPLES_NACIONAL | 0.35 KB          |
+| TRATAMENTO_CLASSIFICACAO                       | 0.46 KB          |
+| TRATAMENTO_TRIBUTARIO                          | 0.89 KB          |
+| TRIBUTO                                        | 0.39 KB          |
+| TRIBUTO_SITUACAO_TRIBUTARIA                    | 0.45 KB          |
+| UF                                             | 0.12 KB          |
+| UNIDADE_MEDIDA                                 | 0.33 KB          |
+| VERSAO_BASE_DADO                               | 0.24 KB          |
++------------------------------------------------+------------------+
+
+[INFO] +------------------------------------------------------+
+| status_final                                         |
++------------------------------------------------------+
+| 🎉 Verificações pós-migração concluídas com sucesso! |
++------------------------------------------------------+
+
+[INFO] Database: jdbc:sqlite:file:./calculadora/db/calculadora-pro.db?date_class=TEXT&foreign_keys=ON (SQLite 3.53)
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ CalculadorTributo ---
+[INFO] argLine set to -javaagent:/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/rtc-m2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/target/jacoco.exec,excludes=**/*Application.*
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ CalculadorTributo ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 130 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ CalculadorTributo ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 479 source files with javac [debug parameters release 25] to target/classes
+[WARNING] /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/src/main/java/br/gov/serpro/rtc/api/controller/DadosAbertosController.java:[111,76] consultarClassificacoesTributariasPorIdSituacaoTributaria(java.lang.Long,java.time.LocalDate) in br.gov.serpro.rtc.api.openapi.controller.DadosAbertosControllerOpenApi has been deprecated and marked for removal
+[INFO] /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/CalculoImpostoSeletivoService.java: Some input files use or override a deprecated API.
+[INFO] /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/src/main/java/br/gov/serpro/rtc/domain/service/calculotributo/CalculoImpostoSeletivoService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ CalculadorTributo ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ CalculadorTributo ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ CalculadorTributo ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ CalculadorTributo ---
+[INFO] Building jar: /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/target/api-regime-geral.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ CalculadorTributo ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/target/api-regime-geral.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/target/api-regime-geral.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.733 s
+[INFO] Finished at: 2026-12-16T13:39:36-03:00
+[INFO] ------------------------------------------------------------------------

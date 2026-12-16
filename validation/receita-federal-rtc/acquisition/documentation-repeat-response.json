@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "connection": "keep-alive",
+    "content-length": "170058",
+    "content-type": "application/json",
+    "date": "Wed, 16 Dec 2026 16:40:54 GMT",
+    "expires": "0",
+    "keep-alive": "timeout=60",
+    "pragma": "no-cache",
+    "vary": "accept-encoding",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+    "x-xss-protection": "0"
+  },
+  "bytes": 170058,
+  "identical_to_original": true
+}

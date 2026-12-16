@@ -1,0 +1,99 @@
+{
+  "provenance": "Transcrição manual das propriedades e caminhos dos modelos OpenAPI selecionados, antes do catálogo. O materializador lê este arquivo, não os schemas originais.",
+  "required_in_immediate_parent": false,
+  "templates": {
+    "AliquotaDadosAbertosOutput": [
+      ["", "AliquotaDadosAbertosOutput", "aliquotaReferencia aliquotaPropria formaAplicacao"]
+    ],
+    "ClassificacaoTributariaDadosAbertosOutput": [
+      ["", "ClassificacaoTributariaDadosAbertosOutput", "codigo descricao tipoAliquota nomenclatura descricaoTratamentoTributario incompativelComSuspensao exigeGrupoDesoneracao possuiPercentualReducao indicaApropriacaoCreditoAdquirenteCbs indicaApropriacaoCreditoAdquirenteIbs indicaCreditoPresumidoFornecedor indicaCreditoPresumidoAdquirente creditoOperacaoAntecedente percentualReducaoCbs percentualReducaoIbsUf percentualReducaoIbsMun tipoReceitaBrutaSimplesNacional tiposDfeClassificacao dataAtualizacao"],
+      ["tiposDfeClassificacao[]", "TipoDfeClassificacaoDadosAbertosOutput", "tipo sigla descricao"]
+    ],
+    "ProblemDetail": [
+      ["", "ProblemDetail", "type title status detail instance properties"]
+    ],
+    "SituacaoClassificacaoAninhadoOutput": [
+      ["", "SituacaoClassificacaoAninhadoOutput", "id codigo descricao classificacoesTributarias"],
+      ["classificacoesTributarias[]", "ClassificacaoTributariaOutput", "codigo descricao"]
+    ],
+    "TransferenciaIBSDadosAbertosOutput": [
+      ["", "TransferenciaIBSDadosAbertosOutput", "valor inicioVigencia fimVigencia"]
+    ],
+    "VersaoOutput": [
+      ["", "VersaoOutput", "versaoApp descricaoVersaoApp versaoDb descricaoVersaoDb dataVersaoDb ambiente"]
+    ],
+    "NfseCodigoDescricaoOutput": [
+      ["", "NfseCodigoDescricaoOutput", "codigo descricao"]
+    ],
+    "VersaoOfflineOutput": [
+      ["", "VersaoOfflineOutput", "aplicacaoAtualizada dbAtualizada dataDbAtualizada versaoAplicacaoLocal versaoAplicacaoRemota versaoDbLocal versaoDbRemota dataDbLocal dataDbRemota"]
+    ],
+    "ObservabilidadeROCDomain": [
+      ["", "ObservabilidadeROCDomain", "oper objetos total"],
+      ["oper", "OperacaoConsumoDomain", "gCompraGov"],
+      ["oper.gCompraGov", "CompraGovernamentalDomain", "tpEnteGov pRedutor tpOperGov"],
+      ["objetos[]", "ObservabilidadeItemDomain", "nObj estadoItem tribCalc erros"],
+      ["objetos[].tribCalc", "TributosDomain", "IS IBSCBS"],
+      ["objetos[].tribCalc.IS", "ImpostoSeletivoDomain", "CSTIS cClassTribIS vBCIS pIS pISEspec adRemIS uTrib qTrib vIS memoriaCalculo"],
+      ["objetos[].tribCalc.IBSCBS", "IBSCBSDomain", "CST cClassTrib indDoacao gIBSCBS gIBSCBSMono gTransfCred gAjusteCompet gEstornoCred gCredPresOper gCredPresIBSZFM memoriaCalculo"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS", "GrupoIBSCBSDomain", "vBC gIBSUF gIBSMun vIBS gCBS gTribRegular gTribCompraGov"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSUF", "IBSUFDomain", "pIBSUF gDif gDevTrib gRed vIBSUF"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSUF.gDif", "DiferimentoDomain", "pDif vDif"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSUF.gDevTrib", "DevolucaoTributosDomain", "pDevTrib vDevTrib"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSUF.gRed", "ReducaoAliquotaDomain", "pRedAliq pAliqEfet"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSMun", "IBSMunDomain", "pIBSMun gDif gDevTrib gRed vIBSMun"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSMun.gDif", "DiferimentoDomain", "pDif vDif"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSMun.gDevTrib", "DevolucaoTributosDomain", "pDevTrib vDevTrib"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gIBSMun.gRed", "ReducaoAliquotaDomain", "pRedAliq pAliqEfet"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gCBS", "CBSDomain", "pCBS gDif gDevTrib gRed vCBS"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gCBS.gDif", "DiferimentoDomain", "pDif vDif"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gCBS.gDevTrib", "DevolucaoTributosDomain", "pDevTrib vDevTrib"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gCBS.gRed", "ReducaoAliquotaDomain", "pRedAliq pAliqEfet"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gTribRegular", "TributacaoRegularDomain", "CSTReg cClassTribReg pAliqEfetRegIBSUF vTribRegIBSUF pAliqEfetRegIBSMun vTribRegIBSMun pAliqEfetRegCBS vTribRegCBS"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBS.gTribCompraGov", "TributacaoCompraGovernamentalDomain", "pAliqIBSUF vTribIBSUF pAliqIBSMun vTribIBSMun pAliqCBS vTribCBS"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBSMono", "MonofasiaDomain", "gMonoPadrao gMonoReten gMonoRet gMonoDif vTotIBSMonoItem vTotCBSMonoItem"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBSMono.gMonoPadrao", "MonofasiaPadraoDomain", "qBCMono adRemIBS adRemCBS vIBSMono vCBSMono"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBSMono.gMonoReten", "MonofasiaRetencaoDomain", "qBCMonoReten adRemIBSReten vIBSMonoReten adRemCBSReten vCBSMonoReten"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBSMono.gMonoRet", "MonofasiaRetidoAnteriormenteDomain", "qBCMonoRet adRemIBSRet vIBSMonoRet adRemCBSRet vCBSMonoRet"],
+      ["objetos[].tribCalc.IBSCBS.gIBSCBSMono.gMonoDif", "MonofasiaDiferimentoDomain", "pDifIBS vIBSMonoDif pDifCBS vCBSMonoDif"],
+      ["objetos[].tribCalc.IBSCBS.gTransfCred", "TransferenciaCreditoDomain", "vIBS vCBS"],
+      ["objetos[].tribCalc.IBSCBS.gAjusteCompet", "AjusteCompetenciaDomain", "competApur vIBS vCBS"],
+      ["objetos[].tribCalc.IBSCBS.gEstornoCred", "EstornoCreditoDomain", "vIBSEstCred vCBSEstCred"],
+      ["objetos[].tribCalc.IBSCBS.gCredPresOper", "CreditoPresumidoOperacaoDomain", "vBCCredPres cCredPres gIBSCredPres gCBSCredPres"],
+      ["objetos[].tribCalc.IBSCBS.gCredPresOper.gIBSCredPres", "IBSCBSCreditoPresumidoDomain", "pCredPres vCredPres vCredPresCondSus"],
+      ["objetos[].tribCalc.IBSCBS.gCredPresOper.gCBSCredPres", "IBSCBSCreditoPresumidoDomain", "pCredPres vCredPres vCredPresCondSus"],
+      ["objetos[].tribCalc.IBSCBS.gCredPresIBSZFM", "CreditoPresumidoIBSZFMDomain", "competApur tpCredPresIBSZFM vCredPresIBSZFM"],
+      ["objetos[].tribCalc.IBSCBS.memoriaCalculo", "MemoriaCalculoDomain", "cbs ibsUF ibsMun"],
+      ["objetos[].erros[]", "ErroDetalhe", "type title code pointer detail"],
+      ["total", "ValoresTotaisDomain", "tribCalc"],
+      ["total.tribCalc", "TributosTotaisDomain", "ISTot IBSCBSTot"],
+      ["total.tribCalc.ISTot", "ImpostoSeletivoTotalDomain", "vIS"],
+      ["total.tribCalc.IBSCBSTot", "IBSCBSTotalDomain", "vBCIBSCBS gIBS gCBS gMono gEstornoCred"],
+      ["total.tribCalc.IBSCBSTot.gIBS", "IBSTotalDomain", "gIBSUF gIBSMun vIBS vCredPres vCredPresCondSus"],
+      ["total.tribCalc.IBSCBSTot.gIBS.gIBSUF", "IBSUFTotalDomain", "vDif vDevTrib vIBSUF"],
+      ["total.tribCalc.IBSCBSTot.gIBS.gIBSMun", "IBSMunTotalDomain", "vDif vDevTrib vIBSMun"],
+      ["total.tribCalc.IBSCBSTot.gCBS", "CBSTotalDomain", "vDif vDevTrib vCBS vCredPres vCredPresCondSus"],
+      ["total.tribCalc.IBSCBSTot.gMono", "MonofasiaTotalDomain", "vIBSMono vCBSMono vIBSMonoReten vCBSMonoReten vIBSMonoRet vCBSMonoRet"],
+      ["total.tribCalc.IBSCBSTot.gEstornoCred", "EstornoCreditoDomain", "vIBSEstCred vCBSEstCred"]
+    ],
+    "primitive": []
+  },
+  "scope_templates": [
+    ["GET", "/calculadora/dados-abertos/aliquota-uf", "200", "application/json", "AliquotaDadosAbertosOutput"],
+    ["GET", "/calculadora/dados-abertos/aliquota-uniao", "200", "application/json", "AliquotaDadosAbertosOutput"],
+    ["GET", "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs", "200", "application/json", "ClassificacaoTributariaDadosAbertosOutput"],
+    ["GET", "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores", "200", "application/json", "ClassificacaoTributariaDadosAbertosOutput"],
+    ["GET", "/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel", "500", "application/problem+json", "ProblemDetail"],
+    ["GET", "/calculadora/dados-abertos/classificacoes-tributarias/nbs", "200", "application/json", "primitive"],
+    ["GET", "/calculadora/dados-abertos/dfe/grupos", "500", "application/problem+json", "ProblemDetail"],
+    ["GET", "/calculadora/dados-abertos/situacoes-tributarias/is", "200", "application/json", "SituacaoClassificacaoAninhadoOutput"],
+    ["GET", "/calculadora/dados-abertos/transferencias-ibs", "200", "application/json", "TransferenciaIBSDadosAbertosOutput"],
+    ["GET", "/calculadora/dados-abertos/versao", "200", "application/json", "VersaoOutput"],
+    ["GET", "/calculadora/nfse/locais-incidencia", "200", "application/json", "NfseCodigoDescricaoOutput"],
+    ["GET", "/calculadora/nfse/situacoes-classificacoes-tributarias", "500", "application/problem+json", "ProblemDetail"],
+    ["POST", "/calculadora/observabilidade/regime-geral", "200", "application/json", "ObservabilidadeROCDomain"],
+    ["POST", "/calculadora/xml/generate", "200", "application/xml", "primitive"],
+    ["POST", "/calculadora/xml/validate", "200", "application/json", "primitive"],
+    ["GET", "/versao/status", "200", "*/*", "VersaoOfflineOutput"]
+  ]
+}

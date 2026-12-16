@@ -1,0 +1,34 @@
+{
+  "source_commit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+  "maven_executable": "/opt/homebrew/bin/mvn",
+  "maven_args": [
+    "-B",
+    "-ntp",
+    "-Dmaven.repo.local=/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/rtc-m2",
+    "-Dmaven.test.skip=true",
+    "flyway:migrate",
+    "-Dflyway.configFiles=./flyway/flyway-pro.conf",
+    "package"
+  ],
+  "java_home": "/Users/sorenseng/Library/Java/JavaVirtualMachines/openjdk-25.0.2/Contents/Home",
+  "java_args": [
+    "-jar",
+    "target/api-regime-geral.jar",
+    "--spring.profiles.active=offline",
+    "--server.address=127.0.0.1",
+    "--server.port=18081",
+    "--management.server.address=127.0.0.1",
+    "--management.server.port=19081",
+    "--versao.url=http://127.0.0.1:9/unavailable",
+    "--versao.connect-timeout=100ms",
+    "--versao.read-timeout=100ms",
+    "--management.tracing.enabled=false",
+    "--management.otlp.tracing.export.enabled=false",
+    "--management.otlp.metrics.export.enabled=false"
+  ],
+  "environment": {
+    "OTEL_SDK_DISABLED": "true"
+  },
+  "cwd": "/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source",
+  "maven_exit_code": 0
+}

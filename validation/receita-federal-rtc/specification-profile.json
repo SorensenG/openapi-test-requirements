@@ -1,0 +1,1438 @@
+{
+  "input_sha256": "a27d8ecbd22037e3246b4679c0450599ddb7c7f3d888d6cceb8677fd5dd45123",
+  "bytes": 170058,
+  "openapi_version": "3.1.0",
+  "document_info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "paths": 51,
+  "operations": 53,
+  "methods": {
+    "POST": 11,
+    "GET": 42
+  },
+  "component_schemas": 106,
+  "references": [
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/TipoDocumentoDTO"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/TipoDocumentoDTO"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/ROCDomain"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/OperacaoInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ROCDomain"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1regime-geral/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/PedagioInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/PedagioOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1pedagio/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/OperacaoInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ObservabilidadeROCDomain"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/NfseValidacaoIndicadorOperacaoInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseValidacaoIndicadorOperacaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/NfseBaseCalculoInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseBaseCalculoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1base-calculo/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoISMercadoriasInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoISMercadoriasModel"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoCibsInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoCibsModel"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoUnificadaInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoUnificadaOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada/post/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada-nfse/post/requestBody/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoUnificadaNfseInput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada-nfse/post/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/BaseCalculoUnificadaNfseOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada-nfse/post/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1versao~1status/get/responses/200/content/*~1*/schema",
+      "target": "#/components/schemas/VersaoOfflineOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1erros/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ErroDescricao"
+    },
+    {
+      "source": "/paths/~1calculadora~1observabilidade~1erros/get/responses/404/content/application~1json/schema",
+      "target": "#/components/schemas/ErroDescricao"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1situacoes-classificacoes-tributarias/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseSituacaoClassificacaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1situacoes-classificacoes-tributarias/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1situacoes-classificacoes-tributarias/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1local-operacao/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseLocalOperacaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1local-operacao/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1local-operacao/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1local-operacao/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-incidencia/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseCodigoDescricaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-incidencia/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-incidencia/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-fornecimento/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseCodigoDescricaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-fornecimento/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1locais-fornecimento/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NfseIndicadorOperacaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1nfse~1indicador-operacao/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1versao/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/VersaoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1versao/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/UfDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs~1municipios/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/MunicipioDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ufs~1municipios/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1transferencias-ibs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/TransferenciaIBSDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1transferencias-ibs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1transferencias-cbs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/TransferenciaCBSDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1transferencias-cbs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1is/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/SituacaoClassificacaoAninhadoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1is/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1is/get/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1is/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1imposto-seletivo/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/SituacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1imposto-seletivo/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1imposto-seletivo/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1cbs-ibs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/SituacaoClassificacaoAninhadoOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1cbs-ibs/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1cbs-ibs/get/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1cbs-ibs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1redutores-compra-governamental/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/RedutorCompraGovernamentalDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1redutores-compra-governamental/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NomenclaturaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NcmDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm~1vigentes/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NcmVigenciaOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm~1vigentes/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ncm~1vigentes/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NbsDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs~1lista/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NbsListaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs~1lista/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs~1lista/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs-aplicaveis/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NbsListaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs-aplicaveis/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs-aplicaveis/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1nbs-aplicaveis/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1fundamentacoes-legais/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/FundamentacaoClassificacaoDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1fundamentacoes-legais/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1fundamentacoes-legais/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1dfe~1grupos/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/GrupoDfeDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1dfe~1grupos/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1dfe~1grupos/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1{idSituacaoTributaria}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1{idSituacaoTributaria}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1{idSituacaoTributaria}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1ncm-aplicavel/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NcmAplicavelOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1ncm-aplicavel/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1ncm-aplicavel/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs-aplicavel/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/NbsAplicavelOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs-aplicavel/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs-aplicavel/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1is~1class-trib~1{cClassTrib}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1is~1class-trib~1{cClassTrib}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1is~1class-trib~1{cClassTrib}/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1is~1class-trib~1{cClassTrib}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo~1{cst}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo~1{cst}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo~1{cst}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get/responses/422/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{cst}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{cst}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{cst}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1class-trib~1{cClassTrib}/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1class-trib~1{cClassTrib}/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1class-trib~1{cClassTrib}/get/responses/404/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1class-trib~1{cClassTrib}/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/GrupoAtorDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uniao/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/AliquotaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uniao/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uniao/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uf/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/AliquotaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uf/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uf/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-municipio/get/responses/200/content/application~1json/schema",
+      "target": "#/components/schemas/AliquotaDadosAbertosOutput"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-municipio/get/responses/400/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1aliquota-municipio/get/responses/500/content/application~1problem+json/schema",
+      "target": "#/components/schemas/ProblemDetail"
+    },
+    {
+      "source": "/components/schemas/CBSDomain/properties/gDif",
+      "target": "#/components/schemas/DiferimentoDomain"
+    },
+    {
+      "source": "/components/schemas/CBSDomain/properties/gDevTrib",
+      "target": "#/components/schemas/DevolucaoTributosDomain"
+    },
+    {
+      "source": "/components/schemas/CBSDomain/properties/gRed",
+      "target": "#/components/schemas/ReducaoAliquotaDomain"
+    },
+    {
+      "source": "/components/schemas/CreditoPresumidoOperacaoDomain/properties/gIBSCredPres",
+      "target": "#/components/schemas/IBSCBSCreditoPresumidoDomain"
+    },
+    {
+      "source": "/components/schemas/CreditoPresumidoOperacaoDomain/properties/gCBSCredPres",
+      "target": "#/components/schemas/IBSCBSCreditoPresumidoDomain"
+    },
+    {
+      "source": "/components/schemas/GrupoIBSCBSDomain/properties/gIBSUF",
+      "target": "#/components/schemas/IBSUFDomain"
+    },
+    {
+      "source": "/components/schemas/GrupoIBSCBSDomain/properties/gIBSMun",
+      "target": "#/components/schemas/IBSMunDomain"
+    },
+    {
+      "source": "/components/schemas/GrupoIBSCBSDomain/properties/gCBS",
+      "target": "#/components/schemas/CBSDomain"
+    },
+    {
+      "source": "/components/schemas/GrupoIBSCBSDomain/properties/gTribRegular",
+      "target": "#/components/schemas/TributacaoRegularDomain"
+    },
+    {
+      "source": "/components/schemas/GrupoIBSCBSDomain/properties/gTribCompraGov",
+      "target": "#/components/schemas/TributacaoCompraGovernamentalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gIBSCBS",
+      "target": "#/components/schemas/GrupoIBSCBSDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gIBSCBSMono",
+      "target": "#/components/schemas/MonofasiaDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gTransfCred",
+      "target": "#/components/schemas/TransferenciaCreditoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gAjusteCompet",
+      "target": "#/components/schemas/AjusteCompetenciaDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gEstornoCred",
+      "target": "#/components/schemas/EstornoCreditoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gCredPresOper",
+      "target": "#/components/schemas/CreditoPresumidoOperacaoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/gCredPresIBSZFM",
+      "target": "#/components/schemas/CreditoPresumidoIBSZFMDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSDomain/properties/memoriaCalculo",
+      "target": "#/components/schemas/MemoriaCalculoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSTotalDomain/properties/gIBS",
+      "target": "#/components/schemas/IBSTotalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSTotalDomain/properties/gCBS",
+      "target": "#/components/schemas/CBSTotalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSTotalDomain/properties/gMono",
+      "target": "#/components/schemas/MonofasiaTotalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSCBSTotalDomain/properties/gEstornoCred",
+      "target": "#/components/schemas/EstornoCreditoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSMunDomain/properties/gDif",
+      "target": "#/components/schemas/DiferimentoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSMunDomain/properties/gDevTrib",
+      "target": "#/components/schemas/DevolucaoTributosDomain"
+    },
+    {
+      "source": "/components/schemas/IBSMunDomain/properties/gRed",
+      "target": "#/components/schemas/ReducaoAliquotaDomain"
+    },
+    {
+      "source": "/components/schemas/IBSTotalDomain/properties/gIBSUF",
+      "target": "#/components/schemas/IBSUFTotalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSTotalDomain/properties/gIBSMun",
+      "target": "#/components/schemas/IBSMunTotalDomain"
+    },
+    {
+      "source": "/components/schemas/IBSUFDomain/properties/gDif",
+      "target": "#/components/schemas/DiferimentoDomain"
+    },
+    {
+      "source": "/components/schemas/IBSUFDomain/properties/gDevTrib",
+      "target": "#/components/schemas/DevolucaoTributosDomain"
+    },
+    {
+      "source": "/components/schemas/IBSUFDomain/properties/gRed",
+      "target": "#/components/schemas/ReducaoAliquotaDomain"
+    },
+    {
+      "source": "/components/schemas/MonofasiaDomain/properties/gMonoPadrao",
+      "target": "#/components/schemas/MonofasiaPadraoDomain"
+    },
+    {
+      "source": "/components/schemas/MonofasiaDomain/properties/gMonoReten",
+      "target": "#/components/schemas/MonofasiaRetencaoDomain"
+    },
+    {
+      "source": "/components/schemas/MonofasiaDomain/properties/gMonoRet",
+      "target": "#/components/schemas/MonofasiaRetidoAnteriormenteDomain"
+    },
+    {
+      "source": "/components/schemas/MonofasiaDomain/properties/gMonoDif",
+      "target": "#/components/schemas/MonofasiaDiferimentoDomain"
+    },
+    {
+      "source": "/components/schemas/ObjetoDomain/properties/tribCalc",
+      "target": "#/components/schemas/TributosDomain"
+    },
+    {
+      "source": "/components/schemas/OperacaoConsumoDomain/properties/gCompraGov",
+      "target": "#/components/schemas/CompraGovernamentalDomain"
+    },
+    {
+      "source": "/components/schemas/ROCDomain/properties/oper",
+      "target": "#/components/schemas/OperacaoConsumoDomain"
+    },
+    {
+      "source": "/components/schemas/ROCDomain/properties/objetos/items",
+      "target": "#/components/schemas/ObjetoDomain"
+    },
+    {
+      "source": "/components/schemas/ROCDomain/properties/total",
+      "target": "#/components/schemas/ValoresTotaisDomain"
+    },
+    {
+      "source": "/components/schemas/TributosDomain/properties/IS",
+      "target": "#/components/schemas/ImpostoSeletivoDomain"
+    },
+    {
+      "source": "/components/schemas/TributosDomain/properties/IBSCBS",
+      "target": "#/components/schemas/IBSCBSDomain"
+    },
+    {
+      "source": "/components/schemas/TributosTotaisDomain/properties/ISTot",
+      "target": "#/components/schemas/ImpostoSeletivoTotalDomain"
+    },
+    {
+      "source": "/components/schemas/TributosTotaisDomain/properties/IBSCBSTot",
+      "target": "#/components/schemas/IBSCBSTotalDomain"
+    },
+    {
+      "source": "/components/schemas/ValoresTotaisDomain/properties/tribCalc",
+      "target": "#/components/schemas/TributosTotaisDomain"
+    },
+    {
+      "source": "/components/schemas/AliquotasNominaisInput/properties/impostoSeletivo",
+      "target": "#/components/schemas/AliquotasNominaisImpostoSeletivo"
+    },
+    {
+      "source": "/components/schemas/ItemOperacaoInput/properties/impostoSeletivo",
+      "target": "#/components/schemas/ImpostoSeletivoInput"
+    },
+    {
+      "source": "/components/schemas/ItemOperacaoInput/properties/tributacaoRegular",
+      "target": "#/components/schemas/TributacaoRegularInput"
+    },
+    {
+      "source": "/components/schemas/ItemOperacaoInput/properties/gComponentesBC",
+      "target": "#/components/schemas/ComponentesBaseCalculoInput"
+    },
+    {
+      "source": "/components/schemas/ItemOperacaoInput/properties/aliquotasNominais",
+      "target": "#/components/schemas/AliquotasNominaisInput"
+    },
+    {
+      "source": "/components/schemas/OperacaoInput/properties/gCompraGov",
+      "target": "#/components/schemas/CompraGovernamentalInput"
+    },
+    {
+      "source": "/components/schemas/OperacaoInput/properties/itens/items",
+      "target": "#/components/schemas/ItemOperacaoInput"
+    },
+    {
+      "source": "/components/schemas/PedagioInput/properties/trechos/items",
+      "target": "#/components/schemas/TrechoPedagioInput"
+    },
+    {
+      "source": "/components/schemas/PedagioOutput/properties/trechos/items",
+      "target": "#/components/schemas/TrechoPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/PedagioOutput/properties/total",
+      "target": "#/components/schemas/TotalPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TotalPedagioOutput/properties/cbsTotal",
+      "target": "#/components/schemas/TributoTotalPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TotalPedagioOutput/properties/ibsEstadualTotal",
+      "target": "#/components/schemas/TributoTotalPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TotalPedagioOutput/properties/ibsMunicipalTotal",
+      "target": "#/components/schemas/TributoTotalPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TrechoPedagioOutput/properties/cbs",
+      "target": "#/components/schemas/TributoPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TrechoPedagioOutput/properties/ibsEstadual",
+      "target": "#/components/schemas/TributoPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/TrechoPedagioOutput/properties/ibsMunicipal",
+      "target": "#/components/schemas/TributoPedagioOutput"
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeItemDomain/properties/tribCalc",
+      "target": "#/components/schemas/TributosDomain"
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeItemDomain/properties/erros/items",
+      "target": "#/components/schemas/ErroDetalhe"
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeROCDomain/properties/oper",
+      "target": "#/components/schemas/OperacaoConsumoDomain"
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeROCDomain/properties/objetos/items",
+      "target": "#/components/schemas/ObservabilidadeItemDomain"
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeROCDomain/properties/total",
+      "target": "#/components/schemas/ValoresTotaisDomain"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/opSimpNac",
+      "target": "#/components/schemas/OpcaoSimplesNacional"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/situacao",
+      "target": "#/components/schemas/SituacaoOperacaoNfse"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/regApIBSCBSSN",
+      "target": "#/components/schemas/RegimeApuracaoIbsCbsSN"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/documentos/items",
+      "target": "#/components/schemas/DocumentoAjusteNfseInput"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/locacao",
+      "target": "#/components/schemas/LocacaoNfseInput"
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseOutput/properties/erros/items",
+      "target": "#/components/schemas/ErroBaseCalculoNfse"
+    },
+    {
+      "source": "/components/schemas/SituacaoClassificacaoAninhadoOutput/properties/classificacoesTributarias/items",
+      "target": "#/components/schemas/ClassificacaoTributariaOutput"
+    },
+    {
+      "source": "/components/schemas/GrupoDfeDadosAbertosOutput/properties/tipos/items",
+      "target": "#/components/schemas/TipoDfeDadosAbertosOutput"
+    },
+    {
+      "source": "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/tiposDfeClassificacao/items",
+      "target": "#/components/schemas/TipoDfeClassificacaoDadosAbertosOutput"
+    },
+    {
+      "source": "/components/schemas/GrupoAtorDadosAbertosOutput/properties/atores/items",
+      "target": "#/components/schemas/AtorDadosAbertosOutput"
+    }
+  ],
+  "enum_occurrences": [
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/parameters/0/schema",
+      "values": [
+        "nfe",
+        "nfce",
+        "nfse",
+        "cte",
+        "cte-simplificado",
+        "bpe",
+        "bpe-tm",
+        "nf3e"
+      ]
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1validate/post/parameters/1/schema",
+      "values": [
+        "grupo",
+        "nota"
+      ]
+    },
+    {
+      "source": "/paths/~1calculadora~1xml~1generate/post/parameters/0/schema",
+      "values": [
+        "nfe",
+        "nfce",
+        "nfse",
+        "cte",
+        "cte-simplificado",
+        "bpe",
+        "bpe-tm",
+        "nf3e"
+      ]
+    },
+    {
+      "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get/parameters/1/schema",
+      "values": [
+        "FORNECEDOR",
+        "ADQUIRENTE"
+      ]
+    },
+    {
+      "source": "/components/schemas/ObservabilidadeItemDomain/properties/estadoItem",
+      "values": [
+        "CALCULADO",
+        "NAO_IMPLEMENTADO",
+        "INCONSISTENCIA_ENTRADA",
+        "FALHA_TECNICA",
+        "CALCULO_SIMULADO"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaInput/properties/natureza",
+      "values": [
+        "BEM",
+        "SERVICO"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/opSimpNac",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput/properties/regApIBSCBSSN",
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "source": "/components/schemas/OpcaoSimplesNacional",
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "source": "/components/schemas/RegimeApuracaoIbsCbsSN",
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "/components/schemas/SituacaoOperacaoNfse",
+      "values": [
+        "comum",
+        "salaoParceiro",
+        "locacao9903"
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseLocalOperacaoOutput/properties/codigoLocalFornecimento",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseLocalOperacaoOutput/properties/codigoLocalIncidencia",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseIndicadorOperacaoOutput/properties/codigoLocalFornecimento",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseIndicadorOperacaoOutput/properties/codigoLocalIncidencia",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "source": "/components/schemas/AliquotaDadosAbertosOutput/properties/formaAplicacao",
+      "values": [
+        "SUBSTITUICAO",
+        "ACRESCIMO",
+        "DECRESCIMO"
+      ]
+    }
+  ],
+  "boolean_schema_locations": [
+    "/paths/~1calculadora~1xml~1validate/post/responses/200/content/application~1json/schema",
+    "/paths/~1calculadora~1dados-abertos~1ncm/get/responses/200/headers/x-warning-dados-simulados/schema",
+    "/paths/~1calculadora~1dados-abertos~1nbs/get/responses/200/headers/x-warning-dados-simulados/schema",
+    "/components/schemas/ObjetoDomain/properties/calculoSimulado",
+    "/components/schemas/NfseValidacaoIndicadorOperacaoOutput/properties/valido",
+    "/components/schemas/VersaoOfflineOutput/properties/aplicacaoAtualizada",
+    "/components/schemas/VersaoOfflineOutput/properties/dbAtualizada",
+    "/components/schemas/VersaoOfflineOutput/properties/dataDbAtualizada",
+    "/components/schemas/NfseIndicadorOperacaoOutput/properties/prestacaoServicoOnerosa",
+    "/components/schemas/NfseIndicadorOperacaoOutput/properties/adquirenteExterior",
+    "/components/schemas/NomenclaturaDadosAbertosOutput/properties/obrigatorio",
+    "/components/schemas/NomenclaturaDadosAbertosOutput/properties/ncmOpcional",
+    "/components/schemas/NomenclaturaDadosAbertosOutput/properties/nbsOpcional",
+    "/components/schemas/NcmDadosAbertosOutput/properties/tributadoPeloImpostoSeletivo",
+    "/components/schemas/NcmDadosAbertosOutput/properties/temAliquotaAdValorem",
+    "/components/schemas/NcmDadosAbertosOutput/properties/temAliquotaAdRem",
+    "/components/schemas/NbsDadosAbertosOutput/properties/tributadoPeloImpostoSeletivo",
+    "/components/schemas/NbsDadosAbertosOutput/properties/temAliquotaAdValorem",
+    "/components/schemas/TipoDfeDadosAbertosOutput/properties/suportado",
+    "/components/schemas/TipoDfeDadosAbertosOutput/properties/permiteNcmZero",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/incompativelComSuspensao",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/exigeGrupoDesoneracao",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/possuiPercentualReducao",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/indicaApropriacaoCreditoAdquirenteCbs",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/indicaApropriacaoCreditoAdquirenteIbs",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/indicaCreditoPresumidoFornecedor",
+    "/components/schemas/ClassificacaoTributariaDadosAbertosOutput/properties/indicaCreditoPresumidoAdquirente",
+    "/components/schemas/NcmAplicavelOutput/properties/valido",
+    "/components/schemas/NbsAplicavelOutput/properties/valido",
+    "/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput/properties/validoParaSiglaDfeInformado",
+    "/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput/properties/exigeGrupoTributacaoRegular",
+    "/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput/properties/permiteDiferimento",
+    "/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput/properties/possibilidadeCreditoPresumido",
+    "/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput/properties/exigeGrupoIbsCbs"
+  ],
+  "compositions": [],
+  "property_declarations_in_document": 525,
+  "component_direct_property_declarations": 525,
+  "array_items_occurrences": 14,
+  "required_schema_arrays": [
+    {
+      "source": "/components/schemas/CompraGovernamentalInput",
+      "names": [
+        "tpEnteGov"
+      ]
+    },
+    {
+      "source": "/components/schemas/ImpostoSeletivoInput",
+      "names": [
+        "baseCalculo",
+        "cClassTrib",
+        "cst"
+      ]
+    },
+    {
+      "source": "/components/schemas/ItemOperacaoInput",
+      "names": [
+        "cClassTrib",
+        "cst",
+        "numero"
+      ]
+    },
+    {
+      "source": "/components/schemas/OperacaoInput",
+      "names": [
+        "id",
+        "itens",
+        "municipio",
+        "versao"
+      ]
+    },
+    {
+      "source": "/components/schemas/TributacaoRegularInput",
+      "names": [
+        "cClassTrib",
+        "cst"
+      ]
+    },
+    {
+      "source": "/components/schemas/PedagioInput",
+      "names": [
+        "baseCalculo",
+        "cClassTrib",
+        "codigoMunicipioOrigem",
+        "cst",
+        "dataHoraEmissao",
+        "trechos",
+        "ufMunicipioOrigem"
+      ]
+    },
+    {
+      "source": "/components/schemas/TrechoPedagioInput",
+      "names": [
+        "extensao",
+        "municipio",
+        "numero",
+        "uf"
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseValidacaoIndicadorOperacaoInput",
+      "names": [
+        "cClassTrib",
+        "cIndOp",
+        "dataOcorrenciaFatoGerador",
+        "nbs"
+      ]
+    },
+    {
+      "source": "/components/schemas/NfseBaseCalculoInput",
+      "names": [
+        "anoFatoGerador",
+        "valorServico"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoISMercadoriasInput",
+      "names": [
+        "anoFatoGerador"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoCibsInput",
+      "names": [
+        "anoFatoGerador"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaInput",
+      "names": [
+        "anoFatoGerador",
+        "natureza",
+        "tipoDocumento"
+      ]
+    },
+    {
+      "source": "/components/schemas/BaseCalculoUnificadaNfseInput",
+      "names": [
+        "anoFatoGerador",
+        "opSimpNac",
+        "situacao"
+      ]
+    },
+    {
+      "source": "/components/schemas/DocumentoAjusteNfseInput",
+      "names": [
+        "tpAjusteBC",
+        "vAjusteAplic"
+      ]
+    },
+    {
+      "source": "/components/schemas/LocacaoNfseInput",
+      "names": [
+        "pCopropriedade",
+        "somaAjustesLocImoveis",
+        "vDescIncondTot",
+        "vTotOper"
+      ]
+    }
+  ],
+  "inheritance_occurrences": 0,
+  "parameter_overrides": 0,
+  "max_response_property_depth": 7,
+  "max_response_reference_depth": 7,
+  "response_cycles": [],
+  "response_scope_strata": {
+    "6_simple_object": 35,
+    "3_indeterminate": 124,
+    "4_nested": 16,
+    "7_primitive": 3
+  },
+  "response_selectors": {
+    "200": 53,
+    "400": 44,
+    "422": 13,
+    "404": 19,
+    "500": 49
+  }
+}

@@ -1,0 +1,5048 @@
+[
+  {
+    "path": "/calculadora/base-calculo/base-calculo-unificada",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados completos para cálculo das 3 bases.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/BaseCalculoUnificadaInput",
+            "example": {
+              "anoFatoGerador": 2026,
+              "tipoDocumento": 55,
+              "natureza": "BEM",
+              "vProd": 1000.0,
+              "vFrete": 50.0,
+              "vSeg": 20.0,
+              "vOutro": 10.0,
+              "vII": 150.0,
+              "vIS": 30.0,
+              "vDesc": 50.0,
+              "vPIS": 9.25,
+              "vCOFINS": 46.25,
+              "vICMS": 180.0,
+              "vICMSUFDest": 20.0,
+              "vICMSMono": 100.0,
+              "vFCP": 10.0,
+              "vFCPUFDest": 5.0,
+              "vISSQN": 30.0
+            }
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseCalculoUnificadaOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Dados inconsistentes ou ano/modelo/natureza inválidos",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação de campos",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/base-calculo/base-calculo-unificada-nfse",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1base-calculo~1base-calculo-unificada-nfse/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados da operação NFS-e para cálculo das bases de cálculo unificadas.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/BaseCalculoUnificadaNfseInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseCalculoUnificadaNfseOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Campos obrigatórios ausentes ou valores inválidos",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/base-calculo/cbs-ibs-mercadorias",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1base-calculo~1cbs-ibs-mercadorias/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados da base de cálculo do CIBS",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/BaseCalculoCibsInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseCalculoCibsModel"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido ou campos incompatíveis com o ano do fato gerador informado (PIS, COFINS, PIS Importação e COFINS a partir de 2027; ICMS e ISS a partir de 2033)",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/base-calculo/is-mercadorias",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1base-calculo~1is-mercadorias/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados da base de cálculo do Imposto Seletivo",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/BaseCalculoISMercadoriasInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BaseCalculoISMercadoriasModel"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido ou campos incompatíveis com o ano do fato gerador informado (ICMS e ISS a partir de 2033)",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/aliquota-municipio",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1aliquota-municipio/get",
+    "parameters": [
+      {
+        "name": "codigoMunicipio",
+        "in": "query",
+        "description": "Código do Município (Tabela IBGE)",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 4314902
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas da CBS e do IBS ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AliquotaDadosAbertosOutput"
+            },
+            "examples": {
+              "Alíquota Município Example": {
+                "description": "Alíquota Município Example",
+                "value": {
+                  "aliquotaReferencia": 0.9,
+                  "aliquotaPropria": 0.9
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-municipio"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-municipio"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/aliquota-uf",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uf/get",
+    "parameters": [
+      {
+        "name": "codigoUf",
+        "in": "query",
+        "description": "Código da UF",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 43
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas da CBS ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AliquotaDadosAbertosOutput"
+            },
+            "examples": {
+              "Alíquota UF Example": {
+                "description": "Alíquota UF Example",
+                "value": {
+                  "aliquotaReferencia": 0.9,
+                  "aliquotaPropria": 0.9
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-uf"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-uf"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/aliquota-uniao",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1aliquota-uniao/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (Classificações Tributárias para o Imposto Seletivo ainda não foram estabelecidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AliquotaDadosAbertosOutput"
+            },
+            "examples": {
+              "Alíquota União Example": {
+                "description": "Alíquota União Example",
+                "value": {
+                  "aliquotaReferencia": 0.9,
+                  "aliquotaPropria": 0.9
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-uniao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/aliquota-uniao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/ator/grupos",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1ator~1grupos/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      },
+      {
+        "name": "papel",
+        "in": "query",
+        "description": "Papel do ator (opcional)",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "FORNECEDOR",
+            "ADQUIRENTE"
+          ]
+        },
+        "example": "FORNECEDOR"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "Cache-Control": {
+            "description": "public, max-age=3600",
+            "style": "simple"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GrupoAtorDadosAbertosOutput"
+            },
+            "examples": {
+              "Atores Agrupados Example": {
+                "description": "Atores Agrupados Example",
+                "value": [
+                  {
+                    "id": 1,
+                    "descricao": "Regime regular / contribuinte padrão (arts. 21 ss.)",
+                    "ordem": 1,
+                    "atores": [
+                      {
+                        "id": 22,
+                        "descricao": "Contribuinte sujeito ao regime regular do IBS e da CBS",
+                        "ordem": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": 7,
+                    "descricao": "Serviços financeiros, seguros, FGTS e consórcios (arts. 181-233)",
+                    "ordem": 7,
+                    "atores": [
+                      {
+                        "id": 4,
+                        "descricao": "Agente financeiro do FGTS (exceto CEF)",
+                        "ordem": 1
+                      },
+                      {
+                        "id": 5,
+                        "descricao": "Estabelecimento bancário (exceto CEF)",
+                        "ordem": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/ator/grupos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/ator/grupos"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações Tributárias Example": {
+                "description": "Classificações Tributárias Example",
+                "value": [
+                  {
+                    "codigo": "000004",
+                    "descricao": "Regime automotivo - projetos incentivados (art. 312)",
+                    "tipoAliquota": "Padrão",
+                    "nomenclatura": "NCM",
+                    "descricaoTratamentoTributario": "Tributação integral",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": true,
+                    "indicaApropriacaoCreditoAdquirenteIbs": true,
+                    "indicaCreditoPresumidoFornecedor": true,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "creditoOperacaoAntecedente": "Manutenção",
+                    "percentualReducaoCbs": 0,
+                    "percentualReducaoIbsUf": 0,
+                    "percentualReducaoIbsMun": 0,
+                    "tiposDfeClassificacao": [
+                      {
+                        "tipo": 55,
+                        "sigla": "NFe",
+                        "descricao": "Nota Fiscal Eletrônica"
+                      }
+                    ]
+                  },
+                  {
+                    "codigo": "010001",
+                    "descricao": "Operações do FGTS não realizadas pela Caixa Econômica Federal",
+                    "tipoAliquota": "Uniforme setorial",
+                    "nomenclatura": "NBS",
+                    "descricaoTratamentoTributario": "Tributação com alíquotas uniformes - operações do FGTS",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": true,
+                    "indicaApropriacaoCreditoAdquirenteIbs": true,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "creditoOperacaoAntecedente": "Manutenção",
+                    "percentualReducaoCbs": 0,
+                    "percentualReducaoIbsUf": 0,
+                    "percentualReducaoIbsMun": 0,
+                    "tiposDfeClassificacao": [
+                      {
+                        "tipo": 91,
+                        "sigla": "NFSe",
+                        "descricao": "Nota Fiscal de Serviços Eletrônica"
+                      },
+                      {
+                        "tipo": 94,
+                        "sigla": "DERE",
+                        "descricao": "Declaração Eletrônica de Regimes Específicos"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/class-trib/{cClassTrib}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1class-trib~1{cClassTrib}/get",
+    "parameters": [
+      {
+        "name": "cClassTrib",
+        "in": "path",
+        "description": "Código da Classificação Tributária (cClassTrib)",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificação CBS/IBS por código Example": {
+                "description": "Classificação CBS/IBS por código Example",
+                "value": {
+                  "codigo": "000001",
+                  "descricao": "Situações tributadas integralmente pelo IBS e CBS.",
+                  "tipoAliquota": "Padrão",
+                  "nomenclatura": "NBS ou NCM",
+                  "descricaoTratamentoTributario": "Tributação integral",
+                  "incompativelComSuspensao": false,
+                  "exigeGrupoDesoneracao": false,
+                  "possuiPercentualReducao": true,
+                  "indicaApropriacaoCreditoAdquirenteCbs": true,
+                  "indicaApropriacaoCreditoAdquirenteIbs": true,
+                  "indicaCreditoPresumidoFornecedor": false,
+                  "indicaCreditoPresumidoAdquirente": false,
+                  "creditoOperacaoAntecedente": "Manutenção",
+                  "percentualReducaoCbs": 0,
+                  "percentualReducaoIbsUf": 0,
+                  "percentualReducaoIbsMun": 0,
+                  "tipoReceitaBrutaSimplesNacional": 1,
+                  "tiposDfeClassificacao": [
+                    {
+                      "tipo": 55,
+                      "sigla": "NFe",
+                      "descricao": "Nota Fiscal Eletrônica"
+                    },
+                    {
+                      "tipo": 65,
+                      "sigla": "NFCe",
+                      "descricao": "Nota Fiscal de Consumidor Eletrônica"
+                    }
+                  ],
+                  "dataAtualizacao": "2025-12-15"
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Classificação não encontrada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1por-atores/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      },
+      {
+        "name": "fornecedor",
+        "in": "query",
+        "description": "ATOR_ID do ator no papel de fornecedor da operação (opcional)",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 27
+      },
+      {
+        "name": "adquirente",
+        "in": "query",
+        "description": "ATOR_ID do ator no papel de adquirente da operação (opcional)",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 28
+      },
+      {
+        "name": "siglaDfe",
+        "in": "query",
+        "description": "Sigla do tipo de DF-e (opcional), em qualquer formato (ex.: NFe, NF-e, nfe)",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "NFSe"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "Cache-Control": {
+            "description": "public, max-age=3600",
+            "style": "simple"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações Tributárias por Atores Example": {
+                "description": "Classificações Tributárias por Atores Example",
+                "value": [
+                  {
+                    "codigo": "200054",
+                    "descricao": "Fornecimento de bens e serviços por agente financeiro do FGTS",
+                    "tipoAliquota": "Padrão",
+                    "nomenclatura": "NBS",
+                    "descricaoTratamentoTributario": "Alíquota zero",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": true,
+                    "indicaApropriacaoCreditoAdquirenteIbs": true,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "creditoOperacaoAntecedente": "Manutenção",
+                    "percentualReducaoCbs": 100,
+                    "percentualReducaoIbsUf": 100,
+                    "percentualReducaoIbsMun": 100,
+                    "tipoReceitaBrutaSimplesNacional": 1,
+                    "tiposDfeClassificacao": [
+                      {
+                        "tipo": 91,
+                        "sigla": "NFSe",
+                        "descricao": "Nota Fiscal de Serviços Eletrônica"
+                      }
+                    ],
+                    "dataAtualizacao": "2025-12-15"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/{cst}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{cst}/get",
+    "parameters": [
+      {
+        "name": "cst",
+        "in": "path",
+        "description": "Código da Situação Tributária (CST)",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2025-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações CBS/IBS Example": {
+                "description": "Classificações CBS/IBS Example",
+                "value": [
+                  {
+                    "codigo": "000001",
+                    "descricao": "Situações tributadas integralmente pelo IBS e CBS.",
+                    "tipoAliquota": "Padrão",
+                    "nomenclatura": "NBS ou NCM",
+                    "descricaoTratamentoTributario": "Tributação integral",
+                    "dataAtualizacao": "2025-12-15",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": true,
+                    "indicaApropriacaoCreditoAdquirenteIbs": true,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "tiposDfeClassificacao": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/{siglaDfe}/{cClassTrib}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1cbs-ibs~1{siglaDfe}~1{cClassTrib}/get",
+    "parameters": [
+      {
+        "name": "siglaDfe",
+        "in": "path",
+        "description": "Sigla do tipo de Documento Fiscal Eletrônico",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "NFSE"
+      },
+      {
+        "name": "cClassTrib",
+        "in": "path",
+        "description": "Código da classificação tributária",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data do fato gerador (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ValidadeDfeClassificacaoTributariaDadosAbertosOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFE/000001"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Classificação tributária não encontrada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "https://url-ambiente/errors/classificacao-tributaria-nao-encontrada",
+                  "title": "Classificação Tributária Não Encontrada",
+                  "status": 404,
+                  "detail": "Classificação tributária não encontrada para DFe 'NFSE' e código '000001' na data '2026-01-01'",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFSE/000001",
+                  "timestamp": 1760724111.1784844
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação nos parâmetros",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Validation Error Example": {
+                "description": "Validation Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/sigla-dfe-nao-reconhecida",
+                  "title": "Sigla DFe não reconhecida",
+                  "status": 422,
+                  "detail": "Sigla DFe inválida: NFEJ",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFEe/620002",
+                  "timestamp": 1760729074.1335235
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-de-sistema-nao-previsto",
+                  "title": "Erro de sistema não previsto",
+                  "status": 500,
+                  "detail": "Falha ao acessar o banco de dados",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFE/620001",
+                  "timestamp": 1760730286.2395124
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas da CBS e do IBS ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações Tributárias Imposto Seletivo Example": {
+                "description": "Classificações Tributárias Imposto Seletivo Example",
+                "value": [
+                  {
+                    "codigo": "000001",
+                    "descricao": "Primeiro fornecimento a qualquer título de bem",
+                    "tipoAliquota": "Alíquotas Combinadas (Ad Valorem e Ad Rem)",
+                    "nomenclatura": "NBS ou NCM",
+                    "descricaoTratamentoTributario": "Tributação pelo Imposto Seletivo - Com Cálculo",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": false,
+                    "indicaApropriacaoCreditoAdquirenteIbs": false,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false
+                  },
+                  {
+                    "codigo": "000002",
+                    "descricao": "Arrematação em leilão público",
+                    "tipoAliquota": "Alíquotas Combinadas (Ad Valorem e Ad Rem)",
+                    "nomenclatura": "NBS ou NCM",
+                    "descricaoTratamentoTributario": "Tributação pelo Imposto Seletivo - Com Cálculo",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": false,
+                    "indicaApropriacaoCreditoAdquirenteIbs": false,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false
+                  }
+                ]
+              },
+              "Classificações Tributárias Imposto Seletivo Vazia Example": {
+                "description": "Classificações Tributárias Imposto Seletivo Vazia Example",
+                "value": []
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo/{cst}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1imposto-seletivo~1{cst}/get",
+    "parameters": [
+      {
+        "name": "cst",
+        "in": "path",
+        "description": "Código da Situação Tributária (CST)",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações IS Example": {
+                "description": "Classificações IS Example",
+                "value": [
+                  {
+                    "codigo": "000001",
+                    "descricao": "Primeiro fornecimento a qualquer título de bem",
+                    "tipoAliquota": "Alíquotas Combinadas (Ad Valorem e Ad Rem)",
+                    "nomenclatura": "NBS ou NCM",
+                    "descricaoTratamentoTributario": "Tributação pelo Imposto Seletivo - Com Cálculo",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": false,
+                    "indicaApropriacaoCreditoAdquirenteIbs": false,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "tiposDfeClassificacao": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/is/class-trib/{cClassTrib}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1is~1class-trib~1{cClassTrib}/get",
+    "parameters": [
+      {
+        "name": "cClassTrib",
+        "in": "path",
+        "description": "Código da Classificação Tributária (cClassTrib)",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificação IS por código Example": {
+                "description": "Classificação IS por código Example",
+                "value": {
+                  "codigo": "000001",
+                  "descricao": "Primeiro fornecimento a qualquer título de bem",
+                  "tipoAliquota": "Alíquotas Combinadas (Ad Valorem e Ad Rem)",
+                  "nomenclatura": "NBS ou NCM",
+                  "descricaoTratamentoTributario": "Tributação com Imposto Seletivo",
+                  "incompativelComSuspensao": false,
+                  "exigeGrupoDesoneracao": false,
+                  "possuiPercentualReducao": false,
+                  "tiposDfeClassificacao": [
+                    {
+                      "tipo": 55,
+                      "sigla": "NFe",
+                      "descricao": "Nota Fiscal Eletrônica"
+                    }
+                  ],
+                  "dataAtualizacao": "2025-12-15"
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Classificação não encontrada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/nbs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs/get",
+    "parameters": [
+      {
+        "name": "nbs",
+        "in": "query",
+        "description": "Código NBS sem formatação",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^\\d{9}$"
+        },
+        "example": 114052200
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "cClassTrib por NBS Example": {
+                "description": "cClassTrib por NBS Example",
+                "value": [
+                  "000001",
+                  "000002",
+                  "000003"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Parâmetro inválido ou ausente.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "NBS não encontrado na data especificada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "Nenhum resultado foi encontrado para a NBS: 114052200 na data: 2026-01-01",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1nbs-aplicavel/get",
+    "parameters": [
+      {
+        "name": "cClassTrib",
+        "in": "query",
+        "description": "Código da classificação tributária",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "nbs",
+        "in": "query",
+        "description": "NBS",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": 114052200
+      },
+      {
+        "name": "dataOcorrenciaFatoGerador",
+        "in": "query",
+        "description": "Data de ocorrência do fato gerador",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Validação realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NbsAplicavelOutput"
+            },
+            "examples": {
+              "NBS Aplicável Example": {
+                "description": "NBS Aplicável Example",
+                "value": {
+                  "cClassTrib": "000001",
+                  "nbs": "114052200",
+                  "dataOcorrenciaFatoGerador": "2026-01-01",
+                  "valido": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Parâmetro inválido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/parametro-invalido",
+                  "title": "Parâmetro inválido",
+                  "status": 400,
+                  "detail": "NBS ou cClassTrib inválido.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/ncm-aplicavel",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1ncm-aplicavel/get",
+    "parameters": [
+      {
+        "name": "cClassTrib",
+        "in": "query",
+        "description": "Código da classificação tributária CBS/IBS",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "ncm",
+        "in": "query",
+        "description": "NCM",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "09024000"
+      },
+      {
+        "name": "dataOcorrenciaFatoGerador",
+        "in": "query",
+        "description": "Data de ocorrência do fato gerador",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Validação realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NcmAplicavelOutput"
+            },
+            "examples": {
+              "NCM Aplicável Example": {
+                "description": "NCM Aplicável Example",
+                "value": {
+                  "cClassTrib": "000001",
+                  "ncm": "09024000",
+                  "dataOcorrenciaFatoGerador": "2026-01-01",
+                  "valido": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Parâmetro inválido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/parametro-invalido",
+                  "title": "Parâmetro inválido",
+                  "status": 400,
+                  "detail": "NCM ou cClassTrib inválido.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/ncm-aplicavel"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/ncm-aplicavel"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/classificacoes-tributarias/{idSituacaoTributaria}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1classificacoes-tributarias~1{idSituacaoTributaria}/get",
+    "parameters": [
+      {
+        "name": "idSituacaoTributaria",
+        "in": "path",
+        "description": "Id da Situação Tributária (CST)",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 1
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClassificacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Classificações Tributárias Example": {
+                "description": "Classificações Tributárias Example",
+                "value": [
+                  {
+                    "codigo": "000003",
+                    "descricao": "Regime automotivo - projetos incentivados (art. 311)",
+                    "tipoAliquota": "Padrão",
+                    "nomenclatura": "NCM",
+                    "descricaoTratamentoTributario": "Tributação integral",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": false,
+                    "indicaApropriacaoCreditoAdquirenteIbs": false,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "tiposDfeClassificacao": [
+                      {
+                        "tipo": 55,
+                        "sigla": "NFe",
+                        "descricao": "Nota Fiscal Eletrônica"
+                      }
+                    ],
+                    "dataAtualizacao": "2025-12-15"
+                  },
+                  {
+                    "codigo": "000004",
+                    "descricao": "Regime automotivo - projetos incentivados (art. 312)",
+                    "tipoAliquota": "Padrão",
+                    "nomenclatura": "NCM",
+                    "descricaoTratamentoTributario": "Tributação integral",
+                    "incompativelComSuspensao": false,
+                    "exigeGrupoDesoneracao": false,
+                    "possuiPercentualReducao": true,
+                    "indicaApropriacaoCreditoAdquirenteCbs": false,
+                    "indicaApropriacaoCreditoAdquirenteIbs": false,
+                    "indicaCreditoPresumidoFornecedor": false,
+                    "indicaCreditoPresumidoAdquirente": false,
+                    "tiposDfeClassificacao": [
+                      {
+                        "tipo": 55,
+                        "sigla": "NFe",
+                        "descricao": "Nota Fiscal Eletrônica"
+                      }
+                    ],
+                    "dataAtualizacao": "2025-12-15"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/3244253"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/classificacoes-tributarias/1"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/dfe/grupos",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1dfe~1grupos/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data de vigência (yyyy-MM-dd); ausente usa a data atual",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GrupoDfeDadosAbertosOutput"
+            },
+            "examples": {
+              "Grupos DFe Example": {
+                "description": "Grupos DFe Example",
+                "value": [
+                  {
+                    "id": "1",
+                    "titulo": "MERCADORIAS",
+                    "ordem": 1,
+                    "tipos": [
+                      {
+                        "codigo": "NFE",
+                        "titulo": "Nota Fiscal Eletrônica",
+                        "modelo": "55",
+                        "ordem": 1,
+                        "suportado": true,
+                        "permiteNcmZero": true
+                      },
+                      {
+                        "codigo": "NFCE",
+                        "titulo": "Nota Fiscal de Consumidor Eletrônica",
+                        "modelo": "65",
+                        "ordem": 2,
+                        "suportado": true,
+                        "permiteNcmZero": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Parâmetro inválido ou ausente.",
+                  "instance": "/api/calculadora/dados-abertos/dfe/grupos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/dfe/grupos"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/fundamentacoes-legais",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1fundamentacoes-legais/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/FundamentacaoClassificacaoDadosAbertosOutput"
+            },
+            "examples": {
+              "Fundamentações Legais Example": {
+                "description": "Fundamentações Legais Example",
+                "value": [
+                  {
+                    "codigoClassificacaoTributaria": "000001",
+                    "descricaoClassificacaoTributaria": "Situações tributadas integralmente pelo IBS e CBS.",
+                    "codigoSituacaoTributaria": "000",
+                    "descricaoSituacaoTributaria": "Tributação integral",
+                    "conjuntoTributo": "CBS e IBS",
+                    "texto": "",
+                    "textoCurto": "",
+                    "referenciaNormativa": "LIVRO I \n\nDO IMPOSTO SOBRE BENS E SERVIÇOS (IBS) E DA CONTRIBUIÇÃO SOCIAL SOBRE BENS E SERVIÇOS (CBS) \n\nTÍTULO I \n\nDAS NORMAS GERAIS DO IBS E DA CBS \n\nCAPÍTULO I \n\nDISPOSIÇÕES PRELIMINARES"
+                  },
+                  {
+                    "codigoClassificacaoTributaria": "000002",
+                    "descricaoClassificacaoTributaria": "Exploração de via",
+                    "codigoSituacaoTributaria": "000",
+                    "descricaoSituacaoTributaria": "Tributação integral",
+                    "conjuntoTributo": "CBS e IBS",
+                    "texto": "Art. 11. Considera-se local da operação com:\nVIII - serviço de exploração de via, mediante cobrança de valor a qualquer título, incluindo tarifas, pedágios e quaisquer outras formas de cobrança, o território de cada Município e Estado, ou do Distrito Federal, proporcionalmente à correspondente extensão da via explorada;",
+                    "textoCurto": "Art. 11, VIII",
+                    "referenciaNormativa": "LIVRO I \n\nDO IMPOSTO SOBRE BENS E SERVIÇOS (IBS) E DA CONTRIBUIÇÃO SOCIAL SOBRE BENS E SERVIÇOS (CBS) \n\nTÍTULO I \n\nDAS NORMAS GERAIS DO IBS E DA CBS \n\nCAPÍTULO II\n\nDO IBS E DA CBS SOBRE OPERAÇÕES COM BENS E SERVIÇOS\n\nSeção IV\n\nDo Local da Operação"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/fundamentacoes-legais"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/fundamentacoes-legais"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/nbs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1nbs/get",
+    "parameters": [
+      {
+        "name": "nbs",
+        "in": "query",
+        "description": "Código NBS sem formatação",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": 114052200
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas do Imposto Seletivo ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NbsDadosAbertosOutput"
+            },
+            "examples": {
+              "NBS Example": {
+                "description": "NBS Example",
+                "value": {
+                  "tributadoPeloImpostoSeletivo": false,
+                  "temAliquotaAdValorem": false,
+                  "capitulo": "Serviços veterinários",
+                  "posicao": "Serviços veterinários para animais de corte",
+                  "item": "Serviços de atendimento, assistência ou tratamento para animais de corte"
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/nbs/114052200"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "NBS não encontrada na data especificada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/nbs-nao-encontrada",
+                  "title": "NBS não encontrada",
+                  "status": 404,
+                  "detail": "NBS de código 999999999 não encontrada para a data 2026-08-25",
+                  "instance": "/api/calculadora/dados-abertos/nbs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/nbs/114052200"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/nbs-aplicaveis",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1nbs-aplicaveis/get",
+    "parameters": [
+      {
+        "name": "cClassTrib",
+        "in": "query",
+        "description": "Código da Classificação Tributária (cClassTrib)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^\\d{6}$"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NbsListaDadosAbertosOutput"
+            },
+            "examples": {
+              "Lista NBS Aplicáveis Example": {
+                "description": "Lista NBS Aplicáveis Example",
+                "value": [
+                  {
+                    "codigo": "114052200",
+                    "descricao": "Serviços de atendimento, assistência ou tratamento para animais de corte"
+                  },
+                  {
+                    "codigo": "114052300",
+                    "descricao": "Serviços de atendimento, assistência ou tratamento para animais de produção"
+                  }
+                ]
+              },
+              "Lista NBS Aplicáveis Vazia Example": {
+                "description": "Lista NBS Aplicáveis Vazia Example",
+                "value": []
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/nbs/aplicaveis-por-classificacao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Classificação tributária não encontrada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "Classificação tributária não encontrada para código 999999 e data 2026-01-01 (CBS/IBS)",
+                  "instance": "/api/calculadora/dados-abertos/nbs/aplicaveis-por-classificacao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/nbs/aplicaveis-por-classificacao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/nbs/lista",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1nbs~1lista/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NbsListaDadosAbertosOutput"
+            },
+            "examples": {
+              "Lista NBS Example": {
+                "description": "Lista NBS Example",
+                "value": [
+                  {
+                    "codigo": "101",
+                    "descricao": "Serviços de construção"
+                  },
+                  {
+                    "codigo": "10101",
+                    "descricao": "Serviços de construção de edificações"
+                  },
+                  {
+                    "codigo": "101011",
+                    "descricao": "Serviços de construção de edificações residenciais"
+                  },
+                  {
+                    "codigo": "101011100",
+                    "descricao": "Serviços de construção de edificações residenciais de um e dois pavimentos"
+                  },
+                  {
+                    "codigo": "101011200",
+                    "descricao": "Serviços de construção de edificações residenciais com mais de dois pavimentos"
+                  },
+                  {
+                    "codigo": "101012",
+                    "descricao": "Serviços de construção de edificações não residenciais"
+                  },
+                  {
+                    "codigo": "101012100",
+                    "descricao": "Serviços de construção de edificações industriais"
+                  },
+                  {
+                    "codigo": "101012200",
+                    "descricao": "Serviços de construção de edificações comerciais"
+                  },
+                  {
+                    "codigo": "101012900",
+                    "descricao": "Serviços de construção de edificações não residenciais não classificados em subposições anteriores"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/nbs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/nbs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/ncm",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1ncm/get",
+    "parameters": [
+      {
+        "name": "ncm",
+        "in": "query",
+        "description": "Código NCM sem formatação",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": 24021000
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas do Imposto Seletivo ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NcmDadosAbertosOutput"
+            },
+            "examples": {
+              "NCM Example": {
+                "description": "NCM Example",
+                "value": {
+                  "tributadoPeloImpostoSeletivo": true,
+                  "temAliquotaAdValorem": true,
+                  "temAliquotaAdRem": true,
+                  "capitulo": "Tabaco e seus sucedâneos manufaturados; produtos, mesmo com nicotina, destinados à inalação sem combustão; outros produtos que contenham nicotina destinados à absorção da nicotina pelo corpo humano.",
+                  "posicao": "Charutos, cigarrilhas e cigarros, de tabaco ou dos seus sucedâneos.",
+                  "subitem": "Charutos e cigarrilhas, que contenham tabaco",
+                  "unidade": "VN"
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/ncm/24021000"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "NCM não encontrada na data especificada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/ncm-nao-encontrada",
+                  "title": "NCM não encontrada",
+                  "status": 404,
+                  "detail": "NCM de código 24020009 não encontrada para a data 2026-08-25",
+                  "instance": "/api/calculadora/dados-abertos/ncm"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/ncm/24021000"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/ncm/vigentes",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1ncm~1vigentes/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data de referência no padrão ISO 8601 (yyyy-MM-dd) para validar vigência",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NcmVigenciaOutput"
+            },
+            "examples": {
+              "NCMs Vigentes - Exemplo com dados": {
+                "description": "Lista de NCMs com 8 dígitos vigentes na data informada",
+                "value": [
+                  {
+                    "ncm": "01012100",
+                    "descricao": "Cavalos reprodutores de raça pura"
+                  },
+                  {
+                    "ncm": "01012900",
+                    "descricao": "Outros cavalos vivos"
+                  },
+                  {
+                    "ncm": "01013000",
+                    "descricao": "Asnos, mulas e bardotos, vivos"
+                  },
+                  {
+                    "ncm": "22030000",
+                    "descricao": "Bebidas não alcoólicas, exceto sucos e bebidas à base de leite"
+                  }
+                ]
+              },
+              "NCMs Vigentes - Lista vazia": {
+                "description": "Sem erros quando nenhum NCM está vigente na data",
+                "value": []
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Parâmetro 'data' inválido ou ausente",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Data ausente": {
+                "description": "Data ausente",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/calculadora/dados-abertos/ncm/vigentes"
+                }
+              },
+              "Data inválida": {
+                "description": "Data inválida",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Tipo de argumento inválido",
+                  "status": 400,
+                  "detail": "Parâmetro inválido [data: 2026-99-99]",
+                  "instance": "/calculadora/dados-abertos/ncm/vigentes?data=2026-99-99"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/nomenclatura/{siglaDfe}/{cClassTrib}",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1nomenclatura~1{siglaDfe}~1{cClassTrib}/get",
+    "parameters": [
+      {
+        "name": "siglaDfe",
+        "in": "path",
+        "description": "Sigla do tipo de Documento Fiscal Eletrônico",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "NFe"
+      },
+      {
+        "name": "cClassTrib",
+        "in": "path",
+        "description": "Código da classificação tributária",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "000001"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data do fato gerador (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NomenclaturaDadosAbertosOutput"
+            },
+            "examples": {
+              "NCM Aplicável": {
+                "description": "NCM Aplicável",
+                "value": {
+                  "siglaDfe": "NFe",
+                  "cClassTrib": "000001",
+                  "data": "2026-01-01",
+                  "nomenclatura": "NCM",
+                  "obrigatorio": true,
+                  "ncmOpcional": false,
+                  "nbsOpcional": false
+                }
+              },
+              "NBS Aplicável": {
+                "description": "NBS Aplicável",
+                "value": {
+                  "siglaDfe": "NFSe",
+                  "cClassTrib": "000001",
+                  "data": "2026-01-01",
+                  "nomenclatura": "NBS",
+                  "obrigatorio": true,
+                  "ncmOpcional": false,
+                  "nbsOpcional": false
+                }
+              },
+              "Nenhuma Aplicável (NCM opcional)": {
+                "description": "Nenhuma Aplicável (NCM opcional)",
+                "value": {
+                  "siglaDfe": "NFe",
+                  "cClassTrib": "200001",
+                  "data": "2026-01-01",
+                  "nomenclatura": "SEM",
+                  "obrigatorio": false,
+                  "ncmOpcional": true,
+                  "nbsOpcional": false
+                }
+              },
+              "Nenhuma Aplicável": {
+                "description": "Nenhuma Aplicável",
+                "value": {
+                  "siglaDfe": "BPe",
+                  "cClassTrib": "000001",
+                  "data": "2026-01-01",
+                  "nomenclatura": "SEM",
+                  "obrigatorio": false,
+                  "ncmOpcional": false,
+                  "nbsOpcional": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/nomenclatura/NFe/000001"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Classificação tributária ou siglaDfe não encontrada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "https://url-ambiente/errors/classificacao-tributaria-nao-encontrada",
+                  "title": "Classificação Tributária Não Encontrada",
+                  "status": 404,
+                  "detail": "Classificação tributária não encontrada para código 999999 e data 2026-01-01 (CBS/IBS)",
+                  "instance": "/api/calculadora/dados-abertos/nomenclatura/NFe/999999"
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação nos parâmetros",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Validation Error Example": {
+                "description": "Validation Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/sigla-dfe-nao-reconhecida",
+                  "title": "Sigla DFe não reconhecida",
+                  "status": 422,
+                  "detail": "Sigla DFe inválida: NFEJ",
+                  "instance": "/api/calculadora/dados-abertos/nomenclatura/NFEJ/000001"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-de-sistema-nao-previsto",
+                  "title": "Erro de sistema não previsto",
+                  "status": 500,
+                  "detail": "Falha ao acessar o banco de dados",
+                  "instance": "/api/calculadora/dados-abertos/nomenclatura/NFe/000001"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/redutores-compra-governamental",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1redutores-compra-governamental/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RedutorCompraGovernamentalDadosAbertosOutput"
+            },
+            "examples": {
+              "Redutores Example": {
+                "description": "Redutores Example",
+                "value": [
+                  {
+                    "valor": 0,
+                    "inicioVigencia": "2026-01-01",
+                    "fimVigencia": "2026-12-31"
+                  },
+                  {
+                    "valor": 50,
+                    "inicioVigencia": "2027-01-01"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/redutores-compra-governamental"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1cbs-ibs/get",
+    "parameters": [
+      {
+        "name": "siglaDfe",
+        "in": "query",
+        "description": "Sigla do tipo de Documento Fiscal Eletrônico (opcional); quando omitida, retorna todas as situações sem filtro de DFe",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "NFE"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data do fato gerador (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SituacaoClassificacaoAninhadoOutput"
+            },
+            "examples": {
+              "CSTs CBS/IBS with Classifications Example": {
+                "description": "CSTs CBS/IBS with Classifications Example",
+                "value": [
+                  {
+                    "id": 1,
+                    "codigo": "000",
+                    "descricao": "Tributação Integral",
+                    "classificacoesTributarias": [
+                      {
+                        "codigo": "000001",
+                        "descricao": "Situações tributadas integralmente pelo IBS e CBS."
+                      },
+                      {
+                        "codigo": "000002",
+                        "descricao": "Operação Interestadual"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 5,
+                    "codigo": "060",
+                    "descricao": "Diferimento",
+                    "classificacoesTributarias": [
+                      {
+                        "codigo": "060001",
+                        "descricao": "Operação com Diferimento"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição inválida",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Parâmetro inválido ou ausente",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação nos parâmetros",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Validation Error Example": {
+                "description": "Validation Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/sigla-dfe-nao-reconhecida",
+                  "title": "Sigla DFe não reconhecida",
+                  "status": 422,
+                  "detail": "Sigla DFe inválida: NFEJ",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs",
+                  "timestamp": 1760729074.1335235
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-de-sistema-nao-previsto",
+                  "title": "Erro de sistema não previsto",
+                  "status": 500,
+                  "detail": "Falha ao acessar o banco de dados",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs",
+                  "timestamp": 1760730286.2395124
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/situacoes-tributarias/imposto-seletivo",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1imposto-seletivo/get",
+    "parameters": [
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SituacaoTributariaDadosAbertosOutput"
+            },
+            "examples": {
+              "Situações Tributárias Example": {
+                "description": "Situações Tributárias Example",
+                "value": [
+                  {
+                    "id": 19,
+                    "codigo": "000",
+                    "descricao": "Tributado com Imposto Seletivo"
+                  },
+                  {
+                    "id": 20,
+                    "codigo": "100",
+                    "descricao": "Imunidade"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'data' is not present.",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/imposto-seletivo"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/imposto-seletivo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/situacoes-tributarias/is",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1situacoes-tributarias~1is/get",
+    "parameters": [
+      {
+        "name": "siglaDfe",
+        "in": "query",
+        "description": "Sigla do tipo de Documento Fiscal Eletrônico (opcional); quando omitida, retorna todas as situações sem filtro de DFe",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "NFE"
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data do fato gerador (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SituacaoClassificacaoAninhadoOutput"
+            },
+            "examples": {
+              "CSTs IS with Classifications Example": {
+                "description": "CSTs IS with Classifications Example",
+                "value": [
+                  {
+                    "codigo": "000",
+                    "descricao": "Tributado com Imposto Seletivo",
+                    "classificacoesTributarias": [
+                      {
+                        "codigo": "000001",
+                        "descricao": "Primeiro fornecimento a qualquer título de bem"
+                      }
+                    ]
+                  },
+                  {
+                    "codigo": "100",
+                    "descricao": "Imunidade",
+                    "classificacoesTributarias": [
+                      {
+                        "codigo": "100001",
+                        "descricao": "Exportação"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição inválida",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Parâmetro inválido ou ausente",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/is"
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação nos parâmetros",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Validation Error Example": {
+                "description": "Validation Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/sigla-dfe-nao-reconhecida",
+                  "title": "Sigla DFe não reconhecida",
+                  "status": 422,
+                  "detail": "Sigla DFe inválida: NFEJ",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/is",
+                  "timestamp": 1760729074.1335235
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-de-sistema-nao-previsto",
+                  "title": "Erro de sistema não previsto",
+                  "status": 500,
+                  "detail": "Falha ao acessar o banco de dados",
+                  "instance": "/api/calculadora/dados-abertos/situacoes-tributarias/is",
+                  "timestamp": 1760730286.2395124
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/transferencias-cbs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1transferencias-cbs/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TransferenciaCBSDadosAbertosOutput"
+            },
+            "examples": {
+              "Transferências CBS Example": {
+                "description": "Transferências CBS Example",
+                "value": [
+                  {
+                    "valor": 0.15,
+                    "inicioVigencia": "2026-01-01"
+                  },
+                  {
+                    "valor": 0.1,
+                    "inicioVigencia": "2025-01-01",
+                    "fimVigencia": "2025-12-31"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/transferencias-cbs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/transferencias-ibs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1transferencias-ibs/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TransferenciaIBSDadosAbertosOutput"
+            },
+            "examples": {
+              "Transferências IBS Example": {
+                "description": "Transferências IBS Example",
+                "value": [
+                  {
+                    "valor": 0,
+                    "inicioVigencia": "2026-01-01",
+                    "fimVigencia": "2026-12-31"
+                  },
+                  {
+                    "valor": 100,
+                    "inicioVigencia": "2027-01-01"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/transferencias-ibs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/ufs",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1ufs/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UfDadosAbertosOutput"
+            },
+            "examples": {
+              "UFs Example": {
+                "description": "UFs Example",
+                "value": [
+                  {
+                    "sigla": "RO",
+                    "nome": "RONDÔNIA",
+                    "codigo": 11
+                  },
+                  {
+                    "sigla": "AC",
+                    "nome": "ACRE",
+                    "codigo": 12
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Parâmetro inválido ou ausente.",
+                  "instance": "/api/calculadora/dados-abertos/ufs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "No static resource calculadora/dados-abertos/ufs/1.",
+                  "instance": "/api/calculadora/dados-abertos/ufs/1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/ufs"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/ufs/municipios",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1ufs~1municipios/get",
+    "parameters": [
+      {
+        "name": "siglaUf",
+        "in": "query",
+        "description": "Sigla da unidade federativa",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "RS"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/MunicipioDadosAbertosOutput"
+            },
+            "examples": {
+              "Municípios Example": {
+                "description": "Municípios Example",
+                "value": [
+                  {
+                    "codigo": 4314902,
+                    "nome": "Porto Alegre"
+                  },
+                  {
+                    "codigo": 4305108,
+                    "nome": "Caxias do Sul"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/municipios/RS"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/dados-abertos/versao",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1dados-abertos~1versao/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VersaoOutput"
+            },
+            "examples": {
+              "Versão Example": {
+                "description": "Versão Example",
+                "value": {
+                  "versaoApp": "SNAPSHOT-b7bb06d6",
+                  "descricaoVersaoApp": "demanda5430315Cofis42615ValidadeNcm-SNAPSHOT-b7bb06d6",
+                  "versaoDb": "v0011",
+                  "descricaoVersaoDb": "Nova carga de classificação tributária e novos campos em CLASSIFICACAO_TRIBUTARIA e SITUACAO_TRIBUTARIA.",
+                  "dataVersaoDb": "2025-10-16",
+                  "ambiente": "online"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/dados-abertos/versao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/base-calculo",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1nfse~1base-calculo/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados da base de cálculo da NFS-e",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/NfseBaseCalculoInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseBaseCalculoOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido ou campos incompatíveis com o ano do fato gerador informado (PIS e COFINS a partir de 2027; ISS a partir de 2033)",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/indicador-operacao",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1nfse~1indicador-operacao/get",
+    "parameters": [
+      {
+        "name": "dataOcorrenciaFatoGerador",
+        "in": "query",
+        "description": "Data de ocorrência do fato gerador no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      },
+      {
+        "name": "nbs",
+        "in": "query",
+        "description": "Código NBS (9 dígitos numéricos) - quando informado, retorna campos adicionais prestacaoServicoOnerosa e adquirenteExterior",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^\\d{9}$"
+        },
+        "example": 123456789
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseIndicadorOperacaoOutput"
+            },
+            "examples": {
+              "Indicador Operação Example": {
+                "description": "Indicador Operação Example",
+                "value": [
+                  {
+                    "cIndOp": "020101",
+                    "tipoOperacao": "Operação com bem imóvel, bem imaterial, inclusive direito,  relacionada a bem imóvel",
+                    "codigoLocalFornecimento": 14,
+                    "localFornecimento": "Localidade do imóvel",
+                    "codigoLocalIncidencia": 6,
+                    "localIncidencia": "Localidade do Imóvel"
+                  },
+                  {
+                    "cIndOp": "020201",
+                    "tipoOperacao": "Serviço prestado fisicamente sobre bem imóvel",
+                    "codigoLocalFornecimento": 14,
+                    "localFornecimento": "Localidade do imóvel",
+                    "codigoLocalIncidencia": 6,
+                    "localIncidencia": "Localidade do Imóvel"
+                  },
+                  {
+                    "cIndOp": "020301",
+                    "tipoOperacao": "Serviço de administração e intermediação de bem imóvel",
+                    "codigoLocalFornecimento": 14,
+                    "localFornecimento": "Localidade do imóvel",
+                    "codigoLocalIncidencia": 6,
+                    "localIncidencia": "Localidade do Imóvel"
+                  }
+                ]
+              },
+              "Indicador Operação com NBS Example": {
+                "description": "Indicador Operação com NBS Example",
+                "value": [
+                  {
+                    "cIndOp": "100301",
+                    "tipoOperacao": "Demais serviços, em operações onerosas",
+                    "codigoLocalFornecimento": 11,
+                    "localFornecimento": "Local do domicílio principal do adquirente residente ou domiciliado no País. Nas aquisições indicadas no art. 11, §4º, II, considera-se domicílio principal do adquirente o estabelecimentro matriz",
+                    "codigoLocalIncidencia": 2,
+                    "localIncidencia": "Endereço do Tomador/Adquirente",
+                    "prestacaoServicoOnerosa": true,
+                    "adquirenteExterior": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'dataOcorrenciaFatoGerador' is not present.",
+                  "instance": "/api/calculadora/nfse/indicador-operacao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/nfse/indicador-operacao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/indicador-operacao/validate",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1nfse~1indicador-operacao~1validate/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados para validação: cIndOp, cClassTrib, NBS e cTribNac (opcional)",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/NfseValidacaoIndicadorOperacaoInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Validação realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseValidacaoIndicadorOperacaoOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/locais-fornecimento",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1nfse~1locais-fornecimento/get",
+    "parameters": [
+      {
+        "name": "codigo",
+        "in": "query",
+        "description": "Código do local de fornecimento (opcional)",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "example": 5
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseCodigoDescricaoOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Código inválido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/locais-incidencia",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1nfse~1locais-incidencia/get",
+    "parameters": [
+      {
+        "name": "codigo",
+        "in": "query",
+        "description": "Código do local de incidência (opcional)",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "example": 3
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseCodigoDescricaoOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Código inválido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/local-operacao",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1nfse~1local-operacao/get",
+    "parameters": [
+      {
+        "name": "cIndOp",
+        "in": "query",
+        "description": "Código do Indicador de Operação (6 dígitos)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\d{6}$"
+        },
+        "example": 100301
+      },
+      {
+        "name": "dataOcorrenciaFatoGerador",
+        "in": "query",
+        "description": "Data de ocorrência do fato gerador no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-01-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseLocalOperacaoOutput"
+            },
+            "examples": {
+              "Local Operação Example": {
+                "description": "Local Operação Example",
+                "value": {
+                  "cIndOp": "100301",
+                  "dataOcorrenciaFatoGerador": "2026-01-01",
+                  "codigoLocalFornecimento": 11,
+                  "localFornecimento": "Local do domicílio principal do adquirente residente ou domiciliado no País. Nas aquisições indicadas no art. 11, §4º, II, considera-se domicílio principal do adquirente o estabelecimentro matriz",
+                  "codigoLocalIncidencia": 2,
+                  "localIncidencia": "Endereço do Tomador/Adquirente"
+                }
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Requisição com problema",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "Required parameter 'cIndOp' is not present.",
+                  "instance": "/api/calculadora/nfse/local-operacao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Not Found Example": {
+                "description": "Not Found Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "No static resource calculadora/nfse/local-operacao.",
+                  "instance": "/api/calculadora/nfse/local-operacao-invalido"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/nfse/local-operacao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/nfse/situacoes-classificacoes-tributarias",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1nfse~1situacoes-classificacoes-tributarias/get",
+    "parameters": [
+      {
+        "name": "nbs",
+        "in": "query",
+        "description": "Código NBS sem formatação",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^\\d{9}$"
+        },
+        "example": 101011100
+      },
+      {
+        "name": "data",
+        "in": "query",
+        "description": "Data no padrão ISO 8601 (yyyy-MM-dd)",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-06-01"
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NfseSituacaoClassificacaoOutput"
+            },
+            "examples": {
+              "Classificações e Situações Example": {
+                "description": "Classificações e Situações Example",
+                "value": [
+                  {
+                    "codigoClassificacaoTributaria": "200045",
+                    "descricaoClassificacaoTributaria": "Operações relacionadas a projetos de reabilitação urbana de zonas históricas e de áreas críticas de recuperação e reconversão urbanística",
+                    "codigoSituacaoTributaria": "200",
+                    "descricaoSituacaoTributaria": "Alíquota reduzida"
+                  },
+                  {
+                    "codigoClassificacaoTributaria": "200046",
+                    "descricaoClassificacaoTributaria": "Operações com bens imóveis",
+                    "codigoSituacaoTributaria": "200",
+                    "descricaoSituacaoTributaria": "Alíquota reduzida"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Parâmetros inválidos",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Bad Request Example": {
+                "description": "Bad Request Example",
+                "value": {
+                  "type": "about:blank",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "NBS deve conter exatamente 9 dígitos numéricos",
+                  "instance": "/api/calculadora/nfse/classificacoes-situacoes-tributarias"
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/observabilidade/erros",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1observabilidade~1erros/get",
+    "parameters": [
+      {
+        "name": "codigo",
+        "in": "query",
+        "description": "Código do erro (ex: REG-020, CAL-001, VAL-001)",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Descrição do erro encontrada",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErroDescricao"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Código de erro não encontrado",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErroDescricao"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/observabilidade/regime-geral",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1observabilidade~1regime-geral/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados de uma operação de consumo",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OperacaoInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Processamento realizado (itens podem ter erros individuais)",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis:<ul><li>1 - alíquotas da CBS e do IBS ainda não definidas em lei<li>2 - alíquotas da CBS e do IBS e redutor em Compras Governamentais ainda não definidos em lei<li>3 - alíquotas da CBS e do IBS, alíquotas e Classificações Tributárias do IS ainda não definidos em lei<li>4 - alíquotas da CBS e do IBS, redutor em Compras Governamentais fictícios, alíquotas e Classificações Tributárias do IS ainda não definidos em lei<li>5 - para o cClassTrib informado a alíquota ainda não foi definida em lei<li>6 - alíquotas da CBS, do IBS e do IS informadas pelo usuário e redutor em Compras Governamentais não definido</ul>",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ObservabilidadeROCDomain"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação global (UF, Município, data do fato gerador)",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/pedagio",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1pedagio/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados para cálculo do pedágio",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/PedagioInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis: 1 (alíquotas da CBS e do IBS ainda não definidas em lei).",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PedagioOutput"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/regime-geral",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1regime-geral/post",
+    "parameters": [],
+    "request_body": {
+      "description": "Dados de uma operação de consumo",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OperacaoInput"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Cálculo realizado com sucesso",
+        "headers": {
+          "x-warning-dados-simulados": {
+            "description": "Indica que os dados são simulados. Valores possíveis:<ul><li>1 - alíquotas da CBS e do IBS ainda não definidas em lei<li>2 - alíquotas da CBS e do IBS e redutor em Compras Governamentais ainda não definidos em lei<li>3 - alíquotas da CBS e do IBS, alíquotas e Classificações Tributárias do IS ainda não definidos em lei<li>4 - alíquotas da CBS e do IBS, redutor em Compras Governamentais fictícios, alíquotas e Classificações Tributárias do IS ainda não definidos em lei<li>5 - para o cClassTrib informado a alíquota ainda não foi definida em lei<li>6 - alíquotas da CBS, do IBS e do IS informadas pelo usuário e redutor em Compras Governamentais não definido</ul>",
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ROCDomain"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/xml/generate",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1xml~1generate/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TipoDocumentoDTO"
+            },
+            "examples": {
+              "Tipos de DFe Example": {
+                "description": "Tipos de DFe Example",
+                "value": [
+                  {
+                    "nome": "NFe",
+                    "mnemonico": "nfe",
+                    "versaoNotaTecnica": "v1.30"
+                  },
+                  {
+                    "nome": "NFCe",
+                    "mnemonico": "nfce",
+                    "versaoNotaTecnica": "v1.30"
+                  },
+                  {
+                    "nome": "CTe",
+                    "mnemonico": "cte",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "CTe Simplificado",
+                    "mnemonico": "cte-simplificado",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "BPe",
+                    "mnemonico": "bpe",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "NF3E",
+                    "mnemonico": "nf3e",
+                    "versaoNotaTecnica": "v1.10"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/xml/generate"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/xml/generate",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1xml~1generate/post",
+    "parameters": [
+      {
+        "name": "tipo",
+        "in": "query",
+        "description": "Tipo do documento",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "nfe",
+            "nfce",
+            "nfse",
+            "cte",
+            "cte-simplificado",
+            "bpe",
+            "bpe-tm",
+            "nf3e"
+          ]
+        }
+      }
+    ],
+    "request_body": {
+      "description": "Dados do CBS/IBS/IS",
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ROCDomain"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Conversão realizada com sucesso",
+        "content": {
+          "application/xml": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/xml/validate",
+    "method": "GET",
+    "source": "/paths/~1calculadora~1xml~1validate/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "Consulta realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TipoDocumentoDTO"
+            },
+            "examples": {
+              "Tipos de DFe Example": {
+                "description": "Tipos de DFe Example",
+                "value": [
+                  {
+                    "nome": "NFe",
+                    "mnemonico": "nfe",
+                    "versaoNotaTecnica": "v1.30"
+                  },
+                  {
+                    "nome": "NFCe",
+                    "mnemonico": "nfce",
+                    "versaoNotaTecnica": "v1.30"
+                  },
+                  {
+                    "nome": "NFSe",
+                    "mnemonico": "nfse",
+                    "versaoNotaTecnica": "ND"
+                  },
+                  {
+                    "nome": "CTe",
+                    "mnemonico": "cte",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "CTe Simplificado",
+                    "mnemonico": "cte-simplificado",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "BPe",
+                    "mnemonico": "bpe",
+                    "versaoNotaTecnica": "v1.10"
+                  },
+                  {
+                    "nome": "NF3E",
+                    "mnemonico": "nf3e",
+                    "versaoNotaTecnica": "v1.10"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "examples": {
+              "Internal Server Error Example": {
+                "description": "Internal Server Error Example",
+                "value": {
+                  "type": "http://url-ambiente/errors/erro-interno",
+                  "title": "Erro interno na API",
+                  "status": 500,
+                  "detail": "Falha ao processar a requisição.",
+                  "instance": "/api/calculadora/xml/validate"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/calculadora/xml/validate",
+    "method": "POST",
+    "source": "/paths/~1calculadora~1xml~1validate/post",
+    "parameters": [
+      {
+        "name": "tipo",
+        "in": "query",
+        "description": "Tipo do XML",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "nfe",
+            "nfce",
+            "nfse",
+            "cte",
+            "cte-simplificado",
+            "bpe",
+            "bpe-tm",
+            "nf3e"
+          ]
+        }
+      },
+      {
+        "name": "subtipo",
+        "in": "query",
+        "description": "Subtipo do XML",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "grupo",
+            "nota"
+          ]
+        }
+      }
+    ],
+    "request_body": {
+      "description": "XML a ser validado",
+      "content": {
+        "application/xml": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "200": {
+        "description": "Validação realizada com sucesso",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Estrutura e/ou dados informados em formato não reconhecido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Erro na URL da requisição",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Erro de validação",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Erro interno na API",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "path": "/versao/status",
+    "method": "GET",
+    "source": "/paths/~1versao~1status/get",
+    "parameters": [],
+    "request_body": null,
+    "responses": {
+      "200": {
+        "description": "OK",
+        "content": {
+          "*/*": {
+            "schema": {
+              "$ref": "#/components/schemas/VersaoOfflineOutput"
+            }
+          }
+        }
+      }
+    }
+  }
+]

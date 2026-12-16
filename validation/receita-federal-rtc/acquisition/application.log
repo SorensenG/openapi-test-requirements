@@ -1,0 +1,63 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-16T13:40:15.926-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] b.g.s.rtc.CalculadoraTributoApplication  : Starting CalculadoraTributoApplication v1.7.3 using Java 25.0.2 with PID 98790 (/Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source/target/api-regime-geral.jar started by sorenseng in /Users/sorenseng/Documents/Codex/2026-12-07/new-chat/work/receita-rtc-source)
+2026-12-16T13:40:15.927-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] b.g.s.rtc.CalculadoraTributoApplication  : The following 1 profile is active: "offline"
+2026-12-16T13:40:16.508-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T13:40:16.550-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 37 ms. Found 26 JPA repository interfaces.
+2026-12-16T13:40:16.874-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 18081 (http)
+2026-12-16T13:40:16.882-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-16T13:40:16.882-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-16T13:40:16.893-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 932 ms
+2026-12-16T13:40:17.019-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T13:40:17.132-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.sqlite.jdbc4.JDBC4Connection@55682482
+2026-12-16T13:40:17.132-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T13:40:17.143-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-16T13:40:17.160-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-16T13:40:17.299-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T13:40:17.318-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlite:file:./calculadora/db/calculadora-pro.db?mode=ro&date_class=TEXT&date_string_format=yyyy-MM-dd]
+	Database driver: SQLite JDBC
+	Database dialect: SQLiteDialect
+	Database version: 3.53.4
+	Default catalog/schema: undefined/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: SERIALIZABLE [default SERIALIZABLE]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16T13:40:17.780-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T13:40:17.783-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T13:40:17.817-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-16T13:40:18.527-03:00  WARN 98790 --- [api-regime-geral] [           main] [                                                 ] b.g.s.r.c.d.DownloadPlatformProperties   : Nenhuma plataforma de download configurada em 'application.download.platforms'
+2026-12-16T13:40:19.146-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 18081 (http) with context path '/api'
+2026-12-16T13:40:19.173-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 19081 (http)
+2026-12-16T13:40:19.173-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-16T13:40:19.173-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-16T13:40:19.174-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 27 ms
+2026-12-16T13:40:19.180-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path ''
+2026-12-16T13:40:19.192-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 19081 (http) with context path '/'
+2026-12-16T13:40:19.196-03:00  INFO 98790 --- [api-regime-geral] [           main] [                                                 ] b.g.s.rtc.CalculadoraTributoApplication  : Started CalculadoraTributoApplication in 3.48 seconds (process running for 3.689)
+2026-12-16T13:40:19.233-03:00  WARN 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.core.events.SpringDocAppInitializer  : SpringDoc /api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-16T13:40:19.233-03:00  WARN 98790 --- [api-regime-geral] [           main] [                                                 ] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-16T13:40:23.338-03:00  WARN 98790 --- [api-regime-geral] [           main] [                                                 ] b.g.s.r.d.s.o.VersaoOfflineService       : Não foi possível verificar versão remota após 3 tentativas: I/O error on GET request for "http://127.0.0.1:9/unavailable": Connection refused
+2026-12-16T13:40:28.563-03:00  INFO 98790 --- [api-regime-geral] [.1-18081-exec-1] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-16T13:40:28.563-03:00  INFO 98790 --- [api-regime-geral] [.1-18081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-16T13:40:28.563-03:00  INFO 98790 --- [api-regime-geral] [.1-18081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-16T13:40:29.136-03:00  INFO 98790 --- [api-regime-geral] [.1-18081-exec-1] [                                                 ] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 545 ms
+2026-12-16T13:40:54.167-03:00  INFO 98790 --- [api-regime-geral] [.1-18081-exec-2] [                                                 ] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 293 ms
+2026-12-16T13:40:54.175-03:00  INFO 98790 --- [api-regime-geral] [ionShutdownHook] [                                                 ] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16T13:40:54.176-03:00  INFO 98790 --- [api-regime-geral] [tomcat-shutdown] [                                                 ] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-16T13:40:54.176-03:00  INFO 98790 --- [api-regime-geral] [ionShutdownHook] [                                                 ] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16T13:40:54.176-03:00  INFO 98790 --- [api-regime-geral] [tomcat-shutdown] [                                                 ] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-16T13:40:54.184-03:00  INFO 98790 --- [api-regime-geral] [ionShutdownHook] [                                                 ] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T13:40:54.185-03:00  INFO 98790 --- [api-regime-geral] [ionShutdownHook] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-16T13:40:54.186-03:00  INFO 98790 --- [api-regime-geral] [ionShutdownHook] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

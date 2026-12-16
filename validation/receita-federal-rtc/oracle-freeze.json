@@ -1,0 +1,25 @@
+{
+  "generator_base_commit": "108b6c95223451b550067c2e14250a675cc69a59",
+  "preregistered_protocol_commit": "4d95933",
+  "catalog_not_observed": true,
+  "independence_limit": "Same agent as algorithm author; no second human reviewer; source census and manually transcribed property sample, not a full independent property oracle.",
+  "files_sha256": {
+    "protocol.md": "eb43094bd2b31b21538a5e0a7c021bf5c90efb496dff14bb0b441f5d67daf0ba",
+    "input/openapi.original.json": "a27d8ecbd22037e3246b4679c0450599ddb7c7f3d888d6cceb8677fd5dd45123",
+    "manual-property-groups.json": "ba94420877597ca4632480ed13ede7163be60f4a598552f0fd5e418140f1dc2a",
+    "independent-review.md": "507fc4e192c708e7a4af835f2caf103faea88dcf1f734ed404a91c037393b3b1",
+    "operations-inventory.json": "c12522c6984d35f9af7c61403d977a9137d2912ead16ccafbf372472a2457c6d",
+    "operations.csv": "a763e06393955f82c39853292b190b9522e0ed6c62a4d8a7c7e98ae5202b5ead",
+    "response-scopes.json": "134254644fe983a28380e7300177034fb399f8837857c433df9e4cbd35364637",
+    "specification-profile.json": "d597389f370ca84e9890e56a4475a6092a1f4de00b1c69ace7f76ce6936b707d",
+    "sampling-plan.json": "f66041e1122a69d4cf91cfbd80e0b7dcd34fc0b40bd53d65132daa32aeec2481",
+    "expected-requirements.json": "688a69095c3a3317d98fb3e8e52a9d0570cb71908d906c61eb289e08a920c7be",
+    "inspect_specification.py": "041dac6992472be7a871e5b3a48e6098aaf7a6cee3f3323e8a1a0fc658f5dce6",
+    "build_review_expectations.py": "89e16d79cb734747fec73cfa1255314e24fc79091fab508039da53b035c615a2",
+    "provenance.json": "777ab7b48d93f5704cd98f81eb05dc83933f849e0f0c14a09ae066d9ef3876a9"
+  },
+  "census_criteria": 8,
+  "census_targets": 598,
+  "sample_property_scopes": 16,
+  "sample_property_targets": 268
+}

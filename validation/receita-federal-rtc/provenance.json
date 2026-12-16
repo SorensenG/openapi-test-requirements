@@ -1,0 +1,103 @@
+{
+  "report_date": "2026-12-16",
+  "source_repository": "ReceitaFederal/calculadora-rtc-regime-regular",
+  "source_commit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+  "source_tag_commit": "354241487cc78173aa4836084b4a29c4da29d353",
+  "application_version": "1.7.3",
+  "spring_boot_version": "4.1.2",
+  "springdoc_library_version": "3.2.0",
+  "openapi_version": "3.1.0",
+  "document_info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "input_sha256": "a27d8ecbd22037e3246b4679c0450599ddb7c7f3d888d6cceb8677fd5dd45123",
+  "input_bytes": 170058,
+  "acquisition": "SpringDoc JSON endpoint on loopback; source unmodified; standard HTTP decompression only",
+  "acquisition_url": "http://127.0.0.1:18081/api/api-docs",
+  "acquisition_repeat_byte_identical": true,
+  "public_rfb_business_requests_executed": false,
+  "local_business_endpoint_tests_executed": false,
+  "local_app_terminated": true,
+  "application_exit_code": 143,
+  "source_tracked_diff_empty": true,
+  "source_generated_untracked": "calculadora/ and target/ only; not source modifications",
+  "source_files": {
+    "pom.xml": {
+      "sha256": "71fddc25a26b43d2e999f26dbb30aba723d78a4240549dc92e3f9c2e5c1d08c5",
+      "git_blob_sha": "18ec8b8fcde3b7638a10b2d6a9aebb668909a309"
+    },
+    "README.md": {
+      "sha256": "a34e2d1b123a17abcf1500effc328cf759b8c938d96612102c715ac3603828b7",
+      "git_blob_sha": "89af93bf2a971ccd891c8b1e0d0126495859bd3f"
+    },
+    "LICENSE": {
+      "sha256": "a7a1edfbccb25bddb31014c650df29d200bcebb894f2711b8d0311c4c5827790",
+      "git_blob_sha": "4ad8725dd653d939122fe7c209415cebef141e5c"
+    },
+    "src/main/resources/application-offline.yml": {
+      "sha256": "da1ce956fd8ec62ee5fd0f1172542f1ee0757be1c5ef65147830ea84bf016d94",
+      "git_blob_sha": "994fe53fc35e2df2382d1f7d902ed27d4c145bf8"
+    },
+    "docs/adr/ADR006-documentacao-api-com-springdoc.md": {
+      "sha256": "579cd369b55d01e080540dc5354b884d36ee81d8b08c062b56f098a26a6c9b95",
+      "git_blob_sha": "6e4e80b524bf51feb8675bf4736cf810a634bffb"
+    }
+  },
+  "built_jar_sha256": "735cebf44d62e9e20ee8669e405e3476695c491306ca90f6942e5b5b7400cd95",
+  "built_sqlite_sha256": "77b4ed6f7f6f40e42d677e45b2079f6a5a709c419442f231124d6ed7554b73c7",
+  "generator_base_commit": "108b6c95223451b550067c2e14250a675cc69a59",
+  "generator_version": "0.2.0",
+  "extraction_policy_version": "1.1.0",
+  "identity_policy_version": "1.0.0",
+  "configuration": {
+    "max_schema_depth": 64,
+    "response_property_identity": "instance_path",
+    "response_shape_analysis_limit": 256
+  },
+  "preserved_generator_tests_configuration_sha256": {
+    "pyproject.toml": "ed0795f603df4ad7ce3987bc9520f0a2a87c2f8294eebd2a15146bc1acc66039",
+    "requirements-dev.lock": "8e0ed8d25ce3a0a6a278d333700eec01909427e7bf19e38d5100b75cefae1ff7",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/conftest.py": "aefad80f4c2abdc434376c45598c0751f18ca35342218ec7e331b03813b41bb4",
+    "tests/fixtures/core.expected.json": "491403e2688da695d64ea9afa8e9157479e29bc07a83dd7317e3c73d1d31c38f",
+    "tests/fixtures/core.yaml": "de539357f67a6113cf8e36f06e711990889bc8ca43dc1607f23e21a19206768e",
+    "tests/fixtures/mymusic-visible-projection.yaml": "3e062f3aca3843e923f44c6b8ad33016589b89af50a4860d8e66d555185cb04f",
+    "tests/fixtures/restats-overlap.yaml": "1db6af8be001af39c752899f431b615ba82adee368156a8673c2ce5dd7c486cd",
+    "tests/test_cli_and_determinism.py": "87ab0f0af33e235911e65f3682b30e874df68c134ceaeab08494bf3dce46fce7",
+    "tests/test_contextual_cycles.py": "e0ae56344222490458fafd3bbbbae2a0ea9043e224dc5dc28c392c765849bcd7",
+    "tests/test_manual_oracle.py": "1e1358a76d2e178830aa1ca0fb360025aad89adb09ef324e381b68392f74fb7b",
+    "tests/test_parameters_and_statuses.py": "913bffd79bbd86863cbbdea8012c7c83dcda61f938d0f62b4ab23c3c9646fcbe",
+    "tests/test_public_and_paper_references.py": "23fb555c9fd40e491dd115b641f1e70b4a0fc31e2089d0e31371494ec634453f",
+    "tests/test_requirement_kinds.py": "b00cca867bd505d50bd28828654a4332a8967ef9ccd4e25938439f0066346b84",
+    "tests/test_response_shape_diagnostics.py": "98713d8eddbcb917032045d36edad3b823450fda47776bf1d43a770653dfe833",
+    "tests/test_schemas.py": "204285a3f8d92df45cebca980ed85f556090ac4fdc4705c83cb3568e61435635",
+    "tests/test_validation_and_references.py": "5b60ed70a99d8ce3c5de7270a0a4f66ce4218ca8ef176f0db86ec3d482fa366a",
+    "tr_generator/__init__.py": "c721e0e2f609c02e003258559c09fbcdb9030598185c9253318c5816473456f6",
+    "tr_generator/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "tr_generator/cli.py": "ec48eaffaa323b295caa341ac499865566a8f294ffa3879dbd79231043cfa547",
+    "tr_generator/context.py": "3bfc7d1db9e770ff3345ecd2ba0c9e1a40088aa24eaecfb9558896e7e552ab61",
+    "tr_generator/document.py": "9710b99fe60269034a0e74dedb1e594df71fec90bde6d084cdc2c0e1fa4cc307",
+    "tr_generator/extractors/__init__.py": "8b077a8419b9fef56f96e01437bc8ef2df74e4f956923fa76af0297db0fe7f06",
+    "tr_generator/extractors/input_content_types.py": "27475f10ddfc519d52f7af4555af96b1a64ed0550968336f0dcb201cbaa3f167",
+    "tr_generator/extractors/operations.py": "1b2c7299239400a07f6b4d20f4468b21470a0307a382983500930a7e2eddb861",
+    "tr_generator/extractors/output_content_types.py": "783e18f056ad75d33b432522d328ff79ef5d685265a99f9b9673e5be2d09036b",
+    "tr_generator/extractors/parameter_values.py": "46596e31999b3330b4bd4f0d79d780758f1574b9b8531cef8df728f4550c5703",
+    "tr_generator/extractors/parameters.py": "e8d419c21f022e6179ee9d4f703ff0beb22ba254e426b750ac80c5198aa99ca0",
+    "tr_generator/extractors/paths.py": "eb15dcf591cb995fd76072712b0a7e7af2ff2356cddcf86fd979d33eff1604cc",
+    "tr_generator/extractors/response_properties.py": "32d94cc518b59fb6fbed8d9071fb72d646e93322a934c0887b7961e756f781c6",
+    "tr_generator/extractors/status_classes.py": "5ac468b64363b2d827b9eede0e07677a5857c9f41f97a293e5b688e4af915eb4",
+    "tr_generator/extractors/status_codes.py": "6d85337a8d8354f16e776438f985bde05fa9d448df3201bdbfbf4c436339b225",
+    "tr_generator/generator.py": "8d5ef882f6dc2dc739d6954a7f11b87423ad528824b6788359d6ebe51d009c82",
+    "tr_generator/models.py": "c8613ab65ff87042a1cf07fcf09bc0e0a42ef30628dd3551e378a9bee3e47e24",
+    "tr_generator/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tr_generator/references.py": "3cd33cb7d53b4731658cefd71578c58bb3aeb06f2c417eed09317cf387ec3138",
+    "tr_generator/response_shapes.py": "59d9ad9fb6c4ca8a74a5908724ca2665508c41b1680855b73558307db6463ef4",
+    "tr_generator/schemas.py": "e093022642809ca3e3fd05d4745a0ea7e0a8d63d09e3a863ee5ea0cfe1a66901",
+    "tr_generator/validation_schemas/LICENSE.txt": "4948367c65e1ce06690e2cadc6e86fce1a6a6db55ef874ce4b78c0f472ce5f13",
+    "tr_generator/validation_schemas/NOTICE.md": "9573fd0fe3e2c7c9858a51a2a032ee7ddcb7826704184901c0aaf9b6e4d85479",
+    "tr_generator/validation_schemas/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tr_generator/validation_schemas/oas30.json": "2385f5bbb8c37878daae73baeabe7f34b2f022a4a8c049329ee61f71796f039c",
+    "tr_generator/validation_schemas/oas31.json": "d0a3955182364c7b5fdebfd0583ecad259a870b4a2fe86a1b0fe8785f8224fed"
+  }
+}
