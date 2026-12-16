@@ -22,6 +22,7 @@ Leia [report.md](report.md) para o relatório completo em português.
 | Complexidade e referências | specification-profile.json / schema-graph-audit.json |
 | Execução do gerador e 162 testes existentes | execution.json / actual/ |
 | Integridade | SHA256SUMS |
+| Branches anteriores preservadas e CI aprovado nas três versões | remote-verification.json |
 
 O algoritmo 0.2.0, os testes, a configuração e todas as evidências anteriores
 permanecem iguais à base 108b6c9. Não houve chamadas de teste a servidores públicos

@@ -1,0 +1,35 @@
+{
+  "repository": "SorensenG/openapi-test-requirements",
+  "branch": "validation/receita-federal-rtc-0.2.0",
+  "published_evidence_commit": "16c57b8d82858a693893d07597bd51fcb71e0ed2",
+  "preserved_remote_main": "e8a9318a0f46eb5bc6b2cd62b32e5bf43e312fd4",
+  "preserved_remote_mini_validation": "d41ac7cbde378d9395149428b2b98835cee5bd8a",
+  "preserved_remote_development": "108b6c95223451b550067c2e14250a675cc69a59",
+  "ci": {
+    "run_id": 49855785357,
+    "url": "https://github.com/SorensenG/openapi-test-requirements/actions/runs/49855785357",
+    "jobs": [
+      {
+        "id": 153626985090,
+        "name": "test (3.14)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 153626985555,
+        "name": "test (3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 153626985773,
+        "name": "test (3.13)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "ci_scope": "Existing generator regression tests, lint, formatting and public example checks; not successful extraction accuracy validation of RTC.",
+  "merge_performed": false,
+  "all_changes_confined_to": "validation/receita-federal-rtc/"
+}

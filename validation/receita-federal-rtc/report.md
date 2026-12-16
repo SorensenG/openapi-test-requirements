@@ -371,6 +371,8 @@ e o efeito observável da validação estrita atual.
 | Referências locais no inventário | 260 ocorrências resolvidas; nenhum ciclo |
 | Oráculo prévio | Hashes conferidos; 598 expectativas censitárias e 268 de amostra intactas |
 | Código/testes/configuração do gerador | Iguais ao commit-base 108b6c9 |
+| Integridade anterior | 29 hashes do mini-experimento + 38 da etapa 0.2.0 conferidos |
+| CI remoto, Python 3.12 / 3.13 / 3.14 | Três jobs aprovados no commit de evidências 16c57b8 |
 
 Ambiente do TR Generator: Python 3.12.14, pytest 8.4.2, jsonschema 4.25.1,
 PyYAML 6.0.3. [execution.json](execution.json) contém comandos e versões; actual/
@@ -383,6 +385,14 @@ nas fixtures já existentes e não substitui a validação interrompida da RTC.
 Todas as mudanças desta branch estão sob validation/receita-federal-rtc/. O
 gerador, testes, configurações, relatórios e oráculos anteriores foram preservados.
 Não houve merge na main. As evidências novas possuem seu próprio SHA256SUMS.
+
+A branch foi publicada no commit de evidências
+`16c57b8d82858a693893d07597bd51fcb71e0ed2`. As referências remotas main,
+validation/mini-experiment-openapi e development/diagnostics-and-symbolic-requirements
+permaneceram nos commits anteriores. O [registro remoto](remote-verification.json)
+inclui essa conferência e o [CI aprovado](https://github.com/SorensenG/openapi-test-requirements/actions/runs/49855785357).
+O CI confirma os testes de regressão, lint, formatação e exemplos do projeto;
+não transforma a rejeição do OpenAPI RTC em validação de acurácia bem-sucedida.
 
 ## 10. Decisões metodológicas e próximos passos para revisão humana
 
