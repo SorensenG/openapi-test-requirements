@@ -1,4 +1,4 @@
-02dec5b0c0d5798b08123d0688b7965b483b7e33a71fea1e20e36bc372809d55  validation/diagnostics-0.2.0/README.md
+79c1fc868bf48f41d15e0920573bd792a1101976e887f3df8249cbe0852876ee  validation/diagnostics-0.2.0/README.md
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  validation/diagnostics-0.2.0/actual/all-tests.stderr.txt
 5328549f99e736ffbb813b3097bbaab392f6503bf4358049c898e7ee1df59f40  validation/diagnostics-0.2.0/actual/all-tests.stdout.txt
 d2cdbd0b9e40ca3d6f75db3b18cd52a9a6f7c0df4d763931c6e653fe7d96409c  validation/diagnostics-0.2.0/actual/catalog.json
@@ -33,5 +33,6 @@ e4ecb317fda7e84572eba434f20dca9afb703c46a98ff8b14bb436aac220624c  validation/dia
 fd98120df5a362e010dff5e0bad5bab7eebc638b11d00ad2f1b43fefb7558289  validation/diagnostics-0.2.0/packaging.json
 9506260e94a843b6cc1dfdbc3d33288c61d4c4a067db3ea962ebde256d8179c8  validation/diagnostics-0.2.0/provenance.json
 cc2a10ded013265ae250dc28c3fbaa9cadc1a934989427d653337006c4c681bf  validation/diagnostics-0.2.0/public-comparison.json
-5d6956426dc3fa2f6f4f366e5a9c5ba70c69ce61db0a24bd714e03a102f54407  validation/diagnostics-0.2.0/report.md
+135e73bd8d73d65d607f67dab7270286e2923612482fd56df58a01a9b4764997  validation/diagnostics-0.2.0/remote-verification.json
+6d7675d31c439244e72c36ed54bf9a2385ec735c219d381c6e21004a8b261c30  validation/diagnostics-0.2.0/report.md
 478e1f13aec038585679dc5fb93c50d3089abb2fa2385646292f80544e3c61e6  validation/diagnostics-0.2.0/run_validation.py

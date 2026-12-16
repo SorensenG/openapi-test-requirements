@@ -25,6 +25,10 @@ com a base publicada; as **29 entradas** de seu SHA256SUMS foram conferidas.
 Nenhum foi modificado. Não houve merge na main ou na branch anterior. Os commits
 desta etapa usam Gabriel Sorensen como autor, sem coautor.
 
+A publicação foi confirmada no GitHub no commit de evidências
+`58a83aa856ea1d9012e1e2d77f8e84206d1a7c0c`; as referências remotas main e
+validation continuaram nos commits acima. Veja remote-verification.json.
+
 Reutilizamos a especificação preservada, sem buscar uma versão móvel:
 
 - Arquivo: `../mini-experiment/input/openapi.original.json`, **4.932 bytes**, OpenAPI 3.0.1.
@@ -254,6 +258,11 @@ estão em execution.json e actual/.
 | Build do wheel e instalação offline em venv novo | Concluídos |
 | CLI do wheel fora do checkout | Versão 0.2.0; catálogo idêntico ao checkout |
 | Integridade anterior | 30 arquivos iguais à base; 29 hashes conferidos |
+| GitHub Actions, Python 3.12 / 3.13 / 3.14 | Os três jobs passaram no commit de evidências 58a83aa |
+
+Execução remota verificada: [Actions 49845821427](https://github.com/SorensenG/openapi-test-requirements/actions/runs/49845821427).
+Os logs locais e o registro remoto são evidências distintas; não atribuímos ao
+ambiente local versões de Python que só foram verificadas no CI.
 
 O primeiro lote de 33 testes novos foi executado antes da implementação: 29
 falharam e quatro já passavam. Casos posteriores também reproduziram falhas

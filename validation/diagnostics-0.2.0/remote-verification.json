@@ -1,0 +1,36 @@
+{
+  "repository": "SorensenG/openapi-test-requirements",
+  "branch": "development/diagnostics-and-symbolic-requirements",
+  "verified_development_commit": "58a83aa856ea1d9012e1e2d77f8e84206d1a7c0c",
+  "preserved_remote_main": "e8a9318a0f46eb5bc6b2cd62b32e5bf43e312fd4",
+  "preserved_remote_validation": "d41ac7cbde378d9395149428b2b98835cee5bd8a",
+  "workflow_run": {
+    "id": 49845821427,
+    "url": "https://github.com/SorensenG/openapi-test-requirements/actions/runs/49845821427",
+    "head_sha": "58a83aa856ea1d9012e1e2d77f8e84206d1a7c0c",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 153591398997,
+      "name": "test (3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 153591399800,
+      "name": "test (3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 153591399838,
+      "name": "test (3.14)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Snapshot after publishing evidence commit; subsequent changes only document this verification.",
+  "merge_performed": false
+}
